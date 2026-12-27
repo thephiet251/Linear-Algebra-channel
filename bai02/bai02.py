@@ -217,7 +217,8 @@ class Bia02(BaiGiai):
     """Ảnh bìa YouTube (1280x720)."""
 
     def construct(self):
-        self.add(VGroup(chu(tr("Khử Gauss", "Gauss elimination"), 92 if CHU == "vi" else 60, dam=True),
+        self.add(VGroup(*([chu("Khử Gauss", 92, dam=True)] if CHU == "vi" else
+                          [chu("Gaussian", 80, dam=True), chu("elimination", 80, dam=True)]),
                         chu(tr("không phân số", "no fractions"), 66, DO, dam=True),
                         chu(tr("chọn trụ khéo", "pick a smart pivot"), 46, NHAT)
                         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([-6.4, 0, 0], aligned_edge=LEFT))

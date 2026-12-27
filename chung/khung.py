@@ -22,7 +22,7 @@ config.background_color = GIAY
 MathTex.set_default(color=MUC)
 
 
-CHU = os.environ.get("CHU", "vi")  # ngôn ngữ của chữ trên hình: vi hoặc en
+CHU = os.environ.get("CHU", "en")  # ngôn ngữ của chữ trên hình: vi hoặc en
 
 
 def tr(vi, en):

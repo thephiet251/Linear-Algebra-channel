@@ -1,32 +1,30 @@
-# Bài 1: thông tin đăng YouTube
+# Lesson 1: YouTube text
 
-## Tiêu đề
+## Title
 
-Khử Gauss nhìn là hiểu: giải hệ 2 phương trình | Đại số tuyến tính, bài 1
+Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra, Lesson 1
 
-## Mô tả
+## Description
 
-Giải hệ x + 2y = 4, 3x − y = 5 bằng phương pháp khử Gauss, và xem từng phép biến đổi hàng làm đường thẳng xoay quanh nghiệm như thế nào. Phần cuối là cách làm nhanh hơn khi đã quen.
+Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch each row operation turn a line around the solution. At the end: a faster way, once you are comfortable.
 
-Lời giảng tiếng Anh, có phụ đề tiếng Việt và tiếng Anh.
+0:00 Where do the two lines cross?
+0:24 Step 1: clear x from row 2
+0:50 Step 2: simplify row 2
+1:00 Step 3: clear y from row 1
+1:28 Faster, once you are comfortable
+2:02 Remember, and your turn
 
-0:00 Hai đường thẳng cắt nhau ở đâu?
-0:24 Bước 1: khử x ở hàng 2
-0:50 Bước 2: làm gọn hàng 2
-1:00 Bước 3: khử y ở hàng 1
-1:28 Khi đã quen: làm nhanh hơn
-2:02 Điều cần nhớ và bài tự luyện
+Practice: 2x + y = 7, x − 3y = 0. Leave your answer in the comments!
 
-Bài tự luyện: 2x + y = 7, x − 3y = 0. Viết đáp án ở phần bình luận nhé!
+Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
-Mã nguồn video: https://github.com/thephiet251/Linear-Algebra-channel
+#linearalgebra #gaussianelimination #math
 
-#daisotuyentinh #khugauss #toancaocap
+## Tags
 
-## Thẻ
+linear algebra, gaussian elimination, system of linear equations, augmented matrix, row operations, worked example, math animation, manim
 
-đại số tuyến tính, khử Gauss, hệ phương trình tuyến tính, ma trận mở rộng, toán cao cấp, giải bài tập, linear algebra, gaussian elimination
+## Pinned comment (post after a few days)
 
-## Bình luận ghim (đăng sau vài ngày)
-
-Đáp án bài tự luyện: x = 3, y = 1. Ở hàng một, hệ số của y là 1, nên khử y trước là nhanh nhất: hàng hai cộng ba lần hàng một cho 7x = 21.
+Practice answer: x = 3, y = 1. In row one, y has coefficient 1, so clearing y first is quickest: row two plus three times row one gives 7x = 21.

@@ -137,7 +137,7 @@ class Bai01(BaiGiai):
             n1 = self.nhan("x=2", XANH, mp.p(2.7, 3.9))
             kq = MathTex("x = 2,", r"\quad y = 1", font_size=60, color=LUC).move_to([TRAI, -2.85, 0])
             self.play(FadeIn(n1), Write(kq), run_time=1.2)
-            toa_do = self.nhan("(2;\\,1)", LUC, mp.p(1.2, 0.55))
+            toa_do = self.nhan(tr(r"(2;\,1)", "(2, 1)"), LUC, mp.p(1.2, 0.55))
             self.play(FadeIn(toa_do), Flash(nghiem, color=LUC, flash_radius=0.4), run_time=0.8)
 
         with self.giang("Check it in the original equations. 2 + 2·1 = 4. Correct. 3·2 − 1 = 5. Also correct.",
@@ -219,7 +219,8 @@ class Bia01(BaiGiai):
                  mp.duong(1, 2, 4, XANH).set_stroke(width=14),
                  Dot(mp.p(2, 1), radius=0.24, color=LUC))
         self.add(VGroup(
-            chu(tr("Khử Gauss", "Gauss, visually"), 92, dam=True),
-            chu(tr("nhìn là hiểu", "you can see"), 72, DO, dam=True),
-            MathTex(r"\begin{cases} x + 2y = 4 \\ 3x - y = 5 \end{cases}", font_size=88),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([-6.4, 0, 0], aligned_edge=LEFT))
+            *([chu("Khử Gauss", 92, dam=True)] if CHU == "vi" else
+              [chu("Gaussian", 80, dam=True), chu("elimination", 80, dam=True)]),
+            chu(tr("nhìn là hiểu", "you can see"), tr(72, 60), DO, dam=True),
+            MathTex(r"\begin{cases} x + 2y = 4 \\ 3x - y = 5 \end{cases}", font_size=tr(88, 68)),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=tr(0.5, 0.45)).move_to([-6.4, 0, 0], aligned_edge=LEFT))
