@@ -1,4 +1,5 @@
 """Khung hình chung cho mọi bài: nền vở ô ly, màu mực, giọng đọc, đường thẳng, ma trận."""
+import os
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -14,11 +15,28 @@ for _f in _phong:
     _f.__enter__()
 
 GIAY, KE, MUC, NHAT = "#FBFAF4", "#D9DEEF", "#1F2A55", "#6A7192"
-XANH, DO, LUC = "#1F5FD0", "#D0342C", "#13804A"
+XANH, DO, LUC, CAM, VANG = "#1F5FD0", "#D0342C", "#13804A", "#A85B00", "#FFE08A"
 O = 0.45  # cạnh một ô vở
 
 config.background_color = GIAY
 MathTex.set_default(color=MUC)
+
+
+CHU = os.environ.get("CHU", "vi")  # ngôn ngữ của chữ trên hình: vi hoặc en
+
+
+def tr(vi, en):
+    return vi if CHU == "vi" else en
+
+
+def hang(tex):
+    """Ký hiệu hàng: H trong tiếng Việt, R trong tiếng Anh."""
+    return tex.replace("H", tr("H", "R"))
+
+
+def _gio(t):
+    ms = round(t * 1000)
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
 
 
 def chu(s, co=32, mau=MUC, dam=False):
@@ -38,14 +56,36 @@ class BaiGiai(Scene):
         self.add(g.set_stroke(KE, 1.2).set_z_index(-10))
 
     @contextmanager
-    def giang(self, phu_de, loi=None, nghi=0.7):
-        """Đọc `loi` (mặc định là phụ đề); hình trong khối `with` chạy cùng lúc."""
-        wav, giay = doc(loi or phu_de)
+    def giang(self, en, vi, loi=None, nghi=0.6):
+        """Đọc `loi` (mặc định là `en`); hình trong khối `with` chạy cùng lúc.
+
+        `en` và `vi` là phụ đề hai thứ tiếng của câu đó.
+        """
+        wav, giay = doc(loi or en)
         self.add_sound(wav)
-        self.add_subcaption(phu_de, duration=giay)
         dau = self.time
+        self.__dict__.setdefault("phu_de", []).append((dau, dau + giay, en, vi))
         yield giay
-        self.wait(max(giay + nghi - (self.time - dau), 0.1))
+        du = giay + nghi - (self.time - dau)
+        if du < 0:
+            print(f"Hình dài hơn lời {-du:.1f}s: {en[:50]}")
+        self.wait(max(du, 0.1))
+
+    def tear_down(self):
+        ra = Path(config.media_dir) / "phu_de"
+        ra.mkdir(parents=True, exist_ok=True)
+        for k, ma in ((2, "en"), (3, "vi")):
+            (ra / f"{type(self).__name__}.{ma}.srt").write_text("\n".join(
+                f"{n}\n{_gio(c[0])} --> {_gio(c[1])}\n{c[k]}\n"
+                for n, c in enumerate(getattr(self, "phu_de", []), 1)), encoding="utf-8")
+        super().tear_down()
+
+    def tieu_de(self, s):
+        moi = chu(s, 38, dam=True).move_to([-6.3, 3.3, 0], aligned_edge=LEFT)
+        if getattr(self, "td", None) is not None:
+            self.remove(self.td)
+        self.td = moi
+        return FadeIn(moi, shift=UP * 0.2)
 
 
 class MatPhang:
@@ -87,34 +127,31 @@ class MatPhang:
 
 
 class MaTran(VGroup):
-    """Ma trận mở rộng 2x3, mỗi hàng mang màu của đường thẳng tương ứng."""
+    """Ma trận mở rộng, mỗi hàng một màu. `so` là danh sách các hàng, ghi bằng số hoặc LaTeX."""
 
-    COT, HANG = 1.15, 0.95
-
-    def __init__(self, so, tam):
+    def __init__(self, so, tam, cot=1.15, hang=0.95, co=60, mau=(XANH, DO, CAM)):
         super().__init__()
-        self.tam = np.array(tam, float)
-        self.o = [[self._so(so[i][j], i, j) for j in range(3)] for i in range(2)]
-        w, h = 1.85, 0.98
-        ngoac = VGroup(
-            *[
-                VMobject().set_points_as_corners(
-                    [self.tam + [s * (w - 0.22), h, 0], self.tam + [s * w, h, 0],
-                     self.tam + [s * w, -h, 0], self.tam + [s * (w - 0.22), -h, 0]]
-                )
-                for s in (-1, 1)
-            ]
-        ).set_stroke(MUC, 4)
-        vach = DashedLine(self.tam + [0.58, h - 0.08, 0], self.tam + [0.58, -h + 0.08, 0],
+        self.tam, self.cot, self.hang, self.co, self.mau = np.array(tam, float), cot, hang, co, mau
+        self.m, self.n = len(so), len(so[0])
+        self.o = [[self._so(v, i, j) for j, v in enumerate(h)] for i, h in enumerate(so)]
+        w, h = self.n * cot / 2 + 0.13, self.m * hang / 2 + 0.03
+        ngoac = VGroup(*[
+            VMobject().set_points_as_corners(
+                [self.tam + [s * (w - 0.22), h, 0], self.tam + [s * w, h, 0],
+                 self.tam + [s * w, -h, 0], self.tam + [s * (w - 0.22), -h, 0]])
+            for s in (-1, 1)
+        ]).set_stroke(MUC, 4)
+        x = (self.n / 2 - 1) * cot
+        vach = DashedLine(self.tam + [x, h - 0.08, 0], self.tam + [x, -h + 0.08, 0],
                           color=NHAT, stroke_width=2.5)
         self.ngoac = VGroup(ngoac, vach)
-        self.add(self.ngoac, *self.o[0], *self.o[1])
+        self.add(self.ngoac, *[x for h in self.o for x in h])
 
     def cho(self, i, j):
-        return self.tam + [(j - 1) * self.COT, (0.5 - i) * self.HANG, 0]
+        return self.tam + [(j - (self.n - 1) / 2) * self.cot, ((self.m - 1) / 2 - i) * self.hang, 0]
 
     def _so(self, v, i, j):
-        return MathTex(str(v), font_size=60, color=(XANH, DO)[i]).move_to(self.cho(i, j))
+        return MathTex(str(v), font_size=self.co, color=self.mau[i]).move_to(self.cho(i, j))
 
     def doi(self, i, j, v):
         """Animation thay số ở ô (i, j)."""
@@ -123,3 +160,9 @@ class MaTran(VGroup):
         self.o[i][j] = moi
         self.add(moi)
         return AnimationGroup(FadeOut(cu, shift=UP * 0.3), FadeIn(moi, shift=UP * 0.3))
+
+    def tru(self, i, j):
+        """Ô vàng đánh dấu phần tử trụ."""
+        return RoundedRectangle(corner_radius=0.12, width=self.cot * 0.82, height=self.hang * 0.86,
+                                stroke_width=0, fill_color=VANG, fill_opacity=1
+                                ).move_to(self.cho(i, j)).set_z_index(-1)

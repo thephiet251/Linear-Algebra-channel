@@ -1,34 +1,25 @@
-"""Giọng đọc tiếng Việt chạy ngay trên máy (Piper + giọng VAIS1000)."""
+"""Giọng đọc tiếng Anh chạy ngay trên máy (mô hình Kokoro, giọng nam am_michael)."""
 import hashlib
 import os
-import wave
 from pathlib import Path
 
-from piper_tts import PiperVoice, SynthesisConfig
+import soundfile as sf
+from kokoro_onnx import Kokoro
 
 GOC = Path(__file__).resolve().parent.parent
-MODEL = Path(os.environ.get("GIONG_DOC", GOC / "assets/vits-piper-vi_VN-vais1000-medium"))
+MODEL = Path(os.environ.get("GIONG_DOC", GOC / "assets/kokoro"))
 CACHE = GOC / "media/giong_doc"
-_giong = None
+GIONG = "am_michael"
+_may = None
 
 
-def doc(loi: str, cham: float = 1.3, nghi_cau: float = 0.35) -> tuple[str, float]:
+def doc(loi: str, toc_do: float = 0.95) -> tuple[str, float]:
     """Trả về (đường dẫn file wav, số giây). Câu đã đọc rồi thì lấy lại từ cache."""
-    global _giong
+    global _may
     CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / (hashlib.sha1(f"{cham}|{nghi_cau}|{loi}".encode()).hexdigest()[:16] + ".wav")
+    f = CACHE / (hashlib.sha1(f"{GIONG}|{toc_do}|{loi}".encode()).hexdigest()[:16] + ".wav")
     if not f.exists():
-        _giong = _giong or PiperVoice.load(str(MODEL / "vi_VN-vais1000-medium.onnx"))
-        tam = f.with_suffix(".tam")
-        with wave.open(str(tam), "wb") as w:
-            for i, cau in enumerate(_giong.synthesize(loi, SynthesisConfig(length_scale=cham))):
-                if i == 0:
-                    w.setnchannels(cau.sample_channels)
-                    w.setsampwidth(cau.sample_width)
-                    w.setframerate(cau.sample_rate)
-                else:  # nghỉ giữa hai câu
-                    w.writeframes(bytes(int(nghi_cau * cau.sample_rate) * cau.sample_width))
-                w.writeframes(cau.audio_int16_bytes)
-        tam.rename(f)
-    with wave.open(str(f)) as w:
-        return str(f), w.getnframes() / w.getframerate()
+        _may = _may or Kokoro(str(MODEL / "kokoro-v1.0.onnx"), str(MODEL / "voices-v1.0.bin"))
+        am, tan_so = _may.create(loi, voice=GIONG, speed=toc_do, lang="en-us")
+        sf.write(f, am, tan_so)
+    return str(f), sf.info(str(f)).duration

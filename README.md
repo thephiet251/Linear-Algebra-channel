@@ -8,7 +8,8 @@ Mã nguồn các video của kênh. Mỗi video giải trọn một bài tập, 
 
 | Bài | Nội dung | Mã nguồn | Thông tin đăng YouTube |
 |---|---|---|---|
-| 1 | Giải hệ hai phương trình bằng khử Gauss | [bai01.py](bai01/bai01.py) | [youtube.md](bai01/youtube.md) |
+| 1 | Giải hệ hai phương trình bằng khử Gauss, rồi cách làm nhanh | [bai01.py](bai01/bai01.py) | [youtube.md](bai01/youtube.md) |
+| 2 | Hệ ba ẩn: khử theo chỉ số tăng dần, rồi tự chọn trụ để tránh phân số | [bai02.py](bai02/bai02.py) | [youtube.md](bai02/youtube.md) |
 
 ## Dựng video
 
@@ -17,22 +18,25 @@ Cần Python 3.11 trở lên, [Manim](https://docs.manim.community/en/stable/ins
 ```bash
 pip install -r requirements.txt
 
-# Tải giọng đọc tiếng Việt (khoảng 64 MB)
-curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2 | tar xj -C assets
+# Tải giọng đọc tiếng Anh (khoảng 350 MB)
+G=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+mkdir -p assets/kokoro
+curl -L -o assets/kokoro/kokoro-v1.0.onnx $G/kokoro-v1.0.onnx
+curl -L -o assets/kokoro/voices-v1.0.bin $G/voices-v1.0.bin
 
-manim -qh --fps 30 bai01/bai01.py Bai01         # video và phụ đề .srt
+manim -qh --fps 30 bai01/bai01.py Bai01         # video
 manim -s -r 1280,720 bai01/bai01.py Bia01       # ảnh bìa
 ```
 
 Chạy lần lượt từng lệnh `manim`: hai lệnh chạy cùng lúc sẽ xoá nhầm file tạm của nhau.
 
-Kết quả nằm trong `media/`. Khi xem thử, thay `-qh --fps 30` bằng `-ql` cho nhanh.
+Kết quả nằm trong `media/`, phụ đề tiếng Việt và tiếng Anh nằm trong `media/phu_de/`. Đặt `CHU=en` trước lệnh `manim` nếu muốn chữ trên hình là tiếng Anh. Khi xem thử, thay `-qh --fps 30` bằng `-ql` cho nhanh.
 
 ## Thêm bài mới
 
-Tạo `baiNN/baiNN.py` với một lớp kế thừa `BaiGiai` trong [chung/khung.py](chung/khung.py). Hình vẽ trong khối `with self.giang("lời giảng")` chạy cùng lúc với giọng đọc. Nếu câu có ký hiệu, truyền thêm lời đọc viết bằng chữ, ví dụ `x + 2y` đọc là "ích cộng hai i".
+Tạo `baiNN/baiNN.py` với một lớp kế thừa `BaiGiai` trong [chung/khung.py](chung/khung.py). Hình vẽ trong khối `with self.giang(en, vi, loi)` chạy cùng lúc với giọng đọc. `en` và `vi` là phụ đề hai thứ tiếng. `loi` là lời đọc viết bằng chữ, cần khi câu có ký hiệu, ví dụ `x₁ = 2` đọc là "x one equals two".
 
 ## Ghi công
 
-- Giọng đọc: huấn luyện từ bộ dữ liệu [VAIS-1000](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus), giấy phép CC BY 4.0
+- Giọng đọc: mô hình [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), giọng am_michael, giấy phép Apache 2.0
 - Font chữ: Be Vietnam Pro, giấy phép [OFL](assets/fonts/OFL.txt)
