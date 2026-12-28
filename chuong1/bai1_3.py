@@ -5,64 +5,50 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="1.3", ten="Complex quadratic equations and n-th roots",
-    bia=("Complex", "quadratics", "and n-th roots", r"z^2 - (3+i)z + 4 + 3i = 0"),
-    mo_ta="Solve z² − (3 + i)z + 4 + 3i = 0. The hard part is the square root of a complex discriminant, and one extra equation makes it easy. Then we find n-th roots with the exponential form: z³ = 8i and z⁴ = −4.",
-    luyen="Solve (a) z² − 3z + 3 + i = 0, (b) z³ = −8.", dap_an="(a) Δ = −3 − 4i = (1 − 2i)², so z = 2 − i or z = 1 + i. (b) Modulus 2, arguments π/3, π, 5π/3, so z = 1 + i√3, −2, 1 − i√3.",
-    the="complex numbers, quadratic equation, discriminant, square root of a complex number, nth roots, roots of complex numbers, exponential form")
+    ma="1.3", ten="High powers of complex numbers without expanding",
+    bia=("High powers", "of complex numbers", "no expanding", r"\left(\frac{1+i\sqrt3}{1-i}\right)^{10}"),
+    mo_ta="Compute ((1 + i√3)/(1 − i))¹⁰, (1 + i)²⁰²⁷ and (1 + i√3)¹⁰ + (1 − i√3)¹⁰ without expanding. Then use the same idea to find cos 3θ.",
+    luyen="Compute (√3 + i)⁶ / (1 + i)⁸.", dap_an="Numerator: modulus 2⁶ = 64, argument 6 · π/6 = π, so −64. Denominator: (2i)⁴ = 16. The answer is −4.",
+    the="complex numbers, powers of complex numbers, trigonometric form, argument, De Moivre, conjugate, triple angle formula")
 
 
 class Bai1_3(Bai):
     def construct(self):
-        self.mo("Solve over the complex numbers", [r"z^2 - (3+i)z + 4 + 3i = 0", r"z^3 = 8i,\qquad z^4 = -4"],
-                "First, a quadratic with complex coefficients. The usual formula still works. The only new part is the square root. Then, we find cube roots, and nth roots.", 84)
+        self.mo("Compute without expanding", [r"\left(\frac{1+i\sqrt3}{1-i}\right)^{10}", r"(1+i)^{2027}", r"(1+i\sqrt3)^{10} + (1-i\sqrt3)^{10}"],
+                "Three high powers. Expanding them by hand would be painful. But each one takes only a few short lines.", 72)
+        O = Phang(goc=(3.5, -0.4), u=1.9, x=(-1.35, 1.35), y=(-1.35, 1.35), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
+        tron = lambda: Circle(1.9, color=NHAT, stroke_width=3).move_to(O.p(0, 0))
+        huong = lambda t, mau, **k: O.vec(np.cos(t), np.sin(t), mau, **k)
+        tu = huong(0, XANH)
+        self.canh("Start with the quotient. ^If we divide first, the argument is seven pi over twelve, which is not a nice one. So take the powers first, and divide at the end. ^The numerator has modulus two, and argument pi over three. ^Its tenth power has modulus two to the tenth, ^and argument ten pi over three. The picture shows the direction only. ^Subtract two full turns, four pi, and we get negative two pi over three.",
+                  r"\left(\frac{1+i\sqrt3}{1-i}\right)^{10} = \frac{(1+i\sqrt3)^{10}}{(1-i)^{10}}", (r"1+i\sqrt3:\;\; r = 2,\;\; \theta = \tfrac\pi3", XANH),
+                  [(r"(1+i\sqrt3)^{10}:\;\; r = 2^{10}", XANH), O.hinh, tron(), tu], Rotate(tu, 10 * PI / 3, about_point=O.p(0, 0)),
+                  (r"\theta = \tfrac{10\pi}3 - 4\pi = -\tfrac{2\pi}3", XANH), td="Powers first, then divide", lau=3, nghi=0.7)
+        self.canh("Now the denominator. ^Square it: one minus {i|eye}, squared, is negative {2i|two eye}. ^The tenth power is five of these squares. {i|eye} to the fifth is {i|eye}, so we get negative {32i|thirty two eye}. ^Its modulus is thirty two, and its argument is negative pi over two.",
+                  (r"~(1-i)^2 = 1 - 2i - 1 = -2i", DO), (r"(1-i)^{10} = (-2i)^5 = -32i", DO), [(r"r = 32,\;\; \theta = -\tfrac\pi2", DO), huong(-PI / 2, DO)], td="The denominator: square first", nghi=0.7)
+        self.canh("Divide the moduli: two to the tenth, over thirty two, is thirty two. ^Subtract the arguments: negative two pi over three, plus pi over two, is negative pi over six. ^Both are easy, so go back to the algebraic form. Thirty two times root three over two, and thirty two times negative one half. ^The answer is sixteen root three, minus {16i|sixteen eye}.",
+                  [r"~|z| = \tfrac{2^{10}}{32} = 32", (r"\arg z = -\tfrac{2\pi}3 + \tfrac\pi2 = -\tfrac\pi6", CAM), O.cung(-PI / 2, -2 * PI / 3, 0.9, CAM), huong(-PI / 6, CAM)],
+                  r"z = 32\left(\tfrac{\sqrt3}2 - \tfrac12 i\right)", (r"z = 16\sqrt3 - 16i", LUC), td="Divide", nghi=0.9)
+        self.het_hinh()
+        P = Phang(goc=(3.5, -1.6), u=1.5, x=(-1.5, 1.5), y=(-0.5, 2.4), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
+        self.canh("Next, a huge exponent. ^The same trick works. One plus {i|eye} has argument pi over four, so its square has argument pi over two. It is {2i|two eye}. ^Two thousand twenty seven is two times one thousand thirteen, plus one. So we have one thousand thirteen squares, and one factor left.",
+                  [r"~(1+i)^{2027}", P.hinh, P.vec(1, 1, XANH, "1+i"), (r"(1+i)^2 = 2i", XANH), P.vec(0, 2, XANH, "2i", (1.1, -0.3, 0))], r"= (2i)^{1013}\,(1+i)", td="A huge exponent", nghi=0.7)
+        self.canh("^Powers of {i|eye} repeat every four steps. One thousand thirteen is a multiple of four, plus one. So {i|eye} to that power is just {i|eye}. ^And {i|eye} times one plus {i|eye} is negative one plus {i|eye}. ^The answer is two to the one thousand thirteen, times negative one plus {i|eye}. No sine, no cosine.",
+                  (r"1013 = 4\cdot253 + 1 \;\Rightarrow\; i^{1013} = i", CAM), [r"i(1+i) = -1+i", P.vec(-1, 1, LUC, "-1+i")], (r"(1+i)^{2027} = 2^{1013}(-1+i)", LUC), nghi=0.9)
+        self.het_hinh()
+        x, y = np.cos(2 * PI / 3), np.sin(2 * PI / 3)
+        self.canh("Now the sum of two conjugates. ^The conjugate of a power is the power of the conjugate. So the two terms are conjugates too. ^Add them. The imaginary parts cancel, and we get twice the real part. ^We already know the first power: modulus two to the tenth, argument negative two pi over three. ^Its cosine is negative one half. So the sum is negative one thousand twenty four.",
+                  [r"~(1-i\sqrt3)^{10} = \overline{(1+i\sqrt3)^{10}}", O.hinh, tron(), O.vec(x, -y, XANH), O.vec(x, y, DO)],
+                  [(r"\text{sum} = 2\,\mathrm{Re}\,(1+i\sqrt3)^{10}", CAM), O.hinh_binh_hanh((x, -y), (x, y)), O.vec(2 * x, 0, LUC)],
+                  r"= 2\cdot 2^{10}\cos\left(-\tfrac{2\pi}3\right)", (r"= 2^{11}\cdot\left(-\tfrac12\right) = -1024", LUC), td="A sum of conjugates", nghi=0.9)
+        self.het_hinh()
         self.bang_rong()
-        self.canh("^Compute the discriminant. ^The square of {3 + i|three plus eye} is {8 + 6i|eight plus six eye}. ^Subtract sixteen plus {12i|twelve eye}, and we get {−8 − 6i|negative eight minus six eye}.",
-                  r"\Delta = (3+i)^2 - 4(4+3i)", r"\Delta = 8 + 6i - 16 - 12i", (r"\Delta = -8 - 6i", XANH), td="The discriminant")
-        self.bang(-6.3, 12.4, 2.3, 60, 0.3)
-        self.canh("^We need a number {a + bi|a plus b eye} whose square is delta. ^Match the real parts, ^and match the imaginary parts.",
-                  r"~(a+bi)^2 = -8-6i", r"a^2 - b^2 = -8", r"2ab = -6", td="Way 1: substitute")
-        self.canh("^From the second, b is negative three over a. ^Substituting gives an equation in a to the fourth. ^It works, but it is slow.",
-                  r"b = -\tfrac3a", r"a^4 + 8a^2 - 9 = 0", (r"a^2 = 1,\quad a = \pm1", LUC))
-        self.canh("Here is a faster way. ^The modulus of the square is the square of the modulus. ^So {a² + b²|a squared plus b squared} is the modulus of delta, which is ten.",
-                  r"~|a+bi|^2 = |\Delta|", (r"a^2 + b^2 = \sqrt{64+36} = 10", XANH), td="Way 2: use the modulus")
-        self.canh("^Put it next to the first equation. ^Add them: {a²|a squared} is one. Subtract: {b²|b squared} is nine. ^The product is negative, so the signs differ.",
-                  r"a^2 - b^2 = -8", r"a^2 = 1,\quad b^2 = 9", (r"ab<0:\quad \sqrt\Delta = \pm(1-3i)", LUC))
+        self.canh("One last use: a formula for cosine of three theta. ^Take modulus one. The cube multiplies the argument by three. ^Now expand the cube. Write c for cosine, and s for sine. ^The real parts must be equal. ^Replace s squared by one minus c squared, ^and we get four c cubed, minus three c.",
+                  r"~(\cos\theta + i\sin\theta)^3 = \cos3\theta + i\sin3\theta", r"(c+is)^3 = c^3 + 3ic^2s - 3cs^2 - is^3", (r"\cos3\theta = c^3 - 3cs^2", CAM), r"\cos3\theta = c^3 - 3c(1-c^2)",
+                  (r"\cos3\theta = 4\cos^3\theta - 3\cos\theta", LUC), td="A formula for cos 3θ", nghi=0.8)
+        self.canh("^Quick check with theta equal to pi over three. ^Four eighths minus three halves is negative one, which is cosine of pi.",
+                  (r"~\cos3\theta = 4\cos^3\theta - 3\cos\theta", LUC), r"\theta = \tfrac\pi3:\;\; \tfrac48 - \tfrac32 = -1 = \cos\pi\ \checkmark", nghi=0.8)
         self.bang()
-        P = Phang(goc=(3.7, -0.4), u=0.95, x=(-1, 3), y=(-1.8, 2.7), so=True, ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        giua = P.diem(1.5, 0.5, NHAT, r"\tfrac{3+i}{2}", LEFT)
-        z1, z2 = P.diem(2, -1, LUC, "2-i", RIGHT), P.diem(1, 2, LUC, "1+2i", UR)
-        self.canh("Now the usual formula. ^Start from the midpoint, {3 + i|three plus eye} over two. ^Step half of {1 − 3i|one minus three eye} each way. ^The roots are {2 − i|two minus eye}, and {1 + 2i|one plus two eye}.",
-                  [r"~z = \frac{3+i \pm (1-3i)}{2}", P.hinh, giua], [P.vec(0.5, -1.5, DO, tu=(1.5, 0.5)), P.vec(-0.5, 1.5, DO, tu=(1.5, 0.5))],
-                  [(r"z_1 = 2-i", LUC), (r"z_2 = 1+2i", LUC), z1, z2], td="The roots")
-        self.canh("Check without substituting. ^The roots must add up to {3 + i|three plus eye}, ^and multiply to {4 + 3i|four plus three eye}. They do.",
-                  r"z_1 + z_2 = 3+i\ \checkmark", r"z_1 z_2 = 4+3i\ \checkmark", nghi=0.8)
-        self.het_hinh()
-        self.canh("Now, nth roots. ^Here is a cube root: z cubed is {8i|eight eye}. ^{8i|Eight eye} has a simple argument, so use the exponential form. The modulus is eight, and the argument is pi over two. ^Write z with modulus r and argument theta. Cubing z cubes the modulus, and multiplies the argument by three.",
-                  r"~z^3 = 8i", (r"8i = 8\,e^{i\pi/2}", XANH), (r"z = r\,e^{i\theta} \;\Rightarrow\; z^3 = r^3 e^{3i\theta}", CAM), td="Cube roots", nghi=0.6)
-        self.canh("^Match the moduli. r cubed is eight, so r is two. ^Match the arguments. They can differ by a full turn, so add two k pi. ^Divide by three. Theta is pi over six, plus k times two pi over three.",
-                  (r"r^3 = 8 \;\Rightarrow\; r = 2", LUC), r"3\theta = \tfrac\pi2 + 2k\pi", (r"\theta = \tfrac\pi6 + k\,\tfrac{2\pi}3", LUC), nghi=0.8)
-        C = Phang(goc=(3.4, -0.3), u=1.05, x=(-2.6, 2.6), y=(-2.6, 2.6), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        c3 = np.sqrt(3)
-        cung0 = C.cung(PI / 6, 5 * PI / 6, 0.6, CAM, r"\tfrac{2\pi}3")
-        cung0[1].shift(RIGHT * 0.3)
-        self.canh("^All the roots lie on the circle of radius two. ^For k equals zero, the argument is pi over six, and z is root three plus {i|eye}. ^Turn by two pi over three: negative root three plus {i|eye}. ^Turn once more: negative {2i|two eye}. ^The next turn brings us back to the first root. So there are exactly three.",
-                  [r"~z = 2\,e^{i\left(\frac\pi6 + k\frac{2\pi}3\right)}", C.hinh, Circle(2 * 1.05, color=NHAT, stroke_width=3).move_to(C.p(0, 0))],
-                  [(r"k=0:\;\; \tfrac\pi6, \quad z_0 = \sqrt3 + i", LUC), C.vec(c3, 1, LUC, "z_0")],
-                  [(r"k=1:\;\; \tfrac{5\pi}6, \quad z_1 = -\sqrt3 + i", LUC), cung0, C.vec(-c3, 1, LUC, "z_1")],
-                  [(r"k=2:\;\; \tfrac{3\pi}2, \quad z_2 = -2i", LUC), C.cung(5 * PI / 6, 3 * PI / 2, 0.6, CAM, r"\tfrac{2\pi}3"), C.vec(0, -2, LUC, "z_2", (0.9, -0.9, 0))],
-                  [C.cung(3 * PI / 2, 13 * PI / 6, 0.6, CAM, r"\tfrac{2\pi}3")], td="Three roots, equal steps", nghi=0.8)
-        self.canh("^The three roots make an equilateral triangle. So they must add up to zero. ^Root three cancels, and {i|eye} plus {i|eye} minus {2i|two eye} is zero.",
-                  Polygon(C.p(c3, 1), C.p(-c3, 1), C.p(0, -2), stroke_color=VANG, stroke_width=4, fill_color=VANG, fill_opacity=0.25).set_z_index(-4),
-                  r"z_0 + z_1 + z_2 = 0\ \checkmark", nghi=0.8)
-        self.het_hinh()
-        self.canh("The same steps work for any n. ^Take the nth root of the modulus. ^Divide the argument by n. That is the first root. ^Then turn by two pi over n, until you have n roots.",
-                  [r"~z^n = \rho\,e^{i\varphi}", (r"|z| = \sqrt[n]{\rho}", XANH)], (r"\text{first argument: } \tfrac{\varphi}{n}", CAM), (r"\text{step: } \tfrac{2\pi}{n}, \quad n \text{ roots}", LUC), td="n-th roots", nghi=0.8)
-        F = Phang(goc=(3.4, -0.4), u=1.65, x=(-1.65, 1.65), y=(-1.55, 1.55), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        self.canh("Try it on z to the fourth equals negative four. ^The modulus is the fourth root of four, which is root two. ^Negative four has argument pi. Divide by four: pi over four. So the first root is one plus {i|eye}. ^The step is two pi over four, which is pi over two. ^And a turn by pi over two is just multiplying by {i|eye}. ^So multiply by {i|eye}, again and again. Negative one plus {i|eye}. ^Negative one minus {i|eye}. ^One minus {i|eye}. No more sines or cosines.",
-                  [r"~z^4 = -4 = 4e^{i\pi}", F.hinh, Circle(np.sqrt(2) * 1.65, color=NHAT, stroke_width=3).move_to(F.p(0, 0)), (r"|z| = \sqrt[4]{4} = \sqrt2", XANH)],
-                  [(r"\tfrac{\pi}{4} \;\Rightarrow\; z_0 = 1 + i", LUC), F.vec(1, 1, LUC, "z_0")], (r"\text{step } \tfrac{2\pi}4 = \tfrac\pi2", CAM), (r"\text{so multiply by } i", CAM),
-                  [(r"z_1 = i z_0 = -1 + i", LUC), F.vec(-1, 1, LUC, "z_1")], [(r"z_2 = i z_1 = -1 - i", LUC), F.vec(-1, -1, LUC, "z_2")], [(r"z_3 = i z_2 = 1 - i", LUC), F.vec(1, -1, LUC, "z_3")], td="Fourth roots of −4", nghi=0.8)
-        self.nho([r"z = \frac{-b \pm \sqrt\Delta}{2a}\;\text{ still works}", r"\sqrt\Delta:\;\; a^2-b^2,\;\; a^2+b^2 = |\Delta|,\;\; \text{sign of } ab", r"\text{Check with the sum and the product of the roots}", r"n\text{-th roots: } \sqrt[n]{\rho},\;\; \text{start at } \tfrac{\varphi}{n},\;\; \text{step } \tfrac{2\pi}{n}"],
-                 "To recap. ^The quadratic formula still works. ^For the square root, add the modulus equation, and use the sign of a b. ^Then check the sum and the product. ^For nth roots, take the root of the modulus, divide the argument by n, and turn in equal steps.")
-        self.luyen([r"z^2 - 3z + 3 + i = 0", r"z^3 = -8"], "Find all the roots.", "Your turn. Find all the roots of these two equations.", 84)
+        self.nho([r"\text{Powers first, then divide: } \arg(z^n) = n\arg z", r"(1+i)^2 = 2i,\qquad (1-i)^2 = -2i", r"z^n + \bar z^{\,n} = 2\,\mathrm{Re}(z^n)", r"\cos n\theta = \mathrm{Re}\,(\cos\theta + i\sin\theta)^n"],
+                 "To recap. ^Take the powers first, then divide. ^For one plus {i|eye} and one minus {i|eye}, square first. ^For a sum of conjugates, take twice the real part. ^And the real part of a power gives formulas for the cosine.")
+        self.luyen([r"\frac{(\sqrt3+i)^6}{(1+i)^8}"], "Powers first, then divide.", "Your turn. Compute this quotient without expanding.", 96)

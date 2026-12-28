@@ -5,36 +5,64 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="1.4", ten="Trigonometric form: a tenth power without expanding",
-    bia=("Tenth power", "in trigonometric form", "no expanding", r"\left(\frac{1+i\sqrt3}{1-i}\right)^{10}"),
-    mo_ta="Compute ((1 + i√3)/(1 − i))¹⁰. In trigonometric form, multiplying means adding arguments, so the tenth power takes two small calculations.",
-    luyen="Compute (√3 + i)⁶.", dap_an="Modulus 2⁶ = 64, argument 6 · π/6 = π, so the answer is −64.",
-    the="complex numbers, polar form, argument, De Moivre")
+    ma="1.4", ten="Complex quadratic equations and n-th roots",
+    bia=("Complex", "quadratics", "and n-th roots", r"z^2 - (3+i)z + 4 + 3i = 0"),
+    mo_ta="Solve z² − (3 + i)z + 4 + 3i = 0. The hard part is the square root of a complex discriminant, and one extra equation makes it easy. Then we find n-th roots with the exponential form: z³ = 8i and z⁴ = −4.",
+    luyen="Solve (a) z² − 3z + 3 + i = 0, (b) z³ = −8.", dap_an="(a) Δ = −3 − 4i = (1 − 2i)², so z = 2 − i or z = 1 + i. (b) Modulus 2, arguments π/3, π, 5π/3, so z = 1 + i√3, −2, 1 − i√3.",
+    the="complex numbers, quadratic equation, discriminant, square root of a complex number, nth roots, roots of complex numbers, exponential form")
 
 
 class Bai1_4(Bai):
     def construct(self):
-        self.mo("Compute the tenth power", [r"z = \left(\frac{1+i\sqrt3}{1-i}\right)^{10}"],
-                "Expanding a tenth power by hand would be painful. In polar form it takes two small calculations.", 84)
-        P = Phang(goc=(3.7, -0.4), u=1.15, x=(-1.8, 2.3), y=(-1.9, 2.3), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        a, b = P.vec(1, 3 ** .5, XANH, r"1+i\sqrt3"), P.vec(1, -1, DO, "1-i")
-        self.canh("^Draw the numerator and the denominator as arrows. ^The numerator has modulus two, and argument pi over three. ^The denominator has modulus root two, and argument negative pi over four.",
-                  [P.hinh, a, b], [(r"1+i\sqrt3:\;\; r = 2,\;\; \theta = \tfrac{\pi}{3}", XANH), P.cung(0, PI / 3, 0.6, XANH, r"\tfrac\pi3")],
-                  [(r"1-i:\;\; r = \sqrt2,\;\; \theta = -\tfrac{\pi}{4}", DO), P.cung(0, -PI / 4, 0.75, DO, r"-\tfrac\pi4")], td="Modulus and argument")
-        w = 7 * PI / 12
-        vw = P.vec(2 ** .5 * np.cos(w), 2 ** .5 * np.sin(w), CAM, "w")
-        self.canh("Dividing complex numbers divides the moduli, and subtracts the arguments. ^The modulus of the quotient is root two. ^Its argument is seven pi over twelve.",
-                  r"~|w| = \tfrac{2}{\sqrt2} = \sqrt2", [(r"\arg w = \tfrac\pi3 + \tfrac\pi4 = \tfrac{7\pi}{12}", CAM), vw], td="Divide")
-        self.canh("The tenth power raises the modulus to the tenth, and multiplies the argument by ten. ^Root two to the tenth is thirty two. ^Ten times the argument is thirty five pi over six.",
-                  (r"|z| = (\sqrt2)^{10} = 32", LUC), r"\arg z = \tfrac{70\pi}{12} = \tfrac{35\pi}{6}", td="Raise to the tenth power")
-        P2 = Phang(goc=(3.4, -0.4), u=0.07, x=(-32, 38), y=(-32, 38), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        v = P2.vec(32, 0, CAM)
-        self.canh("^An argument is only defined up to multiples of two pi. ^So subtract three full turns, thirty six pi over six. ^The principal argument is negative pi over six.",
-                  [FadeOut(VGroup(*[m for m in self.mobjects if m.z_index > -10 and m.get_left()[0] > 0.6])), P2.hinh, v],
-                  Rotate(v, 35 * PI / 6, about_point=P2.p(0, 0)), (r"\mathrm{Arg}\,z = \tfrac{35\pi}{6} - 6\pi = -\tfrac{\pi}{6}", LUC), lau=2.5, nghi=1.6)
-        z = P2.diem(16 * 3 ** .5, -16, LUC, r"16\sqrt3 - 16i", DOWN)
-        self.canh("^Now go back to the algebraic form. The cosine is root three over two, the sine is negative one half. ^So z is sixteen root three, minus {16i|sixteen eye}.",
-                  r"~z = 32\left(\cos\tfrac{-\pi}{6} + i\sin\tfrac{-\pi}{6}\right)", [(r"z = 16\sqrt3 - 16i", LUC), z], td="Back to algebraic form", nghi=0.9)
-        self.nho([r"|zw| = |z|\,|w|,\qquad \arg(zw) = \arg z + \arg w", r"\left|\tfrac zw\right| = \tfrac{|z|}{|w|},\qquad \arg\tfrac zw = \arg z - \arg w", r"|z^n| = |z|^n,\qquad \arg(z^n) = n\arg z", r"\text{The argument is defined up to } 2k\pi"],
-                 "To recap. ^Multiplying adds the arguments. ^Dividing subtracts them. ^The nth power multiplies the argument by n. ^And the argument is defined up to multiples of two pi.")
-        self.luyen([r"(\sqrt3 + i)^6"], "Compute it in trigonometric form.", "Your turn. Compute this power, using the trigonometric form.", 96)
+        self.mo("Solve over the complex numbers", [r"z^2 - (3+i)z + 4 + 3i = 0", r"z^3 = 8i,\qquad z^4 = -4"],
+                "First, a quadratic with complex coefficients. The usual formula still works. The only new part is the square root. Then, we find cube roots, and nth roots.", 84)
+        self.bang_rong()
+        self.canh("^Compute the discriminant. ^The square of {3 + i|three plus eye} is {8 + 6i|eight plus six eye}. ^Subtract sixteen plus {12i|twelve eye}, and we get {−8 − 6i|negative eight minus six eye}.",
+                  r"\Delta = (3+i)^2 - 4(4+3i)", r"\Delta = 8 + 6i - 16 - 12i", (r"\Delta = -8 - 6i", XANH), td="The discriminant")
+        self.bang(-6.3, 12.4, 2.3, 60, 0.3)
+        self.canh("^We need a number {a + bi|a plus b eye} whose square is delta. ^Match the real parts, ^and match the imaginary parts.",
+                  r"~(a+bi)^2 = -8-6i", r"a^2 - b^2 = -8", r"2ab = -6", td="Way 1: substitute")
+        self.canh("^From the second, b is negative three over a. ^Substituting gives an equation in a to the fourth. ^It works, but it is slow.",
+                  r"b = -\tfrac3a", r"a^4 + 8a^2 - 9 = 0", (r"a^2 = 1,\quad a = \pm1", LUC))
+        self.canh("Here is a faster way. ^The modulus of the square is the square of the modulus. ^So {a² + b²|a squared plus b squared} is the modulus of delta, which is ten.",
+                  r"~|a+bi|^2 = |\Delta|", (r"a^2 + b^2 = \sqrt{64+36} = 10", XANH), td="Way 2: use the modulus")
+        self.canh("^Put it next to the first equation. ^Add them: {a²|a squared} is one. Subtract: {b²|b squared} is nine. ^The product is negative, so the signs differ.",
+                  r"a^2 - b^2 = -8", r"a^2 = 1,\quad b^2 = 9", (r"ab<0:\quad \sqrt\Delta = \pm(1-3i)", LUC))
+        self.bang()
+        P = Phang(goc=(3.7, -0.4), u=0.95, x=(-1, 3), y=(-1.8, 2.7), so=True, ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
+        giua = P.diem(1.5, 0.5, NHAT, r"\tfrac{3+i}{2}", LEFT)
+        z1, z2 = P.diem(2, -1, LUC, "2-i", RIGHT), P.diem(1, 2, LUC, "1+2i", UR)
+        self.canh("Now the usual formula. ^Start from the midpoint, {3 + i|three plus eye} over two. ^Step half of {1 − 3i|one minus three eye} each way. ^The roots are {2 − i|two minus eye}, and {1 + 2i|one plus two eye}.",
+                  [r"~z = \frac{3+i \pm (1-3i)}{2}", P.hinh, giua], [P.vec(0.5, -1.5, DO, tu=(1.5, 0.5)), P.vec(-0.5, 1.5, DO, tu=(1.5, 0.5))],
+                  [(r"z_1 = 2-i", LUC), (r"z_2 = 1+2i", LUC), z1, z2], td="The roots")
+        self.canh("Check without substituting. ^The roots must add up to {3 + i|three plus eye}, ^and multiply to {4 + 3i|four plus three eye}. They do.",
+                  r"z_1 + z_2 = 3+i\ \checkmark", r"z_1 z_2 = 4+3i\ \checkmark", nghi=0.8)
+        self.het_hinh()
+        self.canh("Now, nth roots. ^Here is a cube root: z cubed is {8i|eight eye}. ^{8i|Eight eye} has a simple argument, so use the exponential form. The modulus is eight, and the argument is pi over two. ^Write z with modulus r and argument theta. Cubing z cubes the modulus, and multiplies the argument by three.",
+                  r"~z^3 = 8i", (r"8i = 8\,e^{i\pi/2}", XANH), (r"z = r\,e^{i\theta} \;\Rightarrow\; z^3 = r^3 e^{3i\theta}", CAM), td="Cube roots", nghi=0.6)
+        self.canh("^Match the moduli. r cubed is eight, so r is two. ^Match the arguments. They can differ by a full turn, so add two k pi. ^Divide by three. Theta is pi over six, plus k times two pi over three.",
+                  (r"r^3 = 8 \;\Rightarrow\; r = 2", LUC), r"3\theta = \tfrac\pi2 + 2k\pi", (r"\theta = \tfrac\pi6 + k\,\tfrac{2\pi}3", LUC), nghi=0.8)
+        C = Phang(goc=(3.4, -0.3), u=1.05, x=(-2.6, 2.6), y=(-2.6, 2.6), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
+        c3 = np.sqrt(3)
+        cung0 = C.cung(PI / 6, 5 * PI / 6, 0.6, CAM, r"\tfrac{2\pi}3")
+        cung0[1].shift(RIGHT * 0.3)
+        self.canh("^All the roots lie on the circle of radius two. ^For k equals zero, the argument is pi over six, and z is root three plus {i|eye}. ^Turn by two pi over three: negative root three plus {i|eye}. ^Turn once more: negative {2i|two eye}. ^The next turn brings us back to the first root. So there are exactly three.",
+                  [r"~z = 2\,e^{i\left(\frac\pi6 + k\frac{2\pi}3\right)}", C.hinh, Circle(2 * 1.05, color=NHAT, stroke_width=3).move_to(C.p(0, 0))],
+                  [(r"k=0:\;\; \tfrac\pi6, \quad z_0 = \sqrt3 + i", LUC), C.vec(c3, 1, LUC, "z_0")],
+                  [(r"k=1:\;\; \tfrac{5\pi}6, \quad z_1 = -\sqrt3 + i", LUC), cung0, C.vec(-c3, 1, LUC, "z_1")],
+                  [(r"k=2:\;\; \tfrac{3\pi}2, \quad z_2 = -2i", LUC), C.cung(5 * PI / 6, 3 * PI / 2, 0.6, CAM, r"\tfrac{2\pi}3"), C.vec(0, -2, LUC, "z_2", (0.9, -0.9, 0))],
+                  [C.cung(3 * PI / 2, 13 * PI / 6, 0.6, CAM, r"\tfrac{2\pi}3")], td="Three roots, equal steps", nghi=0.8)
+        self.canh("^The three roots make an equilateral triangle. So they must add up to zero. ^Root three cancels, and {i|eye} plus {i|eye} minus {2i|two eye} is zero.",
+                  Polygon(C.p(c3, 1), C.p(-c3, 1), C.p(0, -2), stroke_color=VANG, stroke_width=4, fill_color=VANG, fill_opacity=0.25).set_z_index(-4),
+                  r"z_0 + z_1 + z_2 = 0\ \checkmark", nghi=0.8)
+        self.het_hinh()
+        self.canh("The same steps work for any n. ^Take the nth root of the modulus. ^Divide the argument by n. That is the first root. ^Then turn by two pi over n, until you have n roots.",
+                  [r"~z^n = \rho\,e^{i\varphi}", (r"|z| = \sqrt[n]{\rho}", XANH)], (r"\text{first argument: } \tfrac{\varphi}{n}", CAM), (r"\text{step: } \tfrac{2\pi}{n}, \quad n \text{ roots}", LUC), td="n-th roots", nghi=0.8)
+        F = Phang(goc=(3.4, -0.4), u=1.65, x=(-1.65, 1.65), y=(-1.55, 1.55), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
+        self.canh("Try it on z to the fourth equals negative four. ^The modulus is the fourth root of four, which is root two. ^Negative four has argument pi. Divide by four: pi over four. So the first root is one plus {i|eye}. ^The step is two pi over four, which is pi over two. ^And a turn by pi over two is just multiplying by {i|eye}. ^So multiply by {i|eye}, again and again. Negative one plus {i|eye}. ^Negative one minus {i|eye}. ^One minus {i|eye}. No more sines or cosines.",
+                  [r"~z^4 = -4 = 4e^{i\pi}", F.hinh, Circle(np.sqrt(2) * 1.65, color=NHAT, stroke_width=3).move_to(F.p(0, 0)), (r"|z| = \sqrt[4]{4} = \sqrt2", XANH)],
+                  [(r"\tfrac{\pi}{4} \;\Rightarrow\; z_0 = 1 + i", LUC), F.vec(1, 1, LUC, "z_0")], (r"\text{step } \tfrac{2\pi}4 = \tfrac\pi2", CAM), (r"\text{so multiply by } i", CAM),
+                  [(r"z_1 = i z_0 = -1 + i", LUC), F.vec(-1, 1, LUC, "z_1")], [(r"z_2 = i z_1 = -1 - i", LUC), F.vec(-1, -1, LUC, "z_2")], [(r"z_3 = i z_2 = 1 - i", LUC), F.vec(1, -1, LUC, "z_3")], td="Fourth roots of −4", nghi=0.8)
+        self.nho([r"z = \frac{-b \pm \sqrt\Delta}{2a}\;\text{ still works}", r"\sqrt\Delta:\;\; a^2-b^2,\;\; a^2+b^2 = |\Delta|,\;\; \text{sign of } ab", r"\text{Check with the sum and the product of the roots}", r"n\text{-th roots: } \sqrt[n]{\rho},\;\; \text{start at } \tfrac{\varphi}{n},\;\; \text{step } \tfrac{2\pi}{n}"],
+                 "To recap. ^The quadratic formula still works. ^For the square root, add the modulus equation, and use the sign of a b. ^Then check the sum and the product. ^For nth roots, take the root of the modulus, divide the argument by n, and turn in equal steps.")
+        self.luyen([r"z^2 - 3z + 3 + i = 0", r"z^3 = -8"], "Find all the roots.", "Your turn. Find all the roots of these two equations.", 84)
