@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="5.3", ten="Matrix of a linear map in a new basis",
     bia=("Same map,", "simpler matrix", "choose a better basis", r"P^{-1}AP = \begin{bmatrix}3&0\\0&2\end{bmatrix}"),
-    mo_ta="Write a linear map in another basis. First from the definition, then in one row reduction. A good basis can turn a messy matrix into a diagonal one.",
+    mo_ta="Write a linear map in another basis. First from the definition, then in one row reduction. A good basis can turn a messy matrix into a diagonal one. Then go back from the matrix to the formula, with one basis or two.",
     luyen="f(x₁, x₂) = (x₂, x₁) and E = {(1, 1), (1, −1)}. Find the matrix of f in E.", dap_an="f(e₁) = e₁ and f(e₂) = −e₂, so the matrix is [1 0; 0 −1].",
     the="matrix of a linear map, change of basis, similar matrices")
 
@@ -33,6 +33,14 @@ class Bai5_3(Bai):
         self.canh("Usually you can't see the coordinates at a glance. Then do it all at once. ^Basis on the left, images on the right, as columns. ^Row two minus row one. ^Row one minus row two. ^The right side is the answer.",
                   [M, t], self.khu(M, 1, "R_2-R_1", "0 1 0 2"), self.khu(M, 0, "R_1-R_2", "1 0 3 0"), lambda: [FadeOut(M.nhan), (r"[f]_E = " + mt("3 0; 0 2"), LUC)], td="Way 2: reduce [E | f(E)]")
         self.canh("^It is the same as the formula P inverse, A, P. But you never have to compute an inverse.", [r"[f]_E = P^{-1}AP", r"\text{columns of } P:\; e_1, e_2"], nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 52, 0.26)
+        self.canh("Now go backwards. ^You know the matrix in E, and want the formula of f. ^Read the columns. The first says that f of {e₁|e one} is {e₁|e one}. ^The second says that f of {e₂|e two} is {e₁|e one} plus {2e₂|two e two}: three, five.",
+                  r"E = \{(1,1),\,(1,2)\},\qquad [f]_E = " + mt("1 1; 0 2"), (r"f(1,1) = 1e_1 + 0e_2 = (1,1)", XANH), (r"f(1,2) = 1e_1 + 2e_2 = (3,5)", DO), td="From the matrix back to f")
+        self.canh("Two vectors and their images: we know what to do. ^Subtract the rows. f of zero, one is two, four. ^Subtract again. f of one, zero is negative one, negative three. ^And here is the formula.",
+                  (r"f(0,1) = (3,5) - (1,1) = (2,4)", CAM), (r"f(1,0) = (1,1) - (2,4) = (-1,-3)", CAM), (r"f(x_1,x_2) = (-x_1 + 2x_2,\; -3x_1 + 4x_2)", LUC), nghi=0.9)
+        self.canh("What if there are two bases, E for the inputs, and F for the outputs? ^Read the columns the same way. But now the numbers are coordinates in F. ^g of {e₁|e one} is one {f₁|f one}, plus two {f₂|f two}. ^g of {e₂|e two} is {f₂|f two} plus {f₃|f three}. ^From here, the steps are the same.",
+                  [r"~F = \{(1,0,0),\,(1,1,0),\,(1,1,1)\},\qquad [g]_{E,F} = " + mt("1 0; 2 1; 0 1")], (r"g(1,1) = 1f_1 + 2f_2 = (3,2,0)", XANH), (r"g(1,2) = 1f_2 + 1f_3 = (2,2,1)", DO), (r"g(x_1,x_2) = (4x_1 - x_2,\; 2x_1,\; -x_1 + x_2)", LUC), td="Two bases", nghi=0.9)
         self.nho([r"\text{Column } j \text{ of } [f]_E = [f(e_j)]_E", r"[\,E \mid f(E)\,] \to [\,I \mid [f]_E\,]", r"[f]_E = P^{-1}AP,\quad [f(x)]_E = [f]_E\,[x]_E"],
                  "To recap. ^Column j is the image of {eⱼ|e j}, in coordinates of E. ^Reduce E next to f of E. ^And the formula is P inverse, A, P.")
         self.luyen([r"f(x_1,x_2) = (x_2, x_1)", r"E = \{(1,1),\,(1,-1)\}"], "Find the matrix of f in the basis E.", "Your turn. Find the matrix of this map in the basis E.", 80)

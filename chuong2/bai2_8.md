@@ -6,13 +6,14 @@ Determinant rules, and when a matrix is invertible | Linear Algebra 2.8
 
 ## Description
 
-Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible.
+Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.
 
 0:00 The problem
 0:15 The trap: det(3A)
 0:37 Inverses
 0:50 Is it invertible?
-1:13 Remember
+1:13 When the rows change
+1:35 Remember
 
 Practice: A is 3×3 with det A = 4. Find det(2A⁻¹). Leave your answer in the comments!
 

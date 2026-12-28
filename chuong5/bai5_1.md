@@ -6,12 +6,13 @@ Kernel and image of a linear map | Linear Algebra 5.1
 
 ## Description
 
-What does a linear map send to zero, and what can it reach? See the kernel and the image, test vectors with a parameter, and get both dimensions from one rank.
+What does a linear map send to zero, and what can it reach? See the kernel and the image, test vectors with a parameter, and get both dimensions from one rank. Then an image question in three dimensions: solve two equations, test the third.
 
 0:00 The problem
 0:25 Test the kernel
 0:43 One rank, two dimensions
-1:17 Remember
+1:17 Solve two, test the third
+1:37 Remember
 
 Practice: f(x₁, x₂) = (x₁ − 3x₂, 2x₁ − 6x₂). Find the dimensions of the kernel and the image. Leave your answer in the comments!
 

@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.4", ten="Change of basis matrix without the confusion",
     bia=("Change of", "basis", "which way does it go?", r"[x]_E = P_{E\leftarrow F}\,[x]_F"),
-    mo_ta="Find the matrix that turns F-coordinates into E-coordinates, first from the definition, then in two row operations. And a simple way to remember its direction.",
+    mo_ta="Find the matrix that turns F-coordinates into E-coordinates, first from the definition, then in two row operations. And a simple way to remember its direction. Then chain three bases, and recover an unknown basis.",
     luyen="P(E←F) = [2 0; 0 3] and P(F←G) = [1 1; 0 1]. Find P(E←G).", dap_an="P(E←G) = P(E←F) P(F←G) = [2 2; 0 3].",
     the="change of basis, transition matrix, coordinates")
 
@@ -39,6 +39,12 @@ class Bai3_4(Bai):
                   r"[y]_F = P_{E\leftarrow F}^{-1}\,[y]_E", r"= " + mt("2 -1; -1 1") + cot(3, 5), (r"[y]_F = " + cot(1, 2), LUC), td="Go backwards")
         self.canh("^Check in the usual coordinates. Both descriptions give the same vector, eight, thirteen.",
                   r"3(1,1) + 5(1,2) = (8,13) = 1(2,3) + 2(3,5)\ \checkmark", nghi=1)
-        self.nho([r"P_{E\leftarrow F} \text{ eats } F\text{-coordinates, returns } E\text{-coordinates}", r"[\,E \mid F\,] \to [\,I \mid P_{E\leftarrow F}\,]", r"P_{E\leftarrow F}\,P_{F\leftarrow G} = P_{E\leftarrow G}"],
-                 "To recap. ^Read the arrow: coordinates in F go in, coordinates in E come out. ^Reduce E next to F. ^And to chain two changes, multiply: the inner letters cancel.")
+        self.canh("Next type: three bases. ^You know the coordinates in G, and want the ones in E. Both matrices start from F. ^So go back from G to F first. You don't need an inverse, just solve this small system. b is one, so a is two. ^Then go forward to E: five, three.",
+                  r"~P_{E\leftarrow F} = " + mt("2 1; 1 1") + r",\;\; P_{G\leftarrow F} = " + mt("1 1; 0 1") + r",\;\; [x]_G = " + cot(3, 1), (mt("1 1; 0 1") + r"[x]_F = " + cot(3, 1) + r"\;\Rightarrow\; [x]_F = " + cot(2, 1), XANH),
+                  (r"[x]_E = " + mt("2 1; 1 1") + cot(2, 1) + "=" + cot(5, 3), LUC), td="Three bases", nghi=0.9)
+        self.canh("Last type: you know F and the matrix, and want the basis E. ^The columns of P say how to build F from E. In matrices, F equals E times P. ^So E is F times P inverse. ^The columns of the answer are {e₁|e one} and {e₂|e two}.",
+                  r"~F = E\,P_{E\leftarrow F},\quad F = " + mt("3 2; 4 3") + r",\quad P_{E\leftarrow F} = " + mt("2 1; 1 1"), r"E = F\,P^{-1} = " + mt("3 2; 4 3") + mt("1 -1; -1 2") + "=" + mt("1 1; 1 2"),
+                  (r"e_1 = (1,1),\quad e_2 = (1,2)", LUC), td="Find the basis E", nghi=0.9)
+        self.nho([r"P_{E\leftarrow F} \text{ eats } F\text{-coordinates, returns } E\text{-coordinates}", r"[\,E \mid F\,] \to [\,I \mid P_{E\leftarrow F}\,]", r"P_{E\leftarrow F}\,P_{F\leftarrow G} = P_{E\leftarrow G}", r"F = E\,P_{E\leftarrow F} \text{, with the vectors as columns}"],
+                 "To recap. ^Read the arrow: coordinates in F go in, coordinates in E come out. ^Reduce E next to F. ^To chain two changes, multiply: the inner letters cancel. ^And as matrices of columns, F equals E times P.")
         self.luyen([r"P_{E\leftarrow F} = " + mt("2 0; 0 3") + r",\quad P_{F\leftarrow G} = " + mt("1 1; 0 1")], "Find the matrix from G to E.", "Your turn. Find the matrix that goes from G to E.", 72)

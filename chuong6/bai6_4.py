@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="6.4", ten="Diagonalize a matrix and compute its powers",
     bia=("Compute", "A to the n", "diagonalize first", r"A^n = P\,D^n\,P^{-1}"),
-    mo_ta="Diagonalize a matrix, compute any power of it, and learn to tell when a matrix cannot be diagonalized. With a shortcut that skips the inverse of P.",
+    mo_ta="Diagonalize a matrix, compute any power of it, and learn to tell when a matrix cannot be diagonalized. With a shortcut that skips the inverse of P. Then a 3×3 matrix, and a square root of a matrix.",
     luyen="Compute Aⁿ for A = [1 2; 2 1].", dap_an="λ = 3 and −1. Aⁿ = ½[3ⁿ + (−1)ⁿ, 3ⁿ − (−1)ⁿ; 3ⁿ − (−1)ⁿ, 3ⁿ + (−1)ⁿ].",
     the="diagonalization, matrix power, eigenvalues, geometric multiplicity")
 
@@ -34,6 +34,14 @@ class Bai6_4(Bai):
         self.canh("Not every matrix can be diagonalized. ^Here, three is an eigenvalue of algebraic multiplicity two. ^But its eigenspace is only a line. The geometric multiplicity is one. ^That is less than two, so B is not diagonalizable.",
                   [r"B = " + mt("3 1; 0 3"), r"\lambda = 3:\; \text{algebraic mult. } 2", P.hinh, g, a, b], lambda: [Transform(g, P.luoi(((3, 1), (0, 3)), n=1, day=3, dam=0.6)), Transform(a, P.vec(3, 0, LUC)), Transform(b, P.vec(1, 3, DO)), (r"\text{geometric mult.} = \dim E_3 = 1", XANH)],
                   ("#Not diagonalizable, since 1 < 2", DO), td="When it fails", nghi=0.9, lau=1.6)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 54, 0.27)
+        self.canh("Now a three by three. ^Its eigenvalues are four, one and one. ^One counts twice, and its eigenspace is the plane x plus y plus z equals zero, of dimension two. The multiplicities agree, so C is diagonalizable. ^Put three independent eigenvectors in P, ^and the eigenvalues in D, in the same order.",
+                  r"C = " + mt("2 1 1; 1 2 1; 1 1 2") + r",\quad \lambda = 4,\,1,\,1", (r"\lambda = 1:\; \dim E_1 = 2 = \text{algebraic mult.}\ \checkmark", XANH), r"P = " + mt("1 1 1; 1 -1 0; 1 0 -1") + r",\quad D = " + mt("4 0 0; 0 1 0; 0 0 1"), None, td="A 3×3 matrix", nghi=0.8)
+        self.canh("For the powers, the shortcut still works, because there are only two different eigenvalues. ^Put in four, and one. ^Subtract to get a. Then b is one minus a. ^So this is every power of C, with no inverse of P.",
+                  [r"~C^n = aC + bI", r"4^n = 4a + b,\qquad 1 = a + b"], (r"a = \frac{4^n - 1}3,\qquad b = \frac{4 - 4^n}3", XANH), (r"C^n = \frac{4^n - 1}3\,C + \frac{4 - 4^n}3\,I", LUC), td="Powers of a 3×3", nghi=0.9)
+        self.canh("The same idea finds a square root. ^We want B squared equal to C. So the eigenvalues of B are square roots: two, and one. ^Put them in: {4a|four a} plus b is two, and a plus b is one. ^So B is C plus {2I|two I}, over three. ^Check the corner of B squared: sixteen plus one plus one, over nine. Two.",
+                  r"~B^2 = C:\quad B = aC + bI", r"4a + b = 2,\quad a + b = 1 \;\Rightarrow\; a = \tfrac13,\; b = \tfrac23", (r"B = \tfrac13(C + 2I) = \tfrac13" + mt("4 1 1; 1 4 1; 1 1 4"), LUC), (r"\tfrac{16+1+1}9 = 2\ \checkmark", LUC), td="A square root of a matrix", nghi=1)
         self.nho([r"A = PDP^{-1} \;\Rightarrow\; A^n = PD^nP^{-1}", r"\text{All eigenvalues different} \;\Rightarrow\; \text{diagonalizable}", r"\text{Otherwise: geometric multiplicity} = \text{algebraic multiplicity}"],
                  "To recap. ^Only D gets the power. ^If all eigenvalues are different, you can always diagonalize. ^Otherwise, each geometric multiplicity must equal the algebraic multiplicity.")
         self.luyen([r"A = " + mt("1 2; 2 1") + r",\qquad A^n = \;?"], "Test your answer with n = 1.", "Your turn. Find A to the n. And test your answer with n equals one.", 90)

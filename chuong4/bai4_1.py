@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="4.1", ten="Length, distance and angle with any inner product",
     bia=("A different", "dot product", "new lengths, new angles", r"(x,y) = 2x_1y_1 - x_1y_2 - x_2y_1 + 3x_2y_2"),
-    mo_ta="Change the inner product, and lengths and angles change with it. Compute them term by term, then faster with one symmetric matrix.",
+    mo_ta="Change the inner product, and lengths and angles change with it. Compute them term by term, then faster with one symmetric matrix. Then the same in three dimensions, where three products give everything.",
     luyen="With the same inner product, find the cosine of the angle between (1, 0) and (0, 1).", dap_an="(x, y) = −1, the lengths are √2 and √3, so cos = −1/√6.",
     the="inner product, euclidean space, norm, distance, angle, gram matrix")
 
@@ -35,6 +35,12 @@ class Bai4_1(Bai):
                   r"~G = " + mt("2 -1; -1 3"), r"(x,y) = x^T G\,y", td="Way 2: one matrix")
         self.canh("^Compute G v once: zero, five. ^Then dot it with anything. With u: zero. With v: ten.",
                   (r"Gv = " + cot(0, 5), DO), [r"(u,v) = u\cdot Gv = 0", (r"(v,v) = v\cdot Gv = 10", LUC)], nghi=1)
-        self.nho([r"|x| = \sqrt{(x,x)},\qquad d(x,y) = |x-y|", r"\cos\theta = \frac{(x,y)}{|x|\,|y|}", r"(x,y) = x^TGy:\;\; \text{compute } Gy \text{ once}"],
-                 "To recap. ^Length and distance come from the inner product. ^So does the angle. ^And with the matrix G, compute G y once, and reuse it. It works the same in three dimensions.")
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 54, 0.28)
+        self.canh("Now three dimensions, with the same method. ^Here is G, and two vectors. ^Compute G u once: two, zero, three. ^Dot it with u: five. Dot it with v: negative three. ^G v is one, three, negative four. Dot it with v: seven.",
+                  r"G = " + mt("2 1 0; 1 2 -1; 0 -1 3") + r",\quad u = (1,0,1),\;\; v = (0,1,-1)", (r"Gu = (2,0,3)", XANH), (r"(u,u) = 5,\qquad (u,v) = -3", XANH), (r"Gv = (1,3,-4),\quad (v,v) = 7", DO), td="Three dimensions")
+        self.canh("Those three numbers give everything. ^The cosine is negative three, over root thirty five. ^And the distance squared is five plus seven, minus two times negative three: eighteen. You never compute u minus v.",
+                  [r"~(u,u) = 5,\quad (u,v) = -3,\quad (v,v) = 7", (r"\cos\theta = \frac{-3}{\sqrt5\,\sqrt7} = -\frac{3}{\sqrt{35}}", LUC)], (r"d^2 = 5 + 7 - 2(-3) = 18,\quad d = 3\sqrt2", LUC), nghi=1)
+        self.nho([r"|x| = \sqrt{(x,x)},\qquad d(x,y) = |x-y|", r"\cos\theta = \frac{(x,y)}{|x|\,|y|}", r"(x,y) = x^TGy:\;\; \text{compute } Gy \text{ once}", r"d(x,y)^2 = (x,x) + (y,y) - 2(x,y)"],
+                 "To recap. ^Length and distance come from the inner product. ^So does the angle. ^And with the matrix G, compute G y once, and reuse it. ^And the distance needs no new product.")
         self.luyen([r"(x,y) = 2x_1y_1 - x_1y_2 - x_2y_1 + 3x_2y_2", r"x = (1,0),\quad y = (0,1)"], "Find the cosine of the angle between x and y.", "Your turn. Same inner product. Find the cosine of the angle between these two.", 64)

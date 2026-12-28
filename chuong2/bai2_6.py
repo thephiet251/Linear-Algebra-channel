@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.6", ten="Leslie matrix: predict a population",
     bia=("Leslie", "matrix", "three years ahead", r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0")),
-    mo_ta="Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time.",
+    mo_ta="Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.",
     luyen="With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years.", dap_an="x₁ = (80, 5), x₂ = (20, 40), so the total is 60.",
     the="leslie matrix, population model, application")
 
@@ -39,6 +39,10 @@ class Bai2_6(Bai):
                   [r"~2\cdot120 + 3\cdot20 = 300", r"0.5\cdot172 = 86", r"0.4\cdot120 = 48", *B(3)], (r"300 + 86 + 48 = 434", LUC))
         self.canh("One tip. The answer is L cubed times {x₀|x zero}. ^But don't compute L cubed. ^Multiply the vector three times: that is twenty seven products, instead of sixty three.",
                   r"~x_3 = L^3x_0", (r"x_3 = L\,(L\,(L\,x_0))", LUC), td="Faster: keep it a vector", nghi=0.9)
-        self.nho([r"\text{First row: daughters per female}", r"\text{Below the diagonal: survival rates}", r"\text{Multiply the vector, not the matrix}"],
-                 "To recap. ^The first row holds the births. ^Below the diagonal are the survival rates. ^And multiply the vector, not the matrix.")
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 58, 0.32)
+        self.canh("One more question: go back a year. ^Suppose this is the population now. What was it last year? ^You don't need the inverse of L. Start with the survival rows. ^Half of group one is fifty, so group one had one hundred. ^Forty percent of group two is twenty four, so group two had sixty. ^Then the births give group three: forty.",
+                  r"L\,x = " + cot(240, 50, 24) + r",\qquad x = " + cot("a", "b", "c") + r"= \;?", None, (r"0.5a = 50 \;\Rightarrow\; a = 100", XANH), (r"0.4b = 24 \;\Rightarrow\; b = 60", DO), (r"2\cdot60 + 3c = 240 \;\Rightarrow\; c = 40", CAM), td="Go back one year", nghi=0.9)
+        self.nho([r"\text{First row: daughters per female}", r"\text{Below the diagonal: survival rates}", r"\text{Multiply the vector, not the matrix}", r"\text{Going back: start with the survival rows}"],
+                 "To recap. ^The first row holds the births. ^Below the diagonal are the survival rates. ^Multiply the vector, not the matrix. ^And to go back, start with the survival rows.")
         self.luyen([r"L = " + mt("0 4; 0.5 0") + r",\quad x_0 = " + cot(10, 20)], "What is the total after 2 years?", "Your turn. What is the total population after two years?", 80)

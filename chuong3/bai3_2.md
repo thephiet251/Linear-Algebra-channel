@@ -6,12 +6,13 @@ Spanning sets, bases and rank | Linear Algebra 3.2
 
 ## Description
 
-Four vectors in three dimensions: find the rank, decide whether they span the space, and pull out a basis. Counting answers half of it before any computation.
+Four vectors in three dimensions: find the rank, decide whether they span the space, and pull out a basis. Counting answers half of it before any computation. Then the same question with a parameter.
 
 0:00 The problem
-0:18 Find the rank
+0:19 Find the rank
 0:46 See it
-1:06 Remember
+1:06 With a parameter
+1:30 Remember
 
 Practice: For which m is {(1, 2), (3, m)} a basis of R²? Leave your answer in the comments!
 

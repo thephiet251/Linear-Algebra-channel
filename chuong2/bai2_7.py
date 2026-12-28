@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.7", ten="Determinants: area first, then a fast 3×3",
     bia=("Determinant", "of a 3×3", "one smart pivot", r"\begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"),
-    mo_ta="What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot.",
+    mo_ta="What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.",
     luyen="Compute the determinant of [2 1 4; 3 2 5; 1 3 2].", dap_an="det = 2(4 − 15) − 1(6 − 5) + 4(9 − 2) = −22 − 1 + 28 = 5.",
     the="determinant, cofactor expansion, row operations, area")
 
@@ -38,6 +38,17 @@ class Bai2_7(Bai):
         self.canh("^Expand along column three. Only one term survives. ^The corner sign is plus. ^Negative twelve minus eight is negative twenty.",
                   r"D = +1\cdot\begin{vmatrix}-4&-2\\-4&3\end{vmatrix}", FadeIn(MathTex(r"\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}", font_size=40, color=NHAT).move_to([3.2, -2.5, 0])),
                   (r"= -12 - 8 = -20", LUC), nghi=0.9)
+        self.het_hinh()
+        G = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 7 2 4;1 1 1 2".split(";")], [-3.6, 0.2, 0], cot=1.1, hang=1.0, vach=0)
+        self.canh("For a four by four, making zeros first is the only sensible way. ^Use the one in the corner. ^Row two minus twice row one. ^Row three minus three times row one. ^Row four minus row one.",
+                  [G, G.tru(0, 0)], self.khu(G, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(G, 2, "R_3-3R_1", "0 1 2 1"), self.khu(G, 3, "R_4-R_1", "0 -1 1 1"), td="A 4×4 determinant")
+        self.bang(x=1.3, rong=5.2, y=1.7)
+        self.canh("Again, with the next one. ^Row three minus row two, ^and row four plus row two. ^Only a two by two is left: zero minus four. ^The determinant is negative four.",
+                  self.khu(G, 2, "R_3-R_2", "0 0 1 2"), self.khu(G, 3, "R_4+R_2", "0 0 2 0"), lambda: [FadeOut(G.nhan), Create(SurroundingRectangle(VGroup(G.o[2][2], G.o[2][3], G.o[3][2], G.o[3][3]), color=LUC, buff=0.18, stroke_width=4)), r"\det = 1\cdot1\cdot\begin{vmatrix}1&2\\2&0\end{vmatrix}"], (r"= 0 - 4 = -4", LUC), nghi=0.8)
+        self.het_hinh()
+        self.bang_rong()
+        self.canh("Last type: find m, when the determinant is given. ^Expand along the row that contains m. Then m appears only once. ^m times negative three, ^minus one times negative five, ^plus two times one. ^That must be one, so m is two.",
+                  r"\begin{vmatrix}m&1&2\\1&0&3\\2&1&1\end{vmatrix} = 1", (r"m(-3)", XANH), (r"-\,1\,(-5)", DO), lambda: [*[FadeOut(d) for d in self.dong[-2:]], self.dong.pop() and self.dong.pop() and None, r"-3m + 5 + 2 = 1"], (r"m = 2", LUC), td="Find m", nghi=0.9)
         self.nho([r"\text{Row} + k\cdot\text{another row}: \det \text{ unchanged}", r"\text{Make zeros first, with the easiest pivot}", r"\text{Expand along the line with the most zeros}"],
                  "To recap. ^Adding a multiple of another row changes nothing. ^So make zeros first, with the easiest pivot. ^Then expand along the line with the most zeros.")
         self.luyen([r"\begin{vmatrix}2&1&4\\3&2&5\\1&3&2\end{vmatrix}"], "Which pivot makes it easy?", "Your turn. Compute this determinant. Which pivot makes it easy?", 90)

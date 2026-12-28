@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="6.1", ten="Eigenvalues and eigenvectors of a 2 by 2 matrix",
     bia=("Eigenvalues", "in 10 seconds", "trace and determinant", r"\lambda^2 - 7\lambda + 10 = 0"),
-    mo_ta="See what an eigenvector is, find eigenvalues with the characteristic equation, then get them almost instantly from the trace and determinant.",
+    mo_ta="See what an eigenvector is, find eigenvalues with the characteristic equation, then get them almost instantly from the trace and determinant. Then find a parameter from a given eigenvector or eigenvalue.",
     luyen="Find the eigenvalues and eigenvectors of [1 2; 2 1].", dap_an="Trace 2, determinant −3: λ = 3 with (1, 1), and λ = −1 with (1, −1).",
     the="eigenvalue, eigenvector, characteristic polynomial, trace, determinant")
 
@@ -33,6 +33,8 @@ class Bai6_1(Bai):
         self.bang_rong()
         self.canh("What if you are given the eigenvector? ^For which m is two, one an eigenvector? ^Don't use the determinant. Just multiply. ^The first entry, eight, is four times two. So lambda is four. ^Then two plus m must be four times one. m is two.",
                   r"B = " + mt("3 2; 1 m") + r",\quad x = (2,1)", r"Bx = (8,\; 2+m)", (r"8 = \lambda\cdot2 \;\Rightarrow\; \lambda = 4", XANH), (r"2 + m = 4 \;\Rightarrow\; m = 2", LUC), td="With a parameter", nghi=0.9)
-        self.nho([r"Ax = \lambda x,\quad x \neq 0", r"2\times2:\quad \lambda^2 - (\mathrm{tr}\,A)\lambda + \det A = 0", r"\text{Given an eigenvector? Just compute } Ax"],
-                 "To recap. ^An eigenvector keeps its direction. ^For two by two, use the trace and the determinant. ^And if you already have the vector, just multiply.")
+        self.canh("And if you are given the eigenvalue? ^For which m is one an eigenvalue? ^Subtract one on the diagonal. The determinant must be zero. ^Three minus {3m|three m} is zero, so m is one. ^The trace gives the other eigenvalue for free: six minus one is five.",
+                  r"~C = " + mt("2 m; 3 4") + r",\quad \lambda = 1", r"\det(C - I) = \begin{vmatrix}1&m\\3&3\end{vmatrix} = 0", (r"3 - 3m = 0 \;\Rightarrow\; m = 1", LUC), (r"\lambda_2 = \mathrm{tr}\,C - 1 = 6 - 1 = 5", XANH), td="Given the eigenvalue", nghi=0.9)
+        self.nho([r"Ax = \lambda x,\quad x \neq 0", r"2\times2:\quad \lambda^2 - (\mathrm{tr}\,A)\lambda + \det A = 0", r"\text{Given an eigenvector? Just compute } Ax", r"\text{Given an eigenvalue? } \det(A - \lambda I) = 0"],
+                 "To recap. ^An eigenvector keeps its direction. ^For two by two, use the trace and the determinant. ^If you already have the vector, just multiply. ^And if you already have the eigenvalue, set the determinant to zero.")
         self.luyen([mt("1 2; 2 1")], "Find the eigenvalues and eigenvectors.", "Your turn. Find the eigenvalues, and the eigenvectors.", 96)

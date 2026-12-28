@@ -6,12 +6,13 @@ Leslie matrix: predict a population | Linear Algebra 2.6
 
 ## Description
 
-Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time.
+Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.
 
 0:00 The problem
 0:27 Year by year
 0:53 Faster: keep it a vector
-1:07 Remember
+1:07 Go back one year
+1:30 Remember
 
 Practice: With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years. Leave your answer in the comments!
 

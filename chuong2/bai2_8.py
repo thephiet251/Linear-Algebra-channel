@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.8", ten="Determinant rules, and when a matrix is invertible",
     bia=("Determinant", "rules", "watch out for det(3A)", r"\det(3A^2B^T) = \;?"),
-    mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible.",
+    mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.",
     luyen="A is 3×3 with det A = 4. Find det(2A⁻¹).", dap_an="2³ · 1/4 = 2.",
     the="determinant properties, inverse, invertible matrix, parameter")
 
@@ -37,6 +37,10 @@ class Bai2_8(Bai):
         self.canh("^Row three minus twice row one. ^Expand along the first column: ^negative one, minus m minus four. That is three minus m.",
                   self.khu(M, 2, "R_3-2R_1", "0 m-4 -1"), r"\det = 1\cdot\begin{vmatrix}1&1\\m-4&-1\end{vmatrix}", r"= -1 - (m-4) = 3 - m")
         self.canh("^So the matrix is invertible for every m, except three.", (r"m \neq 3", LUC), nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 56, 0.3)
+        self.canh("One more type. You know one determinant, and the rows are changed. ^The rows are a, b, c, and the determinant is five. ^What if the first row is doubled, and three times a is added to c? ^Doubling a row doubles the determinant. ^Adding a multiple of another row changes nothing. ^So the answer is ten.",
+                  r"\det\begin{bmatrix}a\\b\\c\end{bmatrix} = 5", r"\det\begin{bmatrix}2a\\b\\c+3a\end{bmatrix} = \;?", None, None, (r"= 2\cdot5 = 10", LUC), td="When the rows change", nghi=0.9)
         self.nho([r"\det(AB) = \det A\cdot\det B,\quad \det A^T = \det A", r"\det(kA) = k^n\det A \;\text{ for an } n\times n \text{ matrix}", r"\det A^{-1} = \tfrac{1}{\det A},\quad \text{invertible} \iff \det A \neq 0"],
                  "To recap. ^Products multiply, and transposes change nothing. ^A number k comes out as k to the n. ^And a matrix is invertible exactly when its determinant is not zero.")
         self.luyen([r"A \text{ is } 3\times3,\quad \det A = 4", r"\det(2A^{-1}) = \;?"], "Mind the trap.", "Your turn. Mind the trap.", 76)

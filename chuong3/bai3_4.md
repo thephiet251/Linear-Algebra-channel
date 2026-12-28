@@ -6,14 +6,16 @@ Change of basis matrix without the confusion | Linear Algebra 3.4
 
 ## Description
 
-Find the matrix that turns F-coordinates into E-coordinates, first from the definition, then in two row operations. And a simple way to remember its direction.
+Find the matrix that turns F-coordinates into E-coordinates, first from the definition, then in two row operations. And a simple way to remember its direction. Then chain three bases, and recover an unknown basis.
 
 0:00 The problem
 0:10 Which way does it go?
 0:24 Way 1: vector by vector
 0:36 Way 2: reduce [E | F]
 0:52 Go backwards
-1:14 Remember
+1:13 Three bases
+1:33 Find the basis E
+1:52 Remember
 
 Practice: P(E←F) = [2 0; 0 3] and P(F←G) = [1 1; 0 1]. Find P(E←G). Leave your answer in the comments!
 

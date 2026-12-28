@@ -34,6 +34,7 @@ Source code for the YouTube channel **Linear Algebra, Step by Step**. Each video
 | 2.12 | Matrix equations: solve AX = 2X + B | [bai2_12.py](chuong2/bai2_12.py) | [bai2_12.md](chuong2/bai2_12.md) |
 | 2.13 | Two receipts, three prices: do you need to know them all? | [bai2_13.py](chuong2/bai2_13.py) | [bai2_13.md](chuong2/bai2_13.md) |
 | 2.14 | Find the currents in a two-loop circuit | [bai2_14.py](chuong2/bai2_14.py) | [bai2_14.md](chuong2/bai2_14.md) |
+| 2.15 | Traffic flow: find the cars on every street | [bai2_15.py](chuong2/bai2_15.py) | [bai2_15.md](chuong2/bai2_15.md) |
 
 ### Chapter 3: Vector spaces
 

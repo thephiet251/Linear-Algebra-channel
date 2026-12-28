@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.1", ten="Linear independence and linear combinations",
     bia=("Dependent or", "independent?", "one elimination, two answers", r"v = au_1 + bu_2 + cu_3 \;?"),
-    mo_ta="Are three vectors independent? Is v a combination of them? One elimination answers both questions, and one normal vector tests any v.",
+    mo_ta="Are three vectors independent? Is v a combination of them? One elimination answers both questions, and one normal vector tests any v. Then a parameter, and vectors given without any numbers.",
     luyen="With the same u₁, u₂, u₃, is (1, 1, 1) a linear combination of them?", dap_an="No. The normal vector is n = (5, −2, −1), and n · (1, 1, 1) = 2, which is not zero.",
     the="linear independence, linear combination, span, vector space")
 
@@ -39,6 +39,14 @@ class Bai3_1(Bai):
         self.canh("^To test many vectors v, find one normal vector of the plane, with the cross product. ^A vector is in the plane exactly when its dot product with n is zero.",
                   [r"n = u_1\times u_2 = (5,-2,-1)"], r"v \in \text{plane} \iff n\cdot v = 0")
         self.canh("^For v: five, minus zero, minus five. Zero, so v is in the plane.", [(r"5\cdot1 - 2\cdot0 - 1\cdot5 = 0\ \checkmark", LUC), K.vec((1, 0, 5), LUC, "v")], nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 56, 0.3)
+        self.canh("With a parameter, the determinant does all the work. ^For which m are these three dependent? ^Expand, and it is {2m|two m} minus six. ^So they are dependent only when m is three.",
+                  r"u_1 = (1,2,1),\;\; u_2 = (2,m,4),\;\; u_3 = (1,1,3)", r"\begin{vmatrix}1&2&1\\2&m&4\\1&1&3\end{vmatrix} = 2m - 6", (r"\text{dependent} \iff m = 3", LUC), td="With a parameter", nghi=0.8)
+        self.canh("Sometimes there are no numbers at all. ^u, v and w are independent. What about these three sums? ^Write their coordinates in u, v, w, as columns. ^The determinant is two, not zero. So the sums are independent too.",
+                  r"~u + v,\quad v + w,\quad w + u", r"\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix} = 2", (r"\neq 0 \;\Rightarrow\; \text{independent}", LUC), td="No numbers at all")
+        self.canh("^With differences, it is even quicker. ^Add all three, and everything cancels. So they are dependent.",
+                  r"u - v,\quad v - w,\quad w - u", (r"(u-v) + (v-w) + (w-u) = 0:\; \text{dependent}", DO), nghi=0.8)
         self.nho([r"\text{Vectors in columns: one pivot per vector} = \text{independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{Square case: } \det = 0 \iff \text{dependent}"],
                  "To recap. ^Put the vectors in columns. A pivot in every column means independent. ^No contradiction on the right means v is a combination. ^And in the square case, just check the determinant.")
         self.luyen([r"(1,1,1) = a\,u_1 + b\,u_2 + c\,u_3 \;?"], "Same three vectors.", "Your turn. With the same three vectors, can you build one, one, one?", 84)

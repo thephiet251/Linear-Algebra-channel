@@ -6,12 +6,14 @@ Eigenvalues of a 3 by 3 matrix, long way and shortcut | Linear Algebra 6.2
 
 ## Description
 
-Find the eigenvalues and eigenspaces of a 3 by 3 matrix. First with a determinant that factors nicely, then with a shortcut that never writes a cubic.
+Find the eigenvalues and eigenspaces of a 3 by 3 matrix. First with a determinant that factors nicely, then with a shortcut that never writes a cubic. Plus matrices with zeros in a column, and triangular ones.
 
 0:00 The problem
 0:31 Eigenspaces
 0:54 Way 2: no cubic
-1:18 Remember
+1:17 Zeros in a column
+1:34 Its eigenvector
+2:01 Remember
 
 Practice: Find the eigenvalues of [5 2 2; 2 5 2; 2 2 5]. Leave your answer in the comments!
 

@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="5.5", ten="Projection and reflection across a plane in 3D",
     bia=("Reflect across", "a plane", "using only its normal", r"P = I - \frac{nn^T}{n\cdot n}"),
-    mo_ta="Project onto a plane and reflect across it, using nothing but the normal vector. Then turn both into matrices, with quick checks that catch mistakes.",
+    mo_ta="Project onto a plane and reflect across it, using nothing but the normal vector. Then turn both into matrices, with quick checks that catch mistakes, and high powers for free.",
     luyen="Project (1, 2, 3) onto the plane x₁ + x₂ + x₃ = 0.", dap_an="Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (−1, 0, 1).",
     the="orthogonal projection matrix, reflection matrix, plane, linear transformation")
 
@@ -34,6 +34,10 @@ class Bai5_5(Bai):
                   FadeIn(MathTex(r"S = 2P - I = \frac19" + mt("1 -4 -8; -4 7 -4; -8 -4 1"), font_size=54, color=DO).move_to([-6.3, -1.5, 0], aligned_edge=LEFT)), nghi=0.8)
         self.canh("^The trace catches mistakes. For the projection it is eighteen ninths, two: the dimension of the plane. ^For the reflection it is one.",
                   FadeIn(MathTex(r"\mathrm{tr}\,P = \tfrac{18}{9} = 2", font_size=54, color=LUC).move_to([4.4, 1.4, 0])), FadeIn(MathTex(r"\mathrm{tr}\,S = \tfrac99 = 1", font_size=54, color=DO).move_to([4.4, -1.5, 0])), nghi=1)
+        self.het_hinh()
+        self.bang_rong()
+        self.canh("These two matrices also have very easy powers. ^Project twice: the second time, nothing moves. So P squared is P. ^Reflect twice, and you are back where you started. S squared is the identity. ^So any high power is immediate. ^An even power of S is the identity, and an odd one is S.",
+                  (r"P^2 = P", LUC), (r"S^2 = I", DO), (r"P^{100} = P", LUC), (r"S^{100} = I,\qquad S^{101} = S", DO), td="High powers for free", nghi=0.9)
         self.nho([r"\text{Projection}:\; v - \frac{v\cdot n}{n\cdot n}\,n,\qquad P = I - \frac{nn^T}{n\cdot n}", r"\text{Reflection}:\; v - 2\,\frac{v\cdot n}{n\cdot n}\,n,\qquad S = 2P - I", r"\text{Check}:\; \mathrm{tr}\,P = 2,\;\; \mathrm{tr}\,S = 1"],
                  "To recap. ^Remove the normal component once to project. ^Remove it twice to reflect. ^And check the trace.")
         self.luyen([r"x_1 + x_2 + x_3 = 0,\qquad v = (1,2,3)"], "Find the projection of v onto the plane.", "Your turn. Find the projection of v onto this plane.", 80)

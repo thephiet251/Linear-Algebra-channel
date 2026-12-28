@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.2", ten="Matrix multiplication and matrix polynomials",
     bia=("Polynomial", "of a matrix", "factor it first", r"f(A) = A^2 - 3A + 2I"),
-    mo_ta="Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus a shortcut for the trace of ABᵀ.",
+    mo_ta="Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a shortcut for the trace of ABᵀ, and a high power found from its pattern.",
     luyen="Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3].", dap_an="f(A) = (A − I)(A + I) = [0 2; 0 2]·[2 2; 0 4] = [0 8; 0 8].",
     the="matrix multiplication, matrix polynomial, trace, transpose")
 
@@ -44,9 +44,14 @@ class Bai2_2(Bai):
                   r"~x^2 - 3x + 2 = (x-1)(x-2)", (r"f(A) = (A - I)(A - 2I)", XANH), td="Way 2: factor first")
         self.canh("^Just subtract on the diagonals, ^and do a single multiplication. Same answer.",
                   r"= " + mt("0 2; 3 -1") + mt("-1 2; 3 -2"), (r"f(A) = " + mt("6 -4; -6 8"), LUC), nghi=0.9)
+        self.canh("Before you multiply, look at the sizes. ^Here are two matrices, both two by three. ^A times B does not exist: three columns do not match two rows. ^A times B transpose works, and it is two by two.",
+                  r"~A = " + mt("2 1 0; 1 -1 3") + r",\;\; B = " + mt("1 4 2; 0 2 1"), (r"AB:\;\; (2\times3)(2\times3) \quad \times", DO), (r"AB^T:\;\; (2\times3)(3\times2) \to 2\times2\ \checkmark", LUC), td="Check the sizes")
         self.canh("One more shortcut. ^Suppose you only need the trace of A times B transpose. ^You don't need the product at all. ^Multiply matching entries, and add everything up.",
                   [r"~A = " + mt("2 1 0; 1 -1 3") + r",\;\; B = " + mt("1 4 2; 0 2 1")], r"\mathrm{tr}(AB^T) = \sum a_{ij}\,b_{ij}",
                   [r"= (2 + 4 + 0) + (0 - 2 + 3)", (r"= 7", LUC)], td="Bonus: a trace shortcut", nghi=0.9)
-        self.nho([r"(AB)_{ij} = \text{row } i \text{ of } A \cdot \text{column } j \text{ of } B", r"\text{In } f(A), \text{ the constant } c \text{ becomes } cI", r"\text{Factor } f \text{ first when you can}"],
-                 "To recap. ^Row times column. ^A constant becomes a multiple of the identity. ^And factor the polynomial first, when you can.")
+        self.bang(-6.3, 12.4, 2.3, 54, 0.3)
+        self.canh("Last type: a high power. ^Compute the first few, and watch what changes. ^Every multiplication by A adds two in the corner. ^So after n steps, the corner is {2n|two n}. ^With n equal to two thousand twenty seven, there is nothing left to compute.",
+                  [r"~A = " + mt("1 2; 0 1") + r",\quad A^2 = " + mt("1 4; 0 1")], r"A^3 = " + mt("1 6; 0 1"), (r"A^n = " + mt("1 2n; 0 1"), LUC), (r"n = 2027:\;\; 2n = 4054", CAM), td="High powers: find the pattern", nghi=0.9)
+        self.nho([r"(AB)_{ij} = \text{row } i \text{ of } A \cdot \text{column } j \text{ of } B", r"\text{In } f(A), \text{ the constant } c \text{ becomes } cI", r"\text{Factor } f \text{ first when you can}", r"\text{High power: compute } A^2,\, A^3 \text{ and find the pattern}"],
+                 "To recap. ^Row times column. ^A constant becomes a multiple of the identity. ^Factor the polynomial first, when you can. ^And for a high power, look for the pattern.")
         self.luyen([r"f(x) = x^2 - 1,\quad A = " + mt("1 2; 0 3")], "Compute f(A).", "Your turn. Compute f of A, with just one multiplication.", 76)

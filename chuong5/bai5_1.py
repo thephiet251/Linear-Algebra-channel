@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="5.1", ten="Kernel and image of a linear map",
     bia=("Kernel and", "image", "what vanishes, what remains", r"\dim\ker f + \dim\mathrm{im}\,f = n"),
-    mo_ta="What does a linear map send to zero, and what can it reach? See the kernel and the image, test vectors with a parameter, and get both dimensions from one rank.",
+    mo_ta="What does a linear map send to zero, and what can it reach? See the kernel and the image, test vectors with a parameter, and get both dimensions from one rank. Then an image question in three dimensions: solve two equations, test the third.",
     luyen="f(x₁, x₂) = (x₁ − 3x₂, 2x₁ − 6x₂). Find the dimensions of the kernel and the image.", dap_an="The rank is 1, so dim im f = 1 and dim ker f = 2 − 1 = 1. The kernel is spanned by (3, 1).",
     the="linear transformation, kernel, image, rank nullity theorem")
 
@@ -39,6 +39,10 @@ class Bai5_1(Bai):
                   (r"\dim\mathrm{im}\,f = r(A) = 2", XANH), (r"\dim\ker f = 3 - 2 = 1", DO))
         self.canh("^Is m, two, two in the kernel? Row two says yes for the last two entries. ^Row one: m plus two minus four is zero. So m is two.",
                   r"(m,2,2):\;\; -3\cdot2 + 3\cdot2 = 0\ \checkmark", (r"m + 2 - 4 = 0 \;\Rightarrow\; m = 2", LUC), nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 58, 0.32)
+        self.canh("One more image question, from two dimensions to three. ^For which m can this vector come out? ^Three equations, but only two unknowns. ^Solve the two easiest: {x₂|x two} is one, and {x₁|x one} is two. ^The third equation is a test. It gives three, so m is three.",
+                  r"f(x_1,x_2) = (x_1 + x_2,\;\; x_1 + 2x_2,\;\; 2x_1 - x_2)", r"(3,4,m) \in \mathrm{im}\,f \,?", (r"x_1 + x_2 = 3,\quad x_1 + 2x_2 = 4 \;\Rightarrow\; x_2 = 1,\; x_1 = 2", XANH), (r"m = 2\cdot2 - 1 = 3", LUC), td="Solve two, test the third", nghi=0.9)
         self.nho([r"x \in \ker f:\; \text{plug in and get } 0", r"y \in \mathrm{im}\,f:\; \text{the system } f(x) = y \text{ has a solution}", r"\dim\ker f + \dim\mathrm{im}\,f = n,\quad \dim\mathrm{im}\,f = r(A)"],
                  "To recap. ^For the kernel, plug in and get zero. ^For the image, a system must have a solution. ^And find only the rank. The other dimension is a subtraction.")
         self.luyen([r"f(x_1,x_2) = (x_1 - 3x_2,\; 2x_1 - 6x_2)"], "Find the dimensions of the kernel and the image.", "Your turn. What are the dimensions of the kernel and the image?", 72)

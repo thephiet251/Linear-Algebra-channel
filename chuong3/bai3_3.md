@@ -6,12 +6,13 @@ Coordinates of a vector in another basis | Linear Algebra 3.3
 
 ## Description
 
-The same vector has different coordinates in a different basis. Find them in the plane, then for a polynomial, by matching the easiest coefficient first.
+The same vector has different coordinates in a different basis. Find them in the plane, then for a polynomial, by matching the easiest coefficient first. And go back from coordinates to the vector.
 
 0:00 The problem
 0:17 Solve for the coordinates
 0:36 Polynomials too
-1:07 Remember
+1:06 From coordinates to the vector
+1:21 Remember
 
 Practice: E = {(1, 1), (1, −1)}. Find the coordinates of v = (5, 1). Leave your answer in the comments!
 

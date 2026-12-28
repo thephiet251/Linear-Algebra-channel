@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.3", ten="Coordinates of a vector in another basis",
     bia=("Coordinates in", "a new basis", "same arrow, new numbers", r"[v]_E = \begin{bmatrix}2\\3\end{bmatrix}"),
-    mo_ta="The same vector has different coordinates in a different basis. Find them in the plane, then for a polynomial, by matching the easiest coefficient first.",
+    mo_ta="The same vector has different coordinates in a different basis. Find them in the plane, then for a polynomial, by matching the easiest coefficient first. And go back from coordinates to the vector.",
     luyen="E = {(1, 1), (1, −1)}. Find the coordinates of v = (5, 1).", dap_an="[v]_E = (3, 2), because 3(1, 1) + 2(1, −1) = (5, 1).",
     the="coordinates, basis, vector space, polynomials")
 
@@ -42,6 +42,8 @@ class Bai3_3(Bai):
         self.canh("^You could write a three by three system. ^But look: only the first one contains {x²|x squared}. So a is two. ^Only the second contains x. So b is three. ^The constants: two plus three plus c is eight. So c is three.",
                   r"f = a(x^2+1) + b(x+1) + c", (r"x^2:\;\; a = 2", XANH), (r"x:\;\; b = 3", DO), [(r"1:\;\; a + b + c = 8 \;\Rightarrow\; c = 3", CAM)])
         self.canh("^The coordinates are two, three, three. ^Always match the coefficient that involves only one unknown first.", (r"[f]_E = (2,\,3,\,3)^T", LUC), None, nghi=0.8)
+        self.canh("The other direction is easier. ^You know the coordinates, and want the polynomial. ^Just multiply and add: one, negative two, and four. ^That gives {x²|x squared} minus {2x|two x} plus three.",
+                  r"~[g]_E = (1,\,-2,\,4)^T,\qquad g = \;?", r"g = 1(x^2+1) - 2(x+1) + 4\cdot1", (r"g = x^2 - 2x + 3", LUC), td="From coordinates to the vector", nghi=0.8)
         self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{The order of the basis vectors matters}", r"\text{Match the easiest coefficient first}"],
                  "To recap. ^Coordinates are the weights of the basis vectors. ^Their order matters. ^And match the easiest coefficient first.")
         self.luyen([r"E = \{(1,1),\,(1,-1)\},\quad v = (5,1)"], "Find the coordinates of v in E.", "Your turn. Find the coordinates of v in this basis.", 84)

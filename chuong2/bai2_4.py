@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.4", ten="Inverse of a 3×3 matrix by row operations",
     bia=("Inverse of", "a 3×3", "one clean sweep", r"[\,A \mid I\,] \to [\,I \mid A^{-1}]"),
-    mo_ta="Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why the method works, and check the answer in seconds.",
+    mo_ta="Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why the method works, and check the answer in seconds. Then find an inverse from an equation such as A² − 3A + 2I = 0.",
     luyen="Find the inverse of [2 1; 5 3].", dap_an="[3 −1; −5 2]: swap the diagonal, flip the other two signs, and divide by the determinant, which is 1.",
     the="inverse matrix, row operations, gauss jordan")
 
@@ -34,6 +34,10 @@ class Bai2_4(Bai):
                   r"A\cdot" + cot(6, -3, 1) + "=" + cot("6-6+1", "12-15+3", "6-9+3"), (r"=" + cot(1, 0, 0) + r"\ \checkmark", LUC), None, td="A quick check", nghi=0.6)
         self.canh("And for a two by two, skip the row operations. ^Swap the diagonal, change two signs, and divide by the determinant.",
                   r"~\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}", td="Faster for 2×2", nghi=1.2)
-        self.nho([r"[\,A \mid I\,] \longrightarrow [\,I \mid A^{-1}\,]", r"\text{Go down first, then up}", r"\text{A zero row on the left means: no inverse}"],
-                 "To recap. ^Turn A into the identity, and the identity turns into the inverse. ^Go down first, then up. ^And if a zero row appears on the left, there is no inverse.")
+        self.canh("Sometimes you are not given A, only an equation for it. ^For example, A squared minus {3A|three A} plus {2I|two I} is zero. ^Move the identity to the other side, and take A out as a factor. ^So A times something is the identity. That something is the inverse.",
+                  r"~A^2 - 3A + 2I = 0", r"A\,(3I - A) = 2I", (r"A^{-1} = \tfrac12(3I - A)", LUC), td="Inverse from an equation", nghi=0.8)
+        self.canh("And three rules you will use all the time. ^For a product, the order is reversed. ^The transpose can be done before or after. ^And a number k becomes one over k.",
+                  r"~(AB)^{-1} = B^{-1}A^{-1}", r"(A^T)^{-1} = (A^{-1})^T", r"(kA)^{-1} = \tfrac1k\,A^{-1}", td="Rules for inverses", nghi=0.8)
+        self.nho([r"[\,A \mid I\,] \longrightarrow [\,I \mid A^{-1}\,]", r"\text{Go down first, then up}", r"\text{A zero row on the left means: no inverse}", r"(AB)^{-1} = B^{-1}A^{-1}"],
+                 "To recap. ^Turn A into the identity, and the identity turns into the inverse. ^Go down first, then up. ^If a zero row appears on the left, there is no inverse. ^And the inverse of a product reverses the order.")
         self.luyen([mt("2 1; 5 3") + "^{-1}"], "Find the inverse.", "Your turn. Find this inverse.", 96)

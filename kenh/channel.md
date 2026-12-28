@@ -67,6 +67,7 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 12. Matrix equations: solve AX = 2X + B | Linear Algebra 2.12
 13. Two receipts, three prices: do you need to know them all? | Linear Algebra 2.13
 14. Find the currents in a two-loop circuit | Linear Algebra 2.14
+15. Traffic flow: find the cars on every street | Linear Algebra 2.15
 
 ### 3. Vector Spaces
 

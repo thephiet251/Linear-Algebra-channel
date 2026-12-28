@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.5", ten="Basis and dimension of a subspace",
     bia=("Basis of a", "subspace", "span and null space", r"\dim F = n - r"),
-    mo_ta="Two kinds of subspaces: a span and the solutions of a homogeneous system. Find a basis and the dimension of each, and test whether a vector belongs.",
+    mo_ta="Two kinds of subspaces: a span and the solutions of a homogeneous system. Find a basis and the dimension of each, and test whether a vector belongs. Then a null space in four dimensions, and how to tell that a set is a subspace.",
     luyen="In R⁴, what is the dimension of the solutions of x₁ + x₂ = 0, x₃ − x₄ = 0?", dap_an="4 − 2 = 2. A basis is (1, −1, 0, 0), (0, 0, 1, 1).",
     the="subspace, span, null space, basis, dimension")
 
@@ -34,6 +34,19 @@ class Bai3_5(Bai):
                   None, [(r"b_1 = (1,0,1)", XANH), b1], [(r"b_2 = (0,1,2)", DO), b2], nghi=0.9)
         self.canh("Here is the time saver. ^If you only need the dimension, don't solve anything. ^It is the number of unknowns, minus the rank.",
                   r"~\dim = \text{unknowns} - \text{rank}", (r"\dim G = 3 - 1 = 2", LUC), td="Dimension only", nghi=0.8)
+        self.het_hinh()
+        A = MaTran([r.split() for r in "1 2 1 1;1 3 2 0".split(";")], [-3.6, 1.0, 0], cot=1.1, hang=1.05, vach=0)
+        self.bang(x=1.0, rong=5.6, y=1.7)
+        self.canh("Two equations in four unknowns. ^Write the coefficients. ^Row two minus row one. ^Two pivots, so the dimension is four minus two: two.",
+                  A, self.khu(A, 1, "R_2-R_1", "0 1 1 -1"), lambda: [FadeOut(A.nhan), A.tru(0, 0), A.tru(1, 1), (r"\dim = 4 - 2 = 2", LUC)], td="A null space in four dimensions")
+        self.canh("^{x₃|x three} and {x₄|x four} are free. Solve for the other two. ^Row two gives {x₂|x two}. ^Then row one gives {x₁|x one}: {x₃|x three} minus {3x₄|three x four}.",
+                  None, r"x_2 = -x_3 + x_4", r"x_1 = x_3 - 3x_4")
+        self.canh("^Set one free variable to one, the other to zero, and read both basis vectors.",
+                  [(r"b_1 = (1,-1,1,0)", XANH), (r"b_2 = (-3,1,0,1)", DO)], nghi=1.2)
+        self.het_hinh()
+        self.bang_rong()
+        self.canh("How do you show that a set is a subspace? ^Check that it contains zero, ^that it keeps sums, ^and that it keeps multiples. ^A homogeneous equation always passes. ^But with a one on the right, zero fails. So this is not a subspace.",
+                  r"0 \in F", r"x, y \in F \;\Rightarrow\; x + y \in F", r"x \in F \;\Rightarrow\; kx \in F", (r"x_1 + 2x_2 - x_3 = 0 \quad \checkmark", LUC), (r"x_1 + 2x_2 - x_3 = 1 \quad \times", DO), td="Is it a subspace?", nghi=0.9)
         self.nho([r"\text{Span: row reduce, keep the nonzero rows}", r"AX = 0:\; \text{one basis vector per free variable}", r"\dim \mathrm{Null}(A) = n - r(A)"],
                  "To recap. ^For a span, row reduce, and keep the nonzero rows. ^For a homogeneous system, you get one basis vector per free variable. ^The dimension is n minus the rank.")
         self.luyen([r"\{x \in \mathbb{R}^4 : x_1 + x_2 = 0,\;\; x_3 - x_4 = 0\}"], "What is the dimension? Give a basis.", "Your turn. What is the dimension of this subspace? And can you give a basis?", 72)

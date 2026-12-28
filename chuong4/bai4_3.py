@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="4.3", ten="Project a vector onto a plane",
     bia=("Orthogonal", "projection", "remove the normal component", r"p = x - \frac{x\cdot n}{n\cdot n}\,n"),
-    mo_ta="Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal component.",
+    mo_ta="Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal component. Then the same with a weighted inner product.",
     luyen="Project (3, 3, 0) onto the plane x₁ + x₂ + x₃ = 0.", dap_an="Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (1, 1, −2).",
     the="orthogonal projection, distance to a plane, normal vector, euclidean space")
 
@@ -29,7 +29,11 @@ class Bai4_3(Bai):
         self.canh("^How much of n is inside x? x dot n is three, and n dot n is three. So exactly one copy. ^Take it away, and what is left is the projection.",
                   r"\frac{x\cdot n}{n\cdot n} = \frac{1 - 2 + 4}{3} = 1", (r"p = x - 1\cdot n = (0,3,3)", LUC))
         self.canh("^The distance comes for free. It is the length of the component we removed: root three.", (r"d(x,F) = |n| = \sqrt3", DO), nghi=0.9)
-        self.canh("^If the inner product has weights, nothing changes. Just use the weighted product everywhere, including when you find n.", "#Weighted product: same steps", nghi=0.7)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 56, 0.3)
+        self.canh("If the inner product has weights, the steps are the same. ^Here the weights are one, two, one, and the plane is given by an equation. ^Divide each coefficient by its weight: n is one, one, negative one. ^Now use the weighted product. x with n is eight, and n with n is four. ^So remove two copies of n. ^Quick check: three, minus two, minus one is zero, so p is on the plane.",
+                  [r"(x,y) = x_1y_1 + 2x_2y_2 + x_3y_3", r"F:\;\; x_1 + 2x_2 - x_3 = 0,\qquad x = (5,1,-1)"], (r"n = (1,1,-1)", DO), r"(x,n) = 5 + 2 + 1 = 8,\qquad (n,n) = 1 + 2 + 1 = 4", (r"p = x - 2n = (3,-1,1)", LUC), (r"3 + 2(-1) - 1 = 0\ \checkmark", LUC), td="With weights", nghi=0.8)
+        self.canh("^The distance is twice the length of n. Its length is two, so the distance is four.", (r"d(x,F) = 2\,|n| = 2\cdot2 = 4", DO), nghi=0.9)
         self.nho([r"x - p \;\text{ is orthogonal to } F", r"p = x - \frac{(x,n)}{(n,n)}\,n", r"d(x,F) = |x - p|"],
                  "To recap. ^x minus p is orthogonal to F. ^For a plane, just remove the normal component. ^And the distance is the length of what you removed.")
         self.luyen([r"F:\; x_1 + x_2 + x_3 = 0,\qquad x = (3,3,0)"], "Find the projection of x onto F.", "Your turn. Project x onto this plane.", 80)

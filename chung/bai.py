@@ -172,7 +172,9 @@ class Bai(BaiGiai):
                    ).arrange(DOWN, buff=0.7, aligned_edge=LEFT)
         if g.width > 12.4:
             g.scale(12.4 / g.width)
-        g.move_to([-6.1, 0.2, 0], aligned_edge=LEFT)
+        if g.height > 5.6:  # bốn ý có phân số thì cao, không để chạm tiêu đề
+            g.scale(5.6 / g.height)
+        g.move_to([-6.1, min(0.2, 2.45 - g.height / 2), 0], aligned_edge=LEFT)
         self.canh(loi, *[FadeIn(x, shift=RIGHT * 0.3) for x in g], td=td)
 
     def luyen(self, de, hoi, loi, co=72):

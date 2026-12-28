@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.5", ten="Markov chains: where do the customers end up?",
     bia=("Markov", "steady state", "inflow = outflow", r"M = " + mt("0.8 0.1; 0.2 0.9")),
-    mo_ta="Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways.",
+    mo_ta="Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.",
     luyen="Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state?", dap_an="0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.",
     the="markov chain, transition matrix, steady state, application")
 
@@ -41,6 +41,12 @@ class Bai2_5(Bai):
                   [*self.xoa(), m1, MathTex("0.2a", font_size=34, color=XANH).next_to(m1, UP, 0.08)], [m2, MathTex("0.1b", font_size=34, color=DO).next_to(m2, DOWN, 0.08), r"\text{out of A} = \text{into A}"],
                   [r"0.2a = 0.1b", (r"b = 2a \;\Rightarrow\; a = 4,\; b = 8", LUC)], td="Way 2: balance the flow")
         self.canh("^And notice: the starting numbers did not matter. Only the total did.", "#Any starting split settles here.", nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 50, 0.24)
+        self.canh("With three shops, the same idea works. ^Here is the matrix, for the same twelve thousand customers. ^Look at C. It loses half of c, and gains ten percent of {a|eigh} and of b. ^But a plus b is twelve minus c. So c is two.",
+                  r"M = " + mt("0.7 0.1 0.3; 0.2 0.8 0.2; 0.1 0.1 0.5") + r",\qquad a + b + c = 12", (r"\text{C:}\;\; 0.5c = 0.1a + 0.1b", CAM), (r"0.5c = 0.1(12 - c) \;\Rightarrow\; c = 2", CAM), td="Three shops")
+        self.canh("^Now A. It loses thirty percent, and gains ten percent of b and thirty percent of c. ^Replace b by ten minus a, and a is four. ^So b is six.",
+                  (r"\text{A:}\;\; 0.3a = 0.1b + 0.3c", XANH), (r"0.3a = 0.1(10 - a) + 0.6 \;\Rightarrow\; a = 4", XANH), (r"(a,b,c) = (4,\,6,\,2)", LUC), nghi=0.9)
         self.nho([r"\text{Each column of } M \text{ adds up to } 1", r"\text{After } n \text{ steps: } M^n x_0", r"\text{Steady state: } Mx = x, \text{ or inflow} = \text{outflow}"],
                  "To recap. ^Each column of a Markov matrix adds up to one. ^After n steps, multiply by M to the n. ^And at the steady state, inflow equals outflow.")
         self.luyen([r"\text{A} \to \text{B}: 30\% \qquad \text{B} \to \text{A}: 10\%", r"\text{Total: } 800"], "Find the steady state.", "Your turn. Thirty percent move from A to B, ten percent from B to A, and there are eight hundred customers. Find the steady state.", 64)

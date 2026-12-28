@@ -6,11 +6,12 @@ Projection and reflection across a plane in 3D | Linear Algebra 5.5
 
 ## Description
 
-Project onto a plane and reflect across it, using nothing but the normal vector. Then turn both into matrices, with quick checks that catch mistakes.
+Project onto a plane and reflect across it, using nothing but the normal vector. Then turn both into matrices, with quick checks that catch mistakes, and high powers for free.
 
 0:00 The problem
 0:38 Check
-1:18 Remember
+1:18 High powers for free
+1:41 Remember
 
 Practice: Project (1, 2, 3) onto the plane x₁ + x₂ + x₃ = 0. Leave your answer in the comments!
 

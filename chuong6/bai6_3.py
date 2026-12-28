@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="6.3", ten="Eigenvalues of A², A⁻¹ and any polynomial in A",
     bia=("Skip the", "matrix algebra", "just plug in λ", r"\lambda \;\to\; \lambda^2 - 2\lambda + \frac{10}{\lambda}"),
-    mo_ta="Need the eigenvalues of A² − 2A + 10A⁻¹? Don't compute that matrix. Put each eigenvalue into the same expression, and keep the eigenvectors.",
+    mo_ta="Need the eigenvalues of A² − 2A + 10A⁻¹? Don't compute that matrix. Put each eigenvalue into the same expression, and keep the eigenvectors. Then high powers, the determinant and the trace come for free.",
     luyen="A is 2 by 2 with eigenvalues 1 and 2. Find the eigenvalues and the determinant of A³ + I.", dap_an="1³ + 1 = 2 and 2³ + 1 = 9, so the determinant is 18.",
     the="eigenvalue properties, matrix polynomial, inverse, eigenvector")
 
@@ -31,6 +31,10 @@ class Bai6_3(Bai):
         self.canh("Here is another favorite question. ^u and v are eigenvectors, for two and for five. Find A of {2u|two u} plus {3v|three v}. ^You don't need the matrix. Each part is just stretched by its own number. ^{2u|Two u} becomes {4u|four u}, and {3v|three v} becomes {15v|fifteen v}.",
                   [r"Au = 2u,\quad Av = 5v", r"A(2u + 3v) = \;?", P.hinh, a, b, c], r"= 2\,Au + 3\,Av",
                   lambda: [Transform(a, P.vec(2, -4, TIM, "4u", (-1, -0.2, 0))), Transform(b, P.vec(5, 5, LUC, "15v", (-0.6, 0.8, 0))), Transform(c, P.vec(7, 1, CAM)), (r"= 4u + 15v", LUC)], td="Combining eigenvectors", nghi=1, lau=1.6)
+        self.het_hinh()
+        self.bang_rong()
+        self.canh("The same works for any power. ^Apply A ten times. ^u is multiplied by two to the tenth, and v by five to the tenth. ^And you can also get the determinant and the trace of B, without B. ^Multiply its eigenvalues: eighty five. ^Add them: twenty two.",
+                  r"A^{10}(2u + 3v) = \;?", (r"= 2\cdot2^{10}u + 3\cdot5^{10}v", LUC), r"\lambda_B = 5,\; 17", (r"\det B = 5\cdot17 = 85", XANH), (r"\mathrm{tr}\,B = 5 + 17 = 22", DO), td="Powers, determinant, trace", nghi=0.9)
         self.nho([r"p(A) \text{ has eigenvalues } p(\lambda) \text{, with the same eigenvectors}", r"A^k \to \lambda^k,\qquad A^{-1} \to \tfrac1\lambda,\qquad A + cI \to \lambda + c", r"A(au + bv) = a\lambda_1u + b\lambda_2v"],
                  "To recap. ^Put lambda into the same expression, and keep the eigenvectors. ^Powers, inverses and shifts all follow this rule. ^And each eigenvector is stretched by its own number.")
         self.luyen([r"A \text{ is } 2\times2 \text{ with } \lambda = 1,\, 2", r"\det(A^3 + I) = \;?"], "Find the eigenvalues of A³ + I first.", "Your turn. Find the eigenvalues of A cubed plus the identity, and then its determinant.", 80)
