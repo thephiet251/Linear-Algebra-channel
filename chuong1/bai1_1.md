@@ -17,7 +17,8 @@ Find the four usual quantities of a complex number: real part, imaginary part, m
 1:55 Quick note 2: modulus
 2:10 Quick note 3: argument
 2:35 Quick note 4: Re and Im
-2:53 Remember
+2:53 Quick note 5: simple arguments
+3:48 Remember
 
 Practice: Find Re w, Im w, |w| and Arg w for w = (3 − i) i²⁰²⁹ / (1 − 2i). Leave your answer in the comments!
 

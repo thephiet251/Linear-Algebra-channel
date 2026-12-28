@@ -55,6 +55,17 @@ class Bai1_1(Bai):
                   (r"\mathrm{Arg}\,z = -\tfrac\pi4 - \tfrac\pi2 = -\tfrac{3\pi}4", LUC), nghi=0.8, lau=1.6)
         self.canh("Note four: the real and imaginary parts. ^Multiplying by negative {i|eye} swaps the two parts, and changes the sign of the new imaginary part. ^So from one half and negative one half, we read negative one half, and negative one half.",
                   r"~-i\,(a + bi) = b - ai", [r"t = \tfrac12 - \tfrac12 i", (r"z = -i\,t = -\tfrac12 - \tfrac12 i", LUC)], td="Quick note 4: Re and Im", nghi=0.8)
-        self.nho([r"\mathrm{Re}, \mathrm{Im}: \text{ write } z = a + bi", r"|z|: \text{ modulus of each factor}", r"\mathrm{Arg}: \text{ simplify the fraction, then add the arguments}", r"\text{Always check the quadrant}"],
-                 "To recap. ^For the real and imaginary parts, write z in algebraic form. ^For the modulus, take the modulus of each factor. ^For the argument, simplify the fraction first, then add the arguments. ^And always check the quadrant.")
+        self.het_hinh()
+        self.canh("Note five. ^Here is a new number, q. Now every factor has a simple argument. So don't simplify the fraction at all. ^Root three plus {i|eye} has modulus two, and argument pi over six. ^One plus {i√3|eye root three} has modulus two, and argument pi over three. ^And the power is negative {i|eye}: modulus one, argument negative pi over two.",
+                  r"q = \frac{(\sqrt3+i)\,i^{2027}}{1+i\sqrt3}", (r"\sqrt3 + i = 2\,e^{i\pi/6}", XANH), (r"1 + i\sqrt3 = 2\,e^{i\pi/3}", DO), (r"i^{2027} = -i = e^{-i\pi/2}", CAM), td="Quick note 5: simple arguments", nghi=0.6)
+        tron = Circle(2.05, color=NHAT, stroke_width=3).move_to(P.p(0, 0))
+        goc = lambda x, m, ten="", nhan=(0, 0, 0): P.vec(np.cos(x), np.sin(x), m, ten, nhan) if ten else P.vec(np.cos(x), np.sin(x), m)
+        q1, q2, q3 = goc(PI / 6, XANH), goc(-PI / 6, DO), goc(-2 * PI / 3, LUC, "q", (-0.6, -0.9, 0))
+        self.canh("^The modulus is two times one, over two: one. ^For the argument, start at pi over six. ^Divide: subtract pi over three. ^Multiply by the power: subtract pi over two. ^The principal argument is negative two pi over three.",
+                  [r"~|q| = \frac{2\cdot1}{2} = 1", P.hinh, tron], [r"\mathrm{Arg}\,q = \tfrac\pi6 - \tfrac\pi3 - \tfrac\pi2", q1], [TransformFromCopy(q1[0], q2[0], path_arc=-PI / 3), P.cung(PI / 6, -PI / 6, 0.8, DO)],
+                  [TransformFromCopy(q2[0], q3[0], path_arc=-PI / 2), FadeIn(q3[1]), P.cung(-PI / 6, -2 * PI / 3, 1.2, CAM)], (r"\mathrm{Arg}\,q = -\tfrac{2\pi}3", LUC), nghi=0.6, lau=1.4)
+        self.canh("^Now cosine and sine give the two parts: negative one half, and negative root three over two. ^All four quantities, and we never needed the conjugate.",
+                  [(r"\mathrm{Re}\,q = \cos\left(-\tfrac{2\pi}3\right) = -\tfrac12", LUC), (r"\mathrm{Im}\,q = \sin\left(-\tfrac{2\pi}3\right) = -\tfrac{\sqrt3}2", LUC)], None, nghi=1.0)
+        self.nho([r"\mathrm{Re}, \mathrm{Im}: \text{ write } z = a + bi", r"|z|: \text{ modulus of each factor}", r"\mathrm{Arg}, \text{ simple factors: add and subtract arguments}", r"\mathrm{Arg}, \text{ other factors: simplify the fraction first}"],
+                 "To recap. ^For the real and imaginary parts, write z in algebraic form. ^For the modulus, take the modulus of each factor. ^For the argument, if every factor has a simple argument, just add and subtract. ^If not, simplify the fraction first. And always check the quadrant.")
         self.luyen([r"w = \frac{(3-i)\,i^{2029}}{1-2i}", r"\mathrm{Re}\,w,\quad \mathrm{Im}\,w,\quad |w|,\quad \mathrm{Arg}\,w"], "Find all four quantities.", "Your turn. Find all four quantities for w.", 84)
