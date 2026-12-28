@@ -1,0 +1,30 @@
+# Lesson 3.4: YouTube text
+
+## Title
+
+Change of basis matrix without the confusion | Linear Algebra 3.4
+
+## Description
+
+Find the matrix that turns F-coordinates into E-coordinates, first from the definition, then in two row operations. And a simple way to remember its direction.
+
+0:00 The problem
+0:10 Which way does it go?
+0:24 Way 1: vector by vector
+0:36 Way 2: reduce [E | F]
+0:52 Go backwards
+1:14 Remember
+
+Practice: P(E←F) = [2 0; 0 3] and P(F←G) = [1 1; 0 1]. Find P(E←G). Leave your answer in the comments!
+
+Source code: https://github.com/thephiet251/Linear-Algebra-channel
+
+#linearalgebra #math
+
+## Tags
+
+linear algebra, change of basis, transition matrix, coordinates, worked example, math animation, manim
+
+## Pinned comment (post after a few days)
+
+Practice answer: P(E←G) = P(E←F) P(F←G) = [2 2; 0 3].

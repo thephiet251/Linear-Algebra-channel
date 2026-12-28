@@ -1,0 +1,35 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from chung.bai import *
+
+THONG_TIN = dict(
+    ma="2.3", ten="Rank of a matrix, with and without a parameter",
+    bia=("Rank of a", "matrix", "count what is left", mt("1 2 0 1; 2 5 1 1; 3 8 2 1")),
+    mo_ta="Find the rank by row reduction, see how to spot a repeated row, then find every m that makes the rank equal to 2.",
+    luyen="Find m so that [1 2; 3 m] has rank 1.", dap_an="Row two must be three times row one, so m = 6.",
+    the="rank of a matrix, row reduction, echelon form, parameter")
+
+
+class Bai2_3(Bai):
+    def construct(self):
+        self.mo("What is the rank?", [mt("1 2 0 1; 2 5 1 1; 3 8 2 1")], "This matrix has three rows. But how many of them really carry new information? That number is the rank.", 84)
+        A = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 8 2 1".split(";")], [-3.6, 0.3, 0], cot=1.1, hang=1.05, vach=0)
+        self.bang(x=1.4, rong=5.2, y=1.3)
+        self.canh("^Reduce to echelon form. ^Row two minus twice row one. ^Row three minus three times row one.",
+                  A, self.khu(A, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(A, 2, "R_3-3R_1", "0 2 2 -2"), td="Way 1: row reduce")
+        self.canh("^Then row three minus twice row two. It vanishes. ^Two nonzero rows are left, so the rank is two.",
+                  self.khu(A, 2, "R_3-2R_2", "0 0 0 0"), lambda: [FadeOut(A.nhan), "#Two nonzero rows", (r"r(A) = 2", LUC)])
+        B = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 8 2 1".split(";")], [-3.6, 0.3, 0], cot=1.1, hang=1.05, vach=0)
+        self.canh("^Once you are comfortable, look before you reduce. ^Twice row two, minus row one, is three, eight, two, one. ^That is exactly row three. ^So row three adds nothing, and the first two rows are clearly not proportional. Rank two.",
+                  [FadeOut(A), B, r"~2R_2 - R_1", ], [r"= (3,\,8,\,2,\,1)", Indicate(VGroup(*B.o[2]), color=CAM)], [(r"= R_3", CAM)], (r"r(A) = 2", LUC), td="Way 2: look first")
+        C = MaTran([r.split() for r in "1 -1 2;2 m 4;3 -3 m".split(";")], [-3.7, 0.3, 0], cot=1.6, hang=1.05, vach=0)
+        self.canh("Now with a parameter. ^For which m is the rank equal to two?", [FadeOut(B), C, r"~r(A) = 2 \;\text{ when } m = \;?"], td="With a parameter")
+        self.canh("^Same steps. Row two minus twice row one. ^Row three minus three times row one.",
+                  self.khu(C, 1, "R_2-2R_1", "0 m+2 0"), self.khu(C, 2, "R_3-3R_1", "0 0 m-6"))
+        self.canh("^For the rank to drop from three to two, one of these rows must vanish. ^So m is negative two, or m is six. ^They cannot both vanish, so the rank never drops to one.",
+                  lambda: [FadeOut(C.nhan), C.tru(1, 1).scale(1.25), C.tru(2, 2).scale(1.25)], (r"m = -2 \;\text{ or }\; m = 6", LUC), "#Otherwise the rank is 3.", nghi=0.9)
+        self.nho([r"\text{Rank} = \text{number of nonzero rows in echelon form}", r"\text{Row operations never change the rank}", r"\text{A row built from the others adds nothing}"],
+                 "To recap. ^The rank is the number of nonzero rows in echelon form. ^Row operations never change it. ^And a row built from the others adds nothing.")
+        self.luyen([mt("1 2; 3 m")], "For which m is the rank equal to 1?", "Your turn. For which m does this matrix have rank one?", 96)

@@ -1,8 +1,8 @@
-# Lesson 1: YouTube text
+# Lesson 2.9: YouTube text
 
 ## Title
 
-Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra, Lesson 1
+Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra 2.9
 
 ## Description
 

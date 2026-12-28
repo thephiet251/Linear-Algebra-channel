@@ -1,0 +1,44 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from chung.bai import *
+
+THONG_TIN = dict(
+    ma="3.1", ten="Linear independence and linear combinations",
+    bia=("Dependent or", "independent?", "one elimination, two answers", r"v = au_1 + bu_2 + cu_3 \;?"),
+    mo_ta="Are three vectors independent? Is v a combination of them? One elimination answers both questions, and one normal vector tests any v.",
+    luyen="With the same u₁, u₂, u₃, is (1, 1, 1) a linear combination of them?", dap_an="No. The normal vector is n = (5, −2, −1), and n · (1, 1, 1) = 2, which is not zero.",
+    the="linear independence, linear combination, span, vector space")
+
+
+class Bai3_1(Bai):
+    def construct(self):
+        self.mo("Two questions about three vectors", [r"u_1 = (1,2,1),\;\; u_2 = (2,3,4),\;\; u_3 = (1,1,3)", r"v = (1,0,5)", "#Are they independent?  Is v a combination of them?"],
+                "Three vectors in space. Are they independent? And can you build v out of them?", 64)
+        K = KhongGian(goc=(3.6, -1.7), u=0.72, truc=3.2)
+        u1, u2, u3 = K.vec((1, 2, 1), XANH, "u_1"), K.vec((2, 3, 4), DO, "u_2"), K.vec((1, 1, 3), CAM, "u_3")
+        self.canh("Independent means that no vector can be built from the others. ^Take the first two. ^All their combinations fill a plane. ^The question is: does the third one leave the plane, or not?",
+                  [K.hinh, u1, u2], K.mat((1, 2, 1), (2, 3, 4), 1.35), u3, td="What it means")
+        self.het_hinh()
+        M = MaTran([r.split() for r in "1 2 1 1;2 3 1 0;1 4 3 5".split(";")], [-3.6, 0.5, 0], cot=1.15, hang=1.05)
+        t = VGroup(*[MathTex(x, font_size=36, color=NHAT).move_to(M.cho(0, j) + UP * 0.9) for j, x in enumerate(("u_1", "u_2", "u_3", "v"))])
+        self.canh("Answer both at once. ^Put the vectors in columns, with v on the right. ^Row two minus twice row one. ^Row three minus row one. ^Then row three plus twice row two.",
+                  [M, t], self.khu(M, 1, "R_2-2R_1", "0 -1 -1 -2"), self.khu(M, 2, "R_3-R_1", "0 2 2 4"), self.khu(M, 2, "R_3+2R_2", "0 0 0 0"), td="Way 1: one elimination")
+        self.bang(x=1.4, rong=5.4, y=1.7)
+        self.canh("^Only two pivots for three vectors. So they are dependent. ^In fact, {u₃|u three} is {u₂|u two} minus {u₁|u one}.",
+                  lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), ("#Dependent", DO)], (r"u_3 = u_2 - u_1", CAM))
+        self.canh("^And v: there is no contradiction on the right, so yes, it is a combination. ^Reading upwards: two times {u₂|u two}, minus three times {u₁|u one}.",
+                  ("#v is a combination", LUC), (r"v = -3u_1 + 2u_2", LUC), nghi=0.8)
+        self.het_hinh()
+        self.bang()
+        K = KhongGian(goc=(3.6, -1.7), u=0.72, truc=3.2)
+        mat = K.mat((1, 2, 1), (2, 3, 4), 1.35)
+        self.canh("For three vectors in three dimensions, there is a faster test. ^The determinant is zero exactly when they are dependent.",
+                  [K.hinh, mat, K.vec((1, 2, 1), XANH, "u_1"), K.vec((2, 3, 4), DO, "u_2"), K.vec((1, 1, 3), CAM, "u_3"), r"\begin{vmatrix}1&2&1\\2&3&1\\1&4&3\end{vmatrix} = 0 \;\Rightarrow\; \text{dependent}"], td="Way 2: use the plane")
+        self.canh("^To test many vectors v, find one normal vector of the plane, with the cross product. ^A vector is in the plane exactly when its dot product with n is zero.",
+                  [r"n = u_1\times u_2 = (5,-2,-1)"], r"v \in \text{plane} \iff n\cdot v = 0")
+        self.canh("^For v: five, minus zero, minus five. Zero, so v is in the plane.", [(r"5\cdot1 - 2\cdot0 - 1\cdot5 = 0\ \checkmark", LUC), K.vec((1, 0, 5), LUC, "v")], nghi=0.9)
+        self.nho([r"\text{Vectors in columns: one pivot per vector} = \text{independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{Square case: } \det = 0 \iff \text{dependent}"],
+                 "To recap. ^Put the vectors in columns. A pivot in every column means independent. ^No contradiction on the right means v is a combination. ^And in the square case, just check the determinant.")
+        self.luyen([r"(1,1,1) = a\,u_1 + b\,u_2 + c\,u_3 \;?"], "Same three vectors.", "Your turn. With the same three vectors, can you build one, one, one?", 84)

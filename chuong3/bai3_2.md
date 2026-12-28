@@ -1,0 +1,28 @@
+# Lesson 3.2: YouTube text
+
+## Title
+
+Spanning sets, bases and rank | Linear Algebra 3.2
+
+## Description
+
+Four vectors in three dimensions: find the rank, decide whether they span the space, and pull out a basis. Counting answers half of it before any computation.
+
+0:00 The problem
+0:18 Find the rank
+0:46 See it
+1:06 Remember
+
+Practice: For which m is {(1, 2), (3, m)} a basis of R²? Leave your answer in the comments!
+
+Source code: https://github.com/thephiet251/Linear-Algebra-channel
+
+#linearalgebra #math
+
+## Tags
+
+linear algebra, spanning set, basis, dimension, rank, vector space, worked example, math animation, manim
+
+## Pinned comment (post after a few days)
+
+Practice answer: For every m except 6.

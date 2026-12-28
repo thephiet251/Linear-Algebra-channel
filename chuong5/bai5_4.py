@@ -1,0 +1,36 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from chung.bai import *
+
+THONG_TIN = dict(
+    ma="5.4", ten="Rotation and reflection matrices in the plane",
+    bia=("Rotate, then", "reflect", "one matrix for both", r"SR = \frac15\begin{bmatrix}4&-3\\-3&-4\end{bmatrix}"),
+    mo_ta="Build the matrix of a rotation and of a reflection by asking where e₁ and e₂ go, then combine them into one matrix. Plus a one-line formula for any reflection.",
+    luyen="Find the matrix of the orthogonal projection onto the line y = x.", dap_an="uuᵀ/(u·u) with u = (1, 1) gives ½[1 1; 1 1].",
+    the="rotation matrix, reflection matrix, linear transformation, composition")
+
+
+class Bai5_4(Bai):
+    def construct(self):
+        self.mo("Rotate, then reflect", [r"\text{Rotate by } 90^\circ \text{, then reflect across } x_1 - 2x_2 = 0", r"\text{Where does } (5,0) \text{ go?}"], "Rotate the plane by ninety degrees, then reflect it across a line. Can one matrix do both?", 60)
+        P = Phang(goc=(2.7, -0.9), u=0.52, x=(-3.2, 6.6), y=(-4.6, 6.2), ten=("x_1", "x_2"))
+        e1, e2 = P.vec(2, 0, XANH, "e_1", (0, -1, 0)), P.vec(0, 2, DO, "e_2", (1, 0, 0))
+        self.canh("One idea builds every matrix: ^ask where {e₁|e one} and {e₂|e two} go. Those are the columns. ^For a quarter turn, {e₁|e one} goes to {e₂|e two}, ^and {e₂|e two} goes to minus {e₁|e one}.",
+                  [P.hinh, e1, e2], lambda: [Transform(e1, P.vec(0, 2, XANH, "f(e_1)", (1.5, 0, 0)))], lambda: [Transform(e2, P.vec(-2, 0, DO, "f(e_2)", (0, -1, 0)))], td="Rotation")
+        self.canh("^So here is R. ^For any angle, the columns are cosine, sine, and minus sine, cosine.",
+                  (r"R = " + mt("0 -1; 1 0"), LUC), r"R_\theta = " + mt(r"\cos\theta -\sin\theta; \sin\theta \cos\theta"), nghi=0.8)
+        tr = P.thang(2, 1, TIM, 5)
+        self.canh("Now the reflection. ^The line x one equals two x two has the direction u: two, one. ^You could reflect {e₁|e one} and {e₂|e two} by geometry, but this formula is faster. ^Project onto the line, double it, and subtract the identity.",
+                  [FadeOut(e1), FadeOut(e2), *self.xoa(), tr, (r"u = (2,1)", TIM)], None, r"S = 2\,\frac{uu^T}{u\cdot u} - I", td="Reflection")
+        self.canh("^Here, u u transpose is four, two, two, one, and u dot u is five. ^And this is S.", r"= \frac25" + mt("4 2; 2 1") + r" - I", (r"S = \frac15" + mt("3 4; 4 -3"), LUC), nghi=0.8)
+        v = P.vec(5, 0, CAM, "(5,0)", (0, -1, 0))
+        self.canh("Now follow the vector five, zero. ^Here it is. ^Rotate. ^Then reflect. ^It lands on four, negative three.",
+                  [*self.xoa(), v], lambda: [Rotate(v[0], PI / 2, about_point=P.p(0, 0)), Transform(v[1], MathTex("(0,5)", font_size=36, color=CAM).move_to(P.p(1.1, 5.2))), r"(5,0) \to (0,5)"],
+                  lambda: [DashedLine(P.p(0, 5), P.p(4, -3), color=NHAT, stroke_width=3), P.vec(4, -3, LUC, "(4,-3)", (0.8, -0.9, 0)), r"(0,5) \to (4,-3)"], None, td="Follow one vector", nghi=0.7, lau=1.2)
+        self.canh("^For both moves in one matrix, multiply. The first move goes on the right: S times R. ^Its first column times five gives four, negative three again.",
+                  r"SR = \frac15" + mt("4 -3; -3 -4"), (r"SR\," + cot(5, 0) + r" = " + cot(4, -3) + r"\ \checkmark", LUC), nghi=0.9)
+        self.nho([r"\text{Columns} = \text{images of } e_1, e_2", r"\text{Projection onto } u:\; \frac{uu^T}{u\cdot u},\qquad \text{reflection}:\; 2\,\frac{uu^T}{u\cdot u} - I", r"\text{First move on the right:}\;\; SR"],
+                 "To recap. ^The columns are the images of {e₁|e one} and {e₂|e two}. ^Projection and reflection each have a one line formula. ^And the first move goes on the right.")
+        self.luyen([r"\text{Projection onto the line } y = x"], "Find its matrix.", "Your turn. Find the matrix of the orthogonal projection onto the line y equals x.", 72)

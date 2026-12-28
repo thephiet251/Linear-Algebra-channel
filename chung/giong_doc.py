@@ -9,7 +9,7 @@ from kokoro_onnx import Kokoro
 GOC = Path(__file__).resolve().parent.parent
 MODEL = Path(os.environ.get("GIONG_DOC", GOC / "assets/kokoro"))
 CACHE = GOC / "media/giong_doc"
-GIONG = "am_michael"
+GIONG = os.environ.get("GIONG", "am_michael")  # đổi giọng: am_* là giọng Mỹ, bm_* là giọng Anh
 _may = None
 
 
@@ -20,6 +20,8 @@ def doc(loi: str, toc_do: float = 0.95) -> tuple[str, float]:
     f = CACHE / (hashlib.sha1(f"{GIONG}|{toc_do}|{loi}".encode()).hexdigest()[:16] + ".wav")
     if not f.exists():
         _may = _may or Kokoro(str(MODEL / "kokoro-v1.0.onnx"), str(MODEL / "voices-v1.0.bin"))
-        am, tan_so = _may.create(loi, voice=GIONG, speed=toc_do, lang="en-us")
-        sf.write(f, am, tan_so)
+        am, tan_so = _may.create(loi, voice=GIONG, speed=toc_do, lang="en-us" if GIONG[0] == "a" else "en-gb")
+        tam = f.with_suffix(f".{os.getpid()}.wav")
+        sf.write(tam, am, tan_so)
+        tam.rename(f)
     return str(f), sf.info(str(f)).duration
