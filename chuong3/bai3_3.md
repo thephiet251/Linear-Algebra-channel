@@ -11,7 +11,7 @@ The same vector has different coordinates in a different basis. Find them in the
 0:00 The problem
 0:17 Solve for the coordinates
 0:36 Polynomials too
-1:06 Remember
+1:07 Remember
 
 Practice: E = {(1, 1), (1, −1)}. Find the coordinates of v = (5, 1). Leave your answer in the comments!
 

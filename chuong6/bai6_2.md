@@ -11,7 +11,7 @@ Find the eigenvalues and eigenspaces of a 3 by 3 matrix. First with a determinan
 0:00 The problem
 0:31 Eigenspaces
 0:54 Way 2: no cubic
-1:17 Remember
+1:18 Remember
 
 Practice: Find the eigenvalues of [5 2 2; 2 5 2; 2 2 5]. Leave your answer in the comments!
 

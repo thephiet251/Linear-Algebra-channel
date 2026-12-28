@@ -12,7 +12,7 @@ See what an eigenvector is, find eigenvalues with the characteristic equation, t
 0:25 Way 1: characteristic equation
 0:42 Way 2: trace and determinant
 0:56 The eigenvectors
-1:12 With a parameter
+1:13 With a parameter
 1:31 Remember
 
 Practice: Find the eigenvalues and eigenvectors of [1 2; 2 1]. Leave your answer in the comments!

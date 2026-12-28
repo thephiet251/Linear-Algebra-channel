@@ -12,9 +12,9 @@ Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why t
 0:10 Set up [A | I]
 0:32 Up: clear above the diagonal
 0:45 Why it works
-1:01 A quick check
-1:14 Faster for 2×2
-1:24 Remember
+1:02 A quick check
+1:15 Faster for 2×2
+1:25 Remember
 
 Practice: Find the inverse of [2 1; 5 3]. Leave your answer in the comments!
 

@@ -11,8 +11,8 @@ Solve z² − (3 + i)z + 4 + 3i = 0. The hard part is the square root of a compl
 0:00 The problem
 0:19 Way 1: substitute
 0:36 Way 2: use the modulus
-0:57 The roots
-1:18 Remember
+0:58 The roots
+1:19 Remember
 
 Practice: Solve z² − 3z + 3 + i = 0. Leave your answer in the comments!
 

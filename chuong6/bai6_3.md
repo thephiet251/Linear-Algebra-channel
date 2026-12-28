@@ -10,8 +10,8 @@ Need the eigenvalues of A² − 2A + 10A⁻¹? Don't compute that matrix. Put ea
 
 0:00 The problem
 0:16 Way 2: plug in λ
-0:47 Combining eigenvectors
-1:06 Remember
+0:48 Combining eigenvectors
+1:07 Remember
 
 Practice: A is 2 by 2 with eigenvalues 1 and 2. Find the eigenvalues and the determinant of A³ + I. Leave your answer in the comments!
 

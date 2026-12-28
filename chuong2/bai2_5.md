@@ -13,8 +13,8 @@ Two coffee shops trade customers every month. Build the Markov matrix, watch the
 0:24 Month by month
 0:34 Way 1: solve Mx = x
 0:52 Way 2: balance the flow
-1:09 Remember
-1:22 Your turn
+1:10 Remember
+1:23 Your turn
 
 Practice: Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state? Leave your answer in the comments!
 

@@ -10,8 +10,8 @@ Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomia
 
 0:00 The problem
 0:20 Way 1: term by term
-0:45 Bonus: a trace shortcut
-0:58 Remember
+0:46 Bonus: a trace shortcut
+0:59 Remember
 
 Practice: Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3]. Leave your answer in the comments!
 

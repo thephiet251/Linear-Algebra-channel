@@ -10,8 +10,8 @@ Find the orthogonal projection of a vector onto a plane and the distance to it. 
 
 0:00 The problem
 0:17 Way 1: solve for a and b
-0:35 Way 2: remove the normal component
-1:15 Remember
+0:36 Way 2: remove the normal component
+1:16 Remember
 
 Practice: Project (3, 3, 0) onto the plane x₁ + x₂ + x₃ = 0. Leave your answer in the comments!
 
