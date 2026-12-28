@@ -10,20 +10,23 @@ Modulus, conjugate, addition, multiplication and division of complex numbers, ea
 
 0:00 The problem
 0:29 Modulus
-0:55 Addition
-1:06 Subtraction
-1:21 Trigonometric form
-1:46 Find the modulus and argument
-2:07 Principal argument
-2:27 Exponential form
-2:50 Exponents do the work
-3:06 Multiplication
-3:37 Why: scale and rotate
-4:07 Division
-4:36 Multiply and divide in exponential form
-5:15 Remember
+0:39 Addition
+0:51 Subtraction
+1:05 Multiplication
+1:26 Conjugate
+1:45 Division
+2:04 Trigonometric form
+2:31 Find the modulus and argument
+2:53 Principal argument
+3:13 Exponential form
+3:37 Multiply by i: rotate by π/2
+4:02 Why: scale and rotate
+4:35 Exponents do the work
+5:09 Powers
+5:29 Remember
+5:53 Your turn
 
-Practice: z = 1 + i and w = 1 − i. Find z + w, zw and z/w, and draw each one. Leave your answer in the comments!
+Practice: z = 1 + i and w = 1 − i. Find z + w, zw, z/w and z⁸. Choose the easiest form for each one. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -35,4 +38,4 @@ linear algebra, complex numbers, modulus, conjugate, argument, principal argumen
 
 ## Pinned comment (post after a few days)
 
-Practice answer: z + w = 2, zw = 2, z/w = i. The argument of z/w is π/4 − (−π/4) = π/2.
+Practice answer: z + w = 2, zw = 2, z/w = i, z⁸ = 16. In exponential form, z = √2 e^(iπ/4) and w = √2 e^(−iπ/4).
