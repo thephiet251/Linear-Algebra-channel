@@ -11,16 +11,15 @@ Modulus, conjugate, addition, multiplication and division of complex numbers, ea
 0:00 The problem
 0:29 Modulus
 0:55 Addition
-1:07 Subtraction
+1:06 Subtraction
 1:21 Trigonometric form
 1:46 Find the modulus and argument
 2:07 Principal argument
-2:27 Check the quadrant
-2:54 Multiplication
-3:20 Why: scale and rotate
-3:51 Division
-4:20 Multiply and divide in trigonometric form
-4:52 Remember
+2:27 Multiplication
+2:54 Why: scale and rotate
+3:24 Division
+3:53 Multiply and divide in trigonometric form
+4:26 Remember
 
 Practice: z = 1 + i and w = 1 − i. Find z + w, zw and z/w, and draw each one. Leave your answer in the comments!
 

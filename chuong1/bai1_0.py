@@ -53,13 +53,6 @@ class Bai1_0(Bai):
                   [r"~\tfrac\pi3 + 2\pi \;\text{ gives the same } z", Create(vong)], r"\arg z = \tfrac\pi3 + 2k\pi,\quad k \in \mathbb{Z}", (r"\text{Principal: } -\pi < \mathrm{Arg}\,z \le \pi", TIM), (r"\mathrm{Arg}\,z = \tfrac\pi3", LUC), td="Principal argument", lau=1.8, nghi=0.8)
 
         self.het_hinh()
-        V = Phang(goc=(3.7, -0.3), u=1.5, x=(-1.6, 1.6), y=(-1.6, 1.5), ten=RE_IM)
-        g1, g2 = V.cung(0, 5 * PI / 4, 0.7, CAM, r"\tfrac{5\pi}4"), V.cung(0, -3 * PI / 4, 1.1, LUC, r"-\tfrac{3\pi}4")
-        self.canh("^Now a trap. Take u, negative one minus {i|eye}. ^The modulus is root two. ^The tangent is one, and that suggests pi over four. But u is in the third quadrant! ^So always use both signs: cosine and sine are both negative. ^That gives five pi over four. ^It is greater than pi, so subtract two pi. The principal argument is negative three pi over four.",
-                  [r"u = -1 - i", V.hinh, V.vec(-1, -1, XANH, "u")], [r"r = \sqrt{(-1)^2 + (-1)^2} = \sqrt2"], [(r"\tan\theta = 1 \;\not\Rightarrow\; \theta = \tfrac\pi4", DO)], r"\cos\theta = \sin\theta = -\tfrac1{\sqrt2}",
-                  [(r"\theta = \tfrac{5\pi}4", CAM), g1], [(r"\mathrm{Arg}\,u = \tfrac{5\pi}4 - 2\pi = -\tfrac{3\pi}4", LUC), g2], td="Check the quadrant", nghi=0.9, lau=1.4)
-
-        self.het_hinh()
         Q = Phang(goc=(3.7, -2.7), u=0.62, x=(-2.4, 4.2), y=(-0.5, 7.8), so=True, ten=RE_IM)
         w1, z1 = Q.vec(1, 2, DO, "w", (1, -0.1, 0)), Q.vec(3, 1, XANH, "z", (1, 0.2, 0))
         self.canh("To multiply, ^expand the brackets as usual. ^Then replace {i²|eye squared} with negative one, ^and collect. One plus seven {i|eye}.",
@@ -93,5 +86,5 @@ class Bai1_0(Bai):
         self.canh("^To divide: two over two is one. Pi over three minus pi over six is pi over six. ^The quotient has modulus one, and argument pi over six.",
                   r"\frac zw = 1\left(\cos\tfrac\pi6 + i\sin\tfrac\pi6\right)", [(r"\frac zw = \tfrac{\sqrt3}2 + \tfrac12 i", CAM), S.vec(c3 / 2, 0.5, CAM, day=9)], nghi=0.9)
         self.nho([r"|z| = \sqrt{a^2+b^2} \text{: distance to } 0,\quad \bar z \text{: reflection}", r"z = r(\cos\theta + i\sin\theta),\quad -\pi < \mathrm{Arg}\,z \le \pi", r"\text{Add, subtract: } a+bi.\quad \text{Multiply, divide: } r, \theta", r"|zw| = |z|\,|w|,\qquad \arg(zw) = \arg z + \arg w"],
-                 "To recap. ^The modulus is the distance to zero, and the conjugate is a reflection. ^The modulus and the argument give the trigonometric form. Check the quadrant. ^To add or subtract, use the algebraic form. To multiply, divide, or take powers, the trigonometric form is faster, ^because moduli multiply, and arguments add.")
+                 "To recap. ^The modulus is the distance to zero, and the conjugate is a reflection. ^The modulus and the argument give the trigonometric form. ^To add or subtract, use the algebraic form. To multiply, divide, or take powers, the trigonometric form is faster, ^because moduli multiply, and arguments add.")
         self.luyen([r"z = 1 + i,\qquad w = 1 - i", r"z + w,\quad zw,\quad \frac zw"], "Compute each one, and draw it.", "Your turn. Compute the sum, the product and the quotient. And draw each one.", 84)
