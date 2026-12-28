@@ -7,9 +7,9 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="1.0", ten="Complex numbers: every basic operation, with its picture",
     bia=("Complex numbers", "you can see", "the basics, in two forms", r"(3+i)(1+2i) = 1+7i"),
-    mo_ta="Modulus, conjugate, addition, multiplication and division of complex numbers, each next to its picture. Also the trigonometric form, how to find the modulus and the argument, the principal argument, and when to use which form.",
+    mo_ta="Modulus, conjugate, addition, multiplication and division of complex numbers, each next to its picture. Also the trigonometric form, the exponential form with Euler's formula, how to find the modulus and the argument, the principal argument, and when to use which form.",
     luyen="z = 1 + i and w = 1 − i. Find z + w, zw and z/w, and draw each one.", dap_an="z + w = 2, zw = 2, z/w = i. The argument of z/w is π/4 − (−π/4) = π/2.",
-    the="complex numbers, modulus, conjugate, argument, principal argument, trigonometric form, polar form, complex plane")
+    the="complex numbers, modulus, conjugate, argument, principal argument, trigonometric form, exponential form, euler formula, polar form, complex plane")
 
 RE_IM = (r"\mathrm{Re}", r"\mathrm{Im}")
 
@@ -53,14 +53,23 @@ class Bai1_0(Bai):
                   [r"~\tfrac\pi3 + 2\pi \;\text{ gives the same } z", Create(vong)], r"\arg z = \tfrac\pi3 + 2k\pi,\quad k \in \mathbb{Z}", (r"\text{Principal: } -\pi < \mathrm{Arg}\,z \le \pi", TIM), (r"\mathrm{Arg}\,z = \tfrac\pi3", LUC), td="Principal argument", lau=1.8, nghi=0.8)
 
         self.het_hinh()
+        U = Phang(goc=(3.3, -1.5), u=1.45, x=(-1.3, 1.7), y=(-1.25, 2.2), ten=RE_IM)
+        e_ = U.vec(0.5, c3 / 2, LUC, r"e^{i\theta}", (1.9, 0.35, 0))
+        self.canh("There is a shorter way to write this. ^Euler's formula says: e to the {i|eye} theta is cosine theta, plus {i|eye} sine theta. ^It is the point on the unit circle with argument theta. ^So z is r times e to the {i|eye} theta. This is the exponential form. ^Our number becomes two, e to the {i|eye} pi over three.",
+                  [(r"e^{i\theta} = \cos\theta + i\sin\theta", LUC), U.hinh], [Create(Circle(1.45, color=NHAT, stroke_width=3).move_to(U.p(0, 0))), e_, U.cung(0, PI / 3, 0.6, CAM, r"\theta")],
+                  [(r"z = r\,e^{i\theta}", XANH), U.vec(1, c3, XANH, "z", day=4).set_z_index(-1)], (r"1 + i\sqrt3 = 2\,e^{i\pi/3}", XANH), td="Exponential form", nghi=0.8)
+        self.canh("Why is this useful? ^Because the usual rules for exponents still work. To multiply, add the exponents. ^To divide, subtract them. ^So the arguments add and subtract, just like exponents. We will see this in the picture.",
+                  r"~r_1e^{i\alpha}\cdot r_2e^{i\beta} = r_1r_2\,e^{i(\alpha+\beta)}", r"\frac{r_1e^{i\alpha}}{r_2e^{i\beta}} = \frac{r_1}{r_2}\,e^{i(\alpha-\beta)}", None, td="Exponents do the work", nghi=0.6)
+
+        self.het_hinh()
         Q = Phang(goc=(3.7, -2.7), u=0.62, x=(-2.4, 4.2), y=(-0.5, 7.8), so=True, ten=RE_IM)
         w1, z1 = Q.vec(1, 2, DO, "w", (1, -0.1, 0)), Q.vec(3, 1, XANH, "z", (1, 0.2, 0))
         self.canh("To multiply, ^expand the brackets as usual. ^Then replace {i²|eye squared} with negative one, ^and collect. One plus seven {i|eye}.",
                   [r"zw = (3+i)(1+2i)", Q.hinh, z1, w1], r"= 3 + 6i + i + 2i^2", (r"= 1 + 7i", LUC), td="Multiplication")
         b = np.arctan2(2, 1)
         iw0, quay = Q.vec(-2, 1, CAM, "iw", (-0.3, 1, 0)), Q.cung(b, b + PI / 2, 0.75, CAM, r"\tfrac\pi2")
-        self.canh("Why does it land there? First, look at {i|eye} times w. ^It is negative two plus {i|eye}. ^The modulus is the same: root five. ^But the argument grows by pi over two. ^So multiplying by {i|eye} is a rotation by pi over two.",
-                  [r"~i\,w = i(1+2i) = -2 + i", FadeOut(z1)], [r"|iw| = |w| = \sqrt5", TransformFromCopy(w1[0], iw0[0], path_arc=PI / 2), FadeIn(iw0[1])], [(r"\arg(iw) = \arg w + \tfrac\pi2", CAM), quay], (r"\times\, i \;=\; \text{rotate by } \tfrac\pi2", CAM), td="Multiply by i: rotate by π/2", nghi=0.8, lau=1.6)
+        self.canh("Why does it land there? First, look at {i|eye} times w. ^It is negative two plus {i|eye}. ^The modulus is the same: root five. ^But the argument grows by pi over two. ^In exponential form, {i|eye} is e to the {i|eye} pi over two. So multiplying by {i|eye} is a rotation by pi over two.",
+                  [r"~i\,w = i(1+2i) = -2 + i", FadeOut(z1)], [r"|iw| = |w| = \sqrt5", TransformFromCopy(w1[0], iw0[0], path_arc=PI / 2), FadeIn(iw0[1])], [(r"\arg(iw) = \arg w + \tfrac\pi2", CAM), quay], (r"i = e^{i\pi/2}:\;\; \text{rotate by } \tfrac\pi2", CAM), td="Multiply by i: rotate by π/2", nghi=0.8, lau=1.6)
         w3 = Q.vec(3, 6, DO, "3w", (1, 0, 0), day=5)
         iw, kq = Q.vec(-2, 1, CAM, "iw", (2.2, 1.3, 0), tu=(3, 6)), Q.vec(1, 7, LUC, "zw", (-1.1, 0.1, 0))
         self.canh("^Now, z times w is three copies of w, plus {i w|eye w}. ^Three w: same direction, three times as long. ^Then add {i w|eye w}, which we just found by rotating w by pi over two. ^Together they reach one plus seven {i|eye}.",
@@ -79,12 +88,12 @@ class Bai1_0(Bai):
 
         self.het_hinh()
         S = Phang(goc=(3.4, -2.4), u=1.02, x=(-1.2, 2.7), y=(-0.4, 4.4), so=True, ten=RE_IM)
-        self.canh("In trigonometric form, multiplying is easy. ^Take one plus {i√3|eye root three} again, and a new w, with modulus two and argument pi over six. ^Two times two is four. Pi over three plus pi over six is pi over two. ^So z w is four {i|eye}. No expanding.",
-                  [r"z = 2\left(\cos\tfrac\pi3 + i\sin\tfrac\pi3\right)", (r"w = 2\left(\cos\tfrac\pi6 + i\sin\tfrac\pi6\right)", DO), S.hinh, S.vec(1, c3, XANH, "z"), S.vec(c3, 1, DO, "w"),
+        self.canh("In exponential form, multiplying is easy. ^Take one plus {i√3|eye root three} again, and a new w, with modulus two and argument pi over six. ^Two times two is four. Pi over three plus pi over six is pi over two. ^And e to the {i|eye} pi over two is {i|eye}. So z w is four {i|eye}. No expanding.",
+                  [r"z = 2\,e^{i\pi/3}", (r"w = 2\,e^{i\pi/6}", DO), S.hinh, S.vec(1, c3, XANH, "z"), S.vec(c3, 1, DO, "w"),
                    S.cung(0, PI / 6, 0.75, DO), S.cung(0, PI / 3, 1.1, XANH)],
-                  r"zw = 4\left(\cos\tfrac\pi2 + i\sin\tfrac\pi2\right)", [(r"zw = 4i", LUC), S.vec(0, 4, LUC, "zw", (1, 0, 0)), S.cung(0, PI / 2, 1.45, LUC)], td="Multiply and divide in trigonometric form")
-        self.canh("^To divide: two over two is one. Pi over three minus pi over six is pi over six. ^The quotient has modulus one, and argument pi over six.",
-                  r"\frac zw = 1\left(\cos\tfrac\pi6 + i\sin\tfrac\pi6\right)", [(r"\frac zw = \tfrac{\sqrt3}2 + \tfrac12 i", CAM), S.vec(c3 / 2, 0.5, CAM, day=9)], nghi=0.9)
-        self.nho([r"|z| = \sqrt{a^2+b^2} \text{: distance to } 0,\quad \bar z \text{: reflection}", r"z = r(\cos\theta + i\sin\theta),\quad -\pi < \mathrm{Arg}\,z \le \pi", r"\text{Add, subtract: } a+bi.\quad \text{Multiply, divide: } r, \theta", r"|zw| = |z|\,|w|,\qquad \arg(zw) = \arg z + \arg w"],
-                 "To recap. ^The modulus is the distance to zero, and the conjugate is a reflection. ^The modulus and the argument give the trigonometric form. ^To add or subtract, use the algebraic form. To multiply, divide, or take powers, the trigonometric form is faster, ^because moduli multiply, and arguments add.")
+                  r"zw = 2\cdot2\,e^{i\left(\frac\pi3+\frac\pi6\right)} = 4\,e^{i\pi/2}", [(r"zw = 4i", LUC), S.vec(0, 4, LUC, "zw", (1, 0, 0)), S.cung(0, PI / 2, 1.45, LUC)], td="Multiply and divide in exponential form")
+        self.canh("^To divide: two over two is one. Pi over three minus pi over six is pi over six. ^Go back with Euler's formula: cosine of pi over six is root three over two, and sine is one half.",
+                  r"\frac zw = \frac22\,e^{i\left(\frac\pi3-\frac\pi6\right)} = e^{i\pi/6}", [(r"\frac zw = \cos\tfrac\pi6 + i\sin\tfrac\pi6 = \tfrac{\sqrt3}2 + \tfrac12 i", CAM), S.vec(c3 / 2, 0.5, CAM, day=9)], nghi=0.9)
+        self.nho([r"|z| = \sqrt{a^2+b^2} \text{: distance to } 0,\quad \bar z \text{: reflection}", r"z = r(\cos\theta + i\sin\theta) = r\,e^{i\theta}", r"\text{Add, subtract: } a+bi.\quad \text{Multiply, divide: } r\,e^{i\theta}", r"|zw| = |z|\,|w|,\qquad \arg(zw) = \arg z + \arg w"],
+                 "To recap. ^The modulus is the distance to zero, and the conjugate is a reflection. ^The modulus and the argument give the trigonometric form, and the exponential form. ^To add or subtract, use the algebraic form. To multiply, divide, or take powers, the exponential form is faster, ^because moduli multiply, and arguments add.")
         self.luyen([r"z = 1 + i,\qquad w = 1 - i", r"z + w,\quad zw,\quad \frac zw"], "Compute each one, and draw it.", "Your turn. Compute the sum, the product and the quotient. And draw each one.", 84)
