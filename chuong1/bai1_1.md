@@ -9,9 +9,9 @@ Complex numbers: simplify and find the modulus | Linear Algebra 1.1
 Simplify a complex fraction with a huge power of i, then find its conjugate, real part, imaginary part and modulus. The shortcut gets the modulus without simplifying anything.
 
 0:00 The problem
-0:27 Way 1: simplify
-1:01 Way 2: modulus only
-1:17 Remember
+0:29 Way 1: simplify
+1:06 Way 2: modulus only
+1:23 Remember
 
 Practice: Find |w| for w = (3 + i) i²⁰³⁰ / (1 − 2i). Leave your answer in the comments!
 

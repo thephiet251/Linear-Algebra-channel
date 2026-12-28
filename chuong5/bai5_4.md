@@ -9,9 +9,9 @@ Rotation and reflection matrices in the plane | Linear Algebra 5.4
 Build the matrix of a rotation and of a reflection by asking where e₁ and e₂ go, then combine them into one matrix. Plus a one-line formula for any reflection.
 
 0:00 The problem
-0:27 Reflection
-0:50 Follow one vector
-1:11 Remember
+0:28 Reflection
+0:52 Follow one vector
+1:13 Remember
 
 Practice: Find the matrix of the orthogonal projection onto the line y = x. Leave your answer in the comments!
 

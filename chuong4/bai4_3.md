@@ -6,11 +6,11 @@ Project a vector onto a plane | Linear Algebra 4.3
 
 ## Description
 
-Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal part.
+Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal component.
 
 0:00 The problem
 0:17 Way 1: solve for a and b
-0:35 Way 2: remove the normal part
+0:35 Way 2: remove the normal component
 1:15 Remember
 
 Practice: Project (3, 3, 0) onto the plane x₁ + x₂ + x₃ = 0. Leave your answer in the comments!

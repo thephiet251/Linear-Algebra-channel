@@ -2,17 +2,17 @@
 
 ## Title
 
-Polar form: a tenth power without expanding | Linear Algebra 1.4
+Trigonometric form: a tenth power without expanding | Linear Algebra 1.4
 
 ## Description
 
-Compute ((1 + i√3)/(1 − i))¹⁰. In polar form, multiplying means adding angles, so the tenth power takes two small calculations.
+Compute ((1 + i√3)/(1 − i))¹⁰. In trigonometric form, multiplying means adding arguments, so the tenth power takes two small calculations.
 
 0:00 The problem
-0:19 Divide
-0:29 Raise to the tenth power
-0:51 Back to algebraic form
-1:04 Remember
+0:21 Divide
+0:33 Raise to the tenth power
+1:01 Back to algebraic form
+1:14 Remember
 
 Practice: Compute (√3 + i)⁶. Leave your answer in the comments!
 

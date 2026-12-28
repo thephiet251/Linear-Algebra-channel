@@ -25,8 +25,8 @@ class Bai4_1(Bai):
                   [P.hinh, tron], ReplacementTransform(tron.copy(), elip), [u, v], td="A new ruler")
         self.canh("Length still means: the square root of the vector times itself. ^For u, only the first term survives, and gives two. ^For v: two, minus two, minus two, plus twelve. That is ten.",
                   (r"|u| = \sqrt{(u,u)} = \sqrt2", XANH), [(r"(v,v) = 2 - 2 - 2 + 12 = 10", DO), (r"|v| = \sqrt{10}", DO)], td="Way 1: term by term")
-        self.canh("^Now u with v: two, minus two. Zero! ^So the angle is ninety degrees, even though it does not look like it. ^It is only the usual dot product that matches what your eyes see.",
-                  r"(u,v) = 2 - 2 - 0 + 0 = 0", (r"\cos\theta = \frac{(u,v)}{|u|\,|v|} = 0,\;\; \theta = 90^\circ", LUC), None)
+        self.canh("^Now u with v: two, minus two. Zero! ^So the angle is pi over two, even though it does not look like it. ^It is only the usual dot product that matches what your eyes see.",
+                  r"(u,v) = 2 - 2 - 0 + 0 = 0", (r"\cos\theta = \frac{(u,v)}{|u|\,|v|} = 0,\;\; \theta = \tfrac\pi2", LUC), None)
         d = P.vec(0, 2, CAM, tu=(1, 0))
         self.canh("The distance is the length of the difference. ^u minus v is zero, negative two. ^Its square is three times four, twelve.",
                   [r"~u - v = (0,-2)", d], (r"d(u,v) = \sqrt{12} = 2\sqrt3", LUC), td="Distance")

@@ -12,7 +12,7 @@ Diagonalize a matrix, compute any power of it, and learn to tell when a matrix c
 0:23 Way 1: P Dⁿ P⁻¹
 0:43 Way 2: no P at all
 1:08 When it fails
-1:23 Remember
+1:27 Remember
 
 Practice: Compute Aⁿ for A = [1 2; 2 1]. Leave your answer in the comments!
 

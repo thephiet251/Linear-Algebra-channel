@@ -31,9 +31,9 @@ class Bai6_4(Bai):
         P = Phang(goc=(3.5, -0.3), u=0.6, x=(-4.6, 4.6), y=(-4.2, 4.2))
         g = P.luoi(n=1, day=3, dam=0.6)
         a, b = P.vec(1, 0, LUC), P.vec(0, 1, DO)
-        self.canh("Not every matrix can be diagonalized. ^Here three is a double eigenvalue. ^But only one direction keeps its line. The other one leans over. ^One eigenvector is not enough to fill P.",
-                  [r"B = " + mt("3 1; 0 3"), r"\lambda = 3 \text{ (twice)}", P.hinh, g, a, b], lambda: [Transform(g, P.luoi(((3, 1), (0, 3)), n=1, day=3, dam=0.6)), Transform(a, P.vec(3, 0, LUC)), Transform(b, P.vec(1, 3, DO)), (r"\dim E_3 = 2 - r(B - 3I) = 1", XANH)],
-                  ("#Not diagonalizable: 1 is less than 2", DO), td="When it fails", nghi=0.9, lau=1.6)
-        self.nho([r"A = PDP^{-1} \;\Rightarrow\; A^n = PD^nP^{-1}", r"\text{All eigenvalues different} \;\Rightarrow\; \text{diagonalizable}", r"\text{Repeated } \lambda:\; \text{count its independent eigenvectors}"],
-                 "To recap. ^Only D gets the power. ^If all eigenvalues are different, you can always diagonalize. ^If one repeats, count its independent eigenvectors.")
+        self.canh("Not every matrix can be diagonalized. ^Here, three is an eigenvalue of algebraic multiplicity two. ^But its eigenspace is only a line. The geometric multiplicity is one. ^That is less than two, so B is not diagonalizable.",
+                  [r"B = " + mt("3 1; 0 3"), r"\lambda = 3:\; \text{algebraic mult. } 2", P.hinh, g, a, b], lambda: [Transform(g, P.luoi(((3, 1), (0, 3)), n=1, day=3, dam=0.6)), Transform(a, P.vec(3, 0, LUC)), Transform(b, P.vec(1, 3, DO)), (r"\text{geometric mult.} = \dim E_3 = 1", XANH)],
+                  ("#Not diagonalizable, since 1 < 2", DO), td="When it fails", nghi=0.9, lau=1.6)
+        self.nho([r"A = PDP^{-1} \;\Rightarrow\; A^n = PD^nP^{-1}", r"\text{All eigenvalues different} \;\Rightarrow\; \text{diagonalizable}", r"\text{Otherwise: geometric multiplicity} = \text{algebraic multiplicity}"],
+                 "To recap. ^Only D gets the power. ^If all eigenvalues are different, you can always diagonalize. ^Otherwise, each geometric multiplicity must equal the algebraic multiplicity.")
         self.luyen([r"A = " + mt("1 2; 2 1") + r",\qquad A^n = \;?"], "Test your answer with n = 1.", "Your turn. Find A to the n. And test your answer with n equals one.", 90)

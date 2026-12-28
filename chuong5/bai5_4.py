@@ -14,10 +14,10 @@ THONG_TIN = dict(
 
 class Bai5_4(Bai):
     def construct(self):
-        self.mo("Rotate, then reflect", [r"\text{Rotate by } 90^\circ \text{, then reflect across } x_1 - 2x_2 = 0", r"\text{Where does } (5,0) \text{ go?}"], "Rotate the plane by ninety degrees, then reflect it across a line. Can one matrix do both?", 60)
+        self.mo("Rotate, then reflect", [r"\text{Rotate by } \tfrac\pi2 \text{, then reflect across } x_1 - 2x_2 = 0", r"\text{Where does } (5,0) \text{ go?}"], "Rotate the plane by pi over two, then reflect it across a line. Can one matrix do both?", 60)
         P = Phang(goc=(2.7, -0.9), u=0.52, x=(-3.2, 6.6), y=(-4.6, 6.2), ten=("x_1", "x_2"))
         e1, e2 = P.vec(2, 0, XANH, "e_1", (0, -1, 0)), P.vec(0, 2, DO, "e_2", (1, 0, 0))
-        self.canh("One idea builds every matrix: ^ask where {e₁|e one} and {e₂|e two} go. Those are the columns. ^For a quarter turn, {e₁|e one} goes to {e₂|e two}, ^and {e₂|e two} goes to minus {e₁|e one}.",
+        self.canh("One idea builds every matrix: ^ask where {e₁|e one} and {e₂|e two} go. Those are the columns. ^For a rotation by pi over two, {e₁|e one} goes to {e₂|e two}, ^and {e₂|e two} goes to minus {e₁|e one}.",
                   [P.hinh, e1, e2], lambda: [Transform(e1, P.vec(0, 2, XANH, "f(e_1)", (1.5, 0, 0)))], lambda: [Transform(e2, P.vec(-2, 0, DO, "f(e_2)", (0, -1, 0)))], td="Rotation")
         self.canh("^So here is R. ^For any angle, the columns are cosine, sine, and minus sine, cosine.",
                   (r"R = " + mt("0 -1; 1 0"), LUC), r"R_\theta = " + mt(r"\cos\theta -\sin\theta; \sin\theta \cos\theta"), nghi=0.8)

@@ -19,7 +19,7 @@ class Bai5_5(Bai):
         K = KhongGian(goc=(4.0, 0.7), u=1.15, truc=2.0)
         mat = K.mat((1, 0, -1), (1, -4, 1), 0.95)
         v, p, s = K.vec((3, 1, 1), CAM, "v", huong=(-1, 0.3, 0)), K.vec((1, 0, -1), LUC, "p", huong=(-1, -0.2, 0)), K.vec((-1, -1, -3), DO, "s", huong=(0, -1, 0))
-        self.canh("Everything comes from the normal vector. ^Just read it from the coefficients: two, one, two. ^Here is v. ^To project, remove its normal part. ^To reflect, remove it twice.",
+        self.canh("Everything comes from the normal vector. ^Just read it from the coefficients: two, one, two. ^Here is v. ^To project, remove its normal component. ^To reflect, remove it twice.",
                   [K.hinh, mat, (r"n = (2,1,2),\quad n\cdot n = 9", XANH)], v, [K.net((3, 1, 1), (1, 0, -1)), p, (r"p = v - \frac{v\cdot n}{n\cdot n}\,n", LUC)], [K.net((1, 0, -1), (-1, -1, -3)), s, (r"s = v - 2\,\frac{v\cdot n}{n\cdot n}\,n", DO)], td="Use the normal vector")
         self.canh("^v dot n is six plus one plus two, nine. Divided by nine, that is one. ^So p is v minus n: one, zero, negative one. ^And s is v minus {2n|two n}: negative one, negative one, negative three.",
                   r"v\cdot n = 6 + 1 + 2 = 9", (r"p = v - n = (1,0,-1)", LUC), (r"s = v - 2n = (-1,-1,-3)", DO), nghi=0.8)
@@ -35,5 +35,5 @@ class Bai5_5(Bai):
         self.canh("^The trace catches mistakes. For the projection it is eighteen ninths, two: the dimension of the plane. ^For the reflection it is one.",
                   FadeIn(MathTex(r"\mathrm{tr}\,P = \tfrac{18}{9} = 2", font_size=54, color=LUC).move_to([4.4, 1.4, 0])), FadeIn(MathTex(r"\mathrm{tr}\,S = \tfrac99 = 1", font_size=54, color=DO).move_to([4.4, -1.5, 0])), nghi=1)
         self.nho([r"\text{Projection}:\; v - \frac{v\cdot n}{n\cdot n}\,n,\qquad P = I - \frac{nn^T}{n\cdot n}", r"\text{Reflection}:\; v - 2\,\frac{v\cdot n}{n\cdot n}\,n,\qquad S = 2P - I", r"\text{Check}:\; \mathrm{tr}\,P = 2,\;\; \mathrm{tr}\,S = 1"],
-                 "To recap. ^Remove the normal part once to project. ^Remove it twice to reflect. ^And check the trace.")
+                 "To recap. ^Remove the normal component once to project. ^Remove it twice to reflect. ^And check the trace.")
         self.luyen([r"x_1 + x_2 + x_3 = 0,\qquad v = (1,2,3)"], "Find the projection of v onto the plane.", "Your turn. Find the projection of v onto this plane.", 80)

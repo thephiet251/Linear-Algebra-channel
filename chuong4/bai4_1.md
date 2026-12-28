@@ -9,7 +9,7 @@ Length, distance and angle with any inner product | Linear Algebra 4.1
 Change the inner product, and lengths and angles change with it. Compute them term by term, then faster with one symmetric matrix.
 
 0:00 The problem
-0:17 Way 1: term by term
+0:18 Way 1: term by term
 0:43 Distance
 0:59 Way 2: one matrix
 1:22 Remember

@@ -6,8 +6,8 @@ from chung.bai import *
 
 THONG_TIN = dict(
     ma="4.3", ten="Project a vector onto a plane",
-    bia=("Orthogonal", "projection", "remove the normal part", r"p = x - \frac{x\cdot n}{n\cdot n}\,n"),
-    mo_ta="Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal part.",
+    bia=("Orthogonal", "projection", "remove the normal component", r"p = x - \frac{x\cdot n}{n\cdot n}\,n"),
+    mo_ta="Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal component.",
     luyen="Project (3, 3, 0) onto the plane x₁ + x₂ + x₃ = 0.", dap_an="Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (1, 1, −2).",
     the="orthogonal projection, distance to a plane, normal vector, euclidean space")
 
@@ -25,11 +25,11 @@ class Bai4_3(Bai):
                   r"p = a f_1 + b f_2", r"p\cdot f_1 = x\cdot f_1:\;\; 2a + b = 3", r"p\cdot f_2 = x\cdot f_2:\;\; a + 2b = 6", td="Way 1: solve for a and b")
         self.canh("^So a is zero, and b is three. ^The projection is zero, three, three.", r"a = 0,\quad b = 3", (r"p = 3f_2 = (0,3,3)", LUC), nghi=0.8)
         self.canh("The faster way looks at the other direction. A plane in space has just one normal direction. ^Find n: it must be orthogonal to {f₁|f one} and {f₂|f two}. ^One, negative one, one works.",
-                  None, [r"~n = f_1\times f_2 = (1,-1,1)"], td="Way 2: remove the normal part")
+                  None, [r"~n = f_1\times f_2 = (1,-1,1)"], td="Way 2: remove the normal component")
         self.canh("^How much of n is inside x? x dot n is three, and n dot n is three. So exactly one copy. ^Take it away, and what is left is the projection.",
                   r"\frac{x\cdot n}{n\cdot n} = \frac{1 - 2 + 4}{3} = 1", (r"p = x - 1\cdot n = (0,3,3)", LUC))
-        self.canh("^The distance comes for free. It is the length of the part we removed: root three.", (r"d(x,F) = |n| = \sqrt3", DO), nghi=0.9)
+        self.canh("^The distance comes for free. It is the length of the component we removed: root three.", (r"d(x,F) = |n| = \sqrt3", DO), nghi=0.9)
         self.canh("^If the inner product has weights, nothing changes. Just use the weighted product everywhere, including when you find n.", "#Weighted product: same steps", nghi=0.7)
         self.nho([r"x - p \;\text{ is orthogonal to } F", r"p = x - \frac{(x,n)}{(n,n)}\,n", r"d(x,F) = |x - p|"],
-                 "To recap. ^x minus p is orthogonal to F. ^For a plane, just remove the normal part. ^And the distance is the length of what you removed.")
+                 "To recap. ^x minus p is orthogonal to F. ^For a plane, just remove the normal component. ^And the distance is the length of what you removed.")
         self.luyen([r"F:\; x_1 + x_2 + x_3 = 0,\qquad x = (3,3,0)"], "Find the projection of x onto F.", "Your turn. Project x onto this plane.", 80)

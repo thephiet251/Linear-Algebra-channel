@@ -45,7 +45,7 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 2. Complex numbers: simplify and find the modulus | Linear Algebra 1.1
 3. When is a complex number real or purely imaginary? | Linear Algebra 1.2
 4. Quadratic equations with complex coefficients | Linear Algebra 1.3
-5. Polar form: a tenth power without expanding | Linear Algebra 1.4
+5. Trigonometric form: a tenth power without expanding | Linear Algebra 1.4
 
 ### 2. Matrices, Determinants and Linear Systems
 
