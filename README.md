@@ -11,7 +11,7 @@ Source code for the YouTube channel **Linear Algebra, Step by Step**. Each video
 | Lesson | Topic | Source | YouTube text |
 |---|---|---|---|
 | 1.0 | Complex numbers: every basic operation, with its picture | [bai1_0.py](chuong1/bai1_0.py) | [bai1_0.md](chuong1/bai1_0.md) |
-| 1.1 | Complex numbers: simplify and find the modulus | [bai1_1.py](chuong1/bai1_1.py) | [bai1_1.md](chuong1/bai1_1.md) |
+| 1.1 | Complex numbers: simplify, then find modulus and argument | [bai1_1.py](chuong1/bai1_1.py) | [bai1_1.md](chuong1/bai1_1.md) |
 | 1.2 | When is a complex number real or purely imaginary? | [bai1_2.py](chuong1/bai1_2.py) | [bai1_2.md](chuong1/bai1_2.md) |
 | 1.3 | Quadratic equations with complex coefficients | [bai1_3.py](chuong1/bai1_3.py) | [bai1_3.md](chuong1/bai1_3.md) |
 | 1.4 | Trigonometric form: a tenth power without expanding | [bai1_4.py](chuong1/bai1_4.py) | [bai1_4.md](chuong1/bai1_4.md) |

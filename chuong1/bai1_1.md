@@ -2,18 +2,21 @@
 
 ## Title
 
-Complex numbers: simplify and find the modulus | Linear Algebra 1.1
+Complex numbers: simplify, then find modulus and argument | Linear Algebra 1.1
 
 ## Description
 
-Simplify a complex fraction with a huge power of i, then find its conjugate, real part, imaginary part and modulus. The shortcut gets the modulus without simplifying anything.
+Simplify a complex fraction with a huge power of i, then find its modulus, its principal argument and its exponential form. First step by step, with a check of the quadrant. Then a faster way: simplify the fraction first, and rotate.
 
 0:00 The problem
-0:29 Way 1: simplify
-1:06 Way 2: modulus only
-1:23 Remember
+0:10 Powers of i
+0:38 Way 1: step by step
+1:06 Modulus
+1:36 Exponential form
+2:13 Modulus only
+2:24 Remember
 
-Practice: Find |w| for w = (3 + i) i²⁰³⁰ / (1 − 2i). Leave your answer in the comments!
+Practice: Find the modulus and the principal argument of w = (3 − i) i²⁰²⁹ / (1 − 2i). Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -21,8 +24,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, complex numbers, modulus, conjugate, powers of i, worked example, math animation, manim
+linear algebra, complex numbers, modulus, argument, principal argument, quadrant, exponential form, conjugate, powers of i, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: |w| = √10 / √5 = √2.
+Practice answer: (3 − i)/(1 − 2i) = 1 + i and i²⁰²⁹ = i, so w = −1 + i. The modulus is √2 and the principal argument is 3π/4.
