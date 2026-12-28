@@ -42,7 +42,7 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 **Playlist description:** Start with every basic operation and its picture, then simplify, solve, and compute high powers.
 
 1. Complex numbers: every basic operation, with its picture | Linear Algebra 1.0
-2. Complex numbers: simplify, then find modulus and argument | Linear Algebra 1.1
+2. Complex numbers: find Re, Im, modulus and argument | Linear Algebra 1.1
 3. When is a complex number real or purely imaginary? | Linear Algebra 1.2
 4. Quadratic equations with complex coefficients | Linear Algebra 1.3
 5. Trigonometric form: a tenth power without expanding | Linear Algebra 1.4

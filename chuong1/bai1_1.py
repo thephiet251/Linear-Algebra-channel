@@ -5,17 +5,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="1.1", ten="Complex numbers: simplify, then find modulus and argument",
-    bia=("Complex", "numbers", "modulus and argument", r"z = \frac{(2+i)\,i^{2027}}{1+3i}"),
-    mo_ta="Simplify a complex fraction with a huge power of i, then find its modulus, its principal argument and its exponential form. First step by step, with a check of the quadrant. Then a faster way: simplify the fraction first, and rotate.",
-    luyen="Find the modulus and the principal argument of w = (3 − i) i²⁰²⁹ / (1 − 2i).", dap_an="(3 − i)/(1 − 2i) = 1 + i and i²⁰²⁹ = i, so w = −1 + i. The modulus is √2 and the principal argument is 3π/4.",
-    the="complex numbers, modulus, argument, principal argument, quadrant, exponential form, conjugate, powers of i")
+    ma="1.1", ten="Complex numbers: find Re, Im, modulus and argument",
+    bia=("Complex", "numbers", "Re, Im, modulus, Arg", r"z = \frac{(2+i)\,i^{2027}}{1+3i}"),
+    mo_ta="Find the four usual quantities of a complex number: real part, imaginary part, modulus and principal argument. First from the definitions, with a check of the quadrant. Then quick notes, so you can see each answer faster.",
+    luyen="Find Re w, Im w, |w| and Arg w for w = (3 − i) i²⁰²⁹ / (1 − 2i).", dap_an="(3 − i)/(1 − 2i) = 1 + i and i²⁰²⁹ = i, so w = −1 + i: Re w = −1, Im w = 1, |w| = √2, Arg w = 3π/4.",
+    the="complex numbers, real part, imaginary part, modulus, argument, principal argument, quadrant, exponential form, conjugate, powers of i")
 
 
 class Bai1_1(Bai):
     def construct(self):
-        self.mo("Find the modulus and the argument", [r"z = \frac{(2+i)\,i^{2027}}{1+3i}"],
-                "Here is a complex number with a huge power of {i|eye}. Let's simplify it, then find its modulus, its argument, and its exponential form.", co=90)
+        self.mo("Find four quantities", [r"z = \frac{(2+i)\,i^{2027}}{1+3i}", r"\mathrm{Re}\,z,\quad \mathrm{Im}\,z,\quad |z|,\quad \mathrm{Arg}\,z"],
+                "For a complex number, we usually need four quantities: the real part, the imaginary part, the modulus, and the principal argument. First we find them from the definitions. Then we look for quick ways to see them.", co=84)
         P = Phang(goc=(3.6, -0.3), u=2.05, x=(-1.35, 1.35), y=(-1.3, 1.3), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
         v = P.vec(1, 0, XANH)
         nh = [MathTex(t, font_size=40, color=XANH).move_to(P.p(*q)) for t, q in
@@ -24,33 +24,37 @@ class Bai1_1(Bai):
         self.canh("Start with the power. ^Multiplying by {i|eye} is a rotation by pi over two. ^So the powers go one, ^{i|eye}, ^negative one, ^negative {i|eye}, ^and back to one. They repeat every four.",
                   [P.hinh, v], FadeIn(nh[0]), [quay, FadeIn(nh[1])], [quay, FadeIn(nh[2])], [quay, FadeIn(nh[3])], quay,
                   td="Powers of i")
-        self.canh("So we only need the remainder when we divide by four. ^And one hundred is a multiple of four, so the last two digits are enough. Twenty seven leaves remainder three. ^So this power is {i³|eye cubed}, which is negative {i|eye}.",
-                  r"27 = 4\cdot 6 + 3", [(r"i^{2027} = i^3 = -i", XANH), Rotate(v, 3 * PI / 2, about_point=P.p(0, 0))])
+        self.canh("^Divide the exponent by four. The remainder is three. ^So this power is {i³|eye cubed}, which is negative {i|eye}.",
+                  r"2027 = 4\cdot 506 + 3", [(r"i^{2027} = i^3 = -i", XANH), Rotate(v, 3 * PI / 2, about_point=P.p(0, 0))])
 
-        self.canh("Now the rest. ^Two plus {i|eye}, and one plus three {i|eye}, do not have simple arguments. So we stay with the algebraic form. ^Multiply out the numerator. It is one minus two {i|eye}.",
-                  [r"~z = \frac{(2+i)(-i)}{1+3i}", FadeOut(v), FadeOut(VGroup(*nh)), FadeOut(P.hinh)], r"(2+i)(-i) = -2i - i^2 = 1 - 2i", td="Way 1: step by step")
         R = Phang(goc=(3.6, -0.3), u=3.3, x=(-0.83, 0.83), y=(-0.82, 0.8), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
         z = R.vec(-0.5, -0.5, DO, "z", (-0.6, -0.9, 0))
-        self.canh("^Then multiply the numerator and the denominator by the conjugate of the denominator. ^The denominator is one squared plus three squared: ten. ^So z is negative one half, minus one half {i|eye}.",
-                  r"~z = \frac{1-2i}{1+3i}\cdot\frac{1-3i}{1-3i}", r"= \frac{1 - 3i - 2i + 6i^2}{1^2 + 3^2} = \frac{-5-5i}{10}", [(r"z = -\tfrac12 - \tfrac12 i", DO), R.hinh, z], nghi=0.8)
-        self.canh("^The modulus is the square root of one quarter plus one quarter. That is one over root two.",
-                  r"~|z| = \sqrt{\tfrac14 + \tfrac14} = \tfrac1{\sqrt2}", td="Modulus")
+        self.canh("For the real and imaginary parts, we need the algebraic form. ^First, multiply out the numerator. It is one minus two {i|eye}. ^Then multiply the numerator and the denominator by the conjugate of the denominator.",
+                  [r"~(2+i)(-i) = -2i - i^2 = 1 - 2i", FadeOut(v), FadeOut(VGroup(*nh)), FadeOut(P.hinh)], r"z = \frac{1-2i}{1+3i}\cdot\frac{1-3i}{1-3i}", td="Real and imaginary parts")
+        self.canh("^The denominator is one squared plus three squared: ten. ^So z is negative one half, minus one half {i|eye}. ^The real part is negative one half, and the imaginary part is negative one half.",
+                  r"z = \frac{1 - 3i - 2i + 6i^2}{1^2 + 3^2} = \frac{-5-5i}{10}", [r"~z = -\tfrac12 - \tfrac12 i", R.hinh, z], (r"\mathrm{Re}\,z = -\tfrac12,\qquad \mathrm{Im}\,z = -\tfrac12", LUC), nghi=0.8)
+        self.canh("^By definition, the modulus is the square root of the real part squared, plus the imaginary part squared. ^That is one over root two.",
+                  r"|z| = \sqrt{(-\tfrac12)^2 + (-\tfrac12)^2}", (r"|z| = \tfrac1{\sqrt2}", LUC), td="Modulus", nghi=0.7)
         g1, g2 = R.cung(0, 5 * PI / 4, 0.7, CAM, r"\tfrac{5\pi}4"), R.cung(0, -3 * PI / 4, 1.25, LUC, r"-\tfrac{3\pi}4")
-        self.canh("Now the argument. Be careful here. ^The tangent is one, and that suggests pi over four. But look at the picture: z is in the third quadrant! ^So use cosine and sine. Both are negative. ^That gives five pi over four. ^It is greater than pi, so subtract two pi. The principal argument is negative three pi over four.",
-                  (r"\tan\theta = 1 \;\not\Rightarrow\; \theta = \tfrac\pi4", DO), r"\cos\theta = \sin\theta = \frac{-1/2}{1/\sqrt2} = -\tfrac1{\sqrt2}", [(r"\theta = \tfrac{5\pi}4", CAM), g1],
-                  [(r"\mathrm{Arg}\,z = \tfrac{5\pi}4 - 2\pi = -\tfrac{3\pi}4", LUC), g2], td="Argument: check the quadrant", nghi=0.8, lau=1.4)
-        self.canh("^So here is the exponential form.", (r"~z = \tfrac1{\sqrt2}\,e^{-i\,3\pi/4}", LUC), td="Exponential form", nghi=0.8)
+        self.canh("^For the argument, divide each part by the modulus. Cosine and sine are both negative one over root two. ^Both are negative, so z is in the third quadrant. ^That gives five pi over four. ^It is greater than pi, so subtract two pi. The principal argument is negative three pi over four.",
+                  [r"~\cos\theta = \frac{\mathrm{Re}\,z}{|z|} = -\tfrac1{\sqrt2}", r"\sin\theta = \frac{\mathrm{Im}\,z}{|z|} = -\tfrac1{\sqrt2}"], r"\Rightarrow\; \text{third quadrant}", [(r"\theta = \tfrac{5\pi}4", CAM), g1],
+                  [(r"\mathrm{Arg}\,z = \tfrac{5\pi}4 - 2\pi = -\tfrac{3\pi}4", LUC), g2], td="Argument", nghi=0.8, lau=1.4)
+        self.canh("^So we have all four quantities.", [(r"~\mathrm{Re}\,z = -\tfrac12,\quad \mathrm{Im}\,z = -\tfrac12", LUC), (r"|z| = \tfrac1{\sqrt2},\quad \mathrm{Arg}\,z = -\tfrac{3\pi}4", LUC)], td="All four", nghi=2.2)
 
         self.het_hinh()
+        self.canh("Now, how can we see these faster? Note one: the power. ^One hundred is a multiple of four, so the last two digits are enough. ^Twenty seven leaves remainder three.",
+                  r"100 = 4\cdot25 \;\Rightarrow\; i^{2027} = i^{27}", (r"27 = 4\cdot6 + 3 \;\Rightarrow\; i^{27} = -i", XANH), td="Quick note 1: powers of i", nghi=0.6)
+        self.canh("Note two: the modulus. You don't need to simplify at all. ^Take the modulus of each factor. A power of {i|eye} always has modulus one. ^So it is root five over root ten: one over root two.",
+                  r"~|z| = \frac{|2+i|\cdot|i|^{2027}}{|1+3i|}", (r"|z| = \frac{\sqrt5\cdot1}{\sqrt{10}} = \frac1{\sqrt2}", LUC), td="Quick note 2: modulus", nghi=0.7)
         t = R.vec(0.5, -0.5, XANH, "t", (0.8, -0.6, 0))
-        self.canh("Can we choose an easier order? Yes. ^Leave the power for the end, and simplify the fraction first. ^It is one half, minus one half {i|eye}. ^This one has a simple argument: negative pi over four. And its modulus is one over root two.",
-                  [r"t = \frac{2+i}{1+3i} = \frac{(2+i)(1-3i)}{10}", R.hinh], [r"t = \frac{5-5i}{10} = \tfrac12 - \tfrac12 i", t], [(r"t = \tfrac1{\sqrt2}\,e^{-i\pi/4}", XANH), R.cung(0, -PI / 4, 0.9, XANH, r"-\tfrac\pi4")], td="Way 2: fraction first, then rotate", nghi=0.8)
+        self.canh("Note three: the argument. ^Simplify the fraction first, without the power. It is one half, minus one half {i|eye}. ^The two parts have the same size, so you see the argument at once: negative pi over four.",
+                  [r"~t = \frac{2+i}{1+3i} = \frac{5-5i}{10} = \tfrac12 - \tfrac12 i", R.hinh, t], [(r"\mathrm{Arg}\,t = -\tfrac\pi4", XANH), R.cung(0, -PI / 4, 0.9, XANH, r"-\tfrac\pi4")], td="Quick note 3: argument", nghi=0.7)
         z2 = R.vec(-0.5, -0.5, DO, "z", (-0.6, -0.9, 0))
-        self.canh("^Now multiply by negative {i|eye}. That is just a rotation by negative pi over two. ^The modulus stays the same. The arguments add: negative three pi over four. ^Same answer, with less work.",
+        self.canh("^Multiplying by negative {i|eye} is a rotation by negative pi over two. ^So add the arguments: negative three pi over four.",
                   [(r"-i = e^{-i\pi/2}", CAM), TransformFromCopy(t[0], z2[0], path_arc=-PI / 2), FadeIn(z2[1]), R.cung(-PI / 4, -3 * PI / 4, 1.5, CAM), MathTex(r"-\tfrac\pi2", font_size=36, color=CAM).move_to(R.p(0.13, -0.56))],
-                  (r"z = \tfrac1{\sqrt2}\,e^{-i\left(\frac\pi4+\frac\pi2\right)} = \tfrac1{\sqrt2}\,e^{-i\,3\pi/4}", LUC), None, nghi=0.8, lau=1.6)
-        self.canh("And if you only need the modulus, ^take the modulus of each factor. Root five times one, over root ten. ^One over root two, in one line.",
-                  r"~|z| = \frac{|2+i|\cdot|i|^{2027}}{|1+3i|} = \frac{\sqrt5\cdot1}{\sqrt{10}}", (r"|z| = \tfrac1{\sqrt2}", LUC), td="Modulus only", nghi=0.8)
-        self.nho([r"i^n: \text{ last two digits of } n, \text{ remainder mod } 4", r"\text{Argument: signs of } \cos\theta \text{ and } \sin\theta, \text{ not only } \tan\theta", r"\text{Simplify the fraction first, then rotate by } i^n", r"|zw| = |z|\,|w|,\qquad \left|\tfrac zw\right| = \tfrac{|z|}{|w|}"],
-                 "To recap. ^For a power of {i|eye}, use the last two digits, and the remainder by four. ^For the argument, always check the quadrant. ^Simplify the fraction first, then rotate. ^And for the modulus alone, take the modulus of each factor.")
-        self.luyen([r"w = \frac{(3-i)\,i^{2029}}{1-2i}"], "Find the modulus and the principal argument.", "Your turn. Find the modulus and the principal argument of w.", 84)
+                  (r"\mathrm{Arg}\,z = -\tfrac\pi4 - \tfrac\pi2 = -\tfrac{3\pi}4", LUC), nghi=0.8, lau=1.6)
+        self.canh("Note four: the real and imaginary parts. ^Multiplying by negative {i|eye} swaps the two parts, and changes the sign of the new imaginary part. ^So from one half and negative one half, we read negative one half, and negative one half.",
+                  r"~-i\,(a + bi) = b - ai", [r"t = \tfrac12 - \tfrac12 i", (r"z = -i\,t = -\tfrac12 - \tfrac12 i", LUC)], td="Quick note 4: Re and Im", nghi=0.8)
+        self.nho([r"\mathrm{Re}, \mathrm{Im}: \text{ write } z = a + bi", r"|z|: \text{ modulus of each factor}", r"\mathrm{Arg}: \text{ simplify the fraction, then add the arguments}", r"\text{Always check the quadrant}"],
+                 "To recap. ^For the real and imaginary parts, write z in algebraic form. ^For the modulus, take the modulus of each factor. ^For the argument, simplify the fraction first, then add the arguments. ^And always check the quadrant.")
+        self.luyen([r"w = \frac{(3-i)\,i^{2029}}{1-2i}", r"\mathrm{Re}\,w,\quad \mathrm{Im}\,w,\quad |w|,\quad \mathrm{Arg}\,w"], "Find all four quantities.", "Your turn. Find all four quantities for w.", 84)
