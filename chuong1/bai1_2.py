@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="1.2", ten="When is a complex number real or purely imaginary?",
     bia=("Real or", "imaginary?", "find the parameter", r"z = (3+4i)(a+i)^2"),
-    mo_ta="When is a complex number real, and when is it purely imaginary? Three examples: expand and use the real and imaginary parts, compare the two arrows of a quotient, and solve with arguments when they are simple. We also find the sign and the principal argument of each answer.",
+    mo_ta="When is a complex number real, and when is it purely imaginary? Three examples: expand a product, use the conjugate for a quotient, and use arguments when they are simple. We also find the sign and the principal argument of each answer.",
     luyen="For which real a is w = (a + 3i) / (1 + i) real? For which a is it purely imaginary?", dap_an="Real when a = 3, and then w = 3. Purely imaginary when a = −3, and then w = 3i.",
     the="complex numbers, real part, imaginary part, purely imaginary, argument, principal argument, quotient, parameter")
 
@@ -47,16 +47,7 @@ class Bai1_2(Bai):
 
         self.het_hinh()
         self.canh("Now the quotient, w. ^By definition, we multiply by the conjugate, and collect the two parts. ^w is real when the imaginary part is zero: a equals two. ^And purely imaginary when the real part is zero: a equals negative one half.",
-                  [r"~w = \frac{a+i}{2+i}\cdot\frac{2-i}{2-i}", r"w = \frac{(2a+1) + (2-a)i}{5}"], (r"\text{(a)}\;\; 2 - a = 0 \;\Rightarrow\; a = 2", LUC), (r"\text{(b)}\;\; 2a + 1 = 0 \;\Rightarrow\; a = -\tfrac12", LUC), td="A quotient, way 1: conjugate", nghi=0.7)
-        V = Phang(goc=(3.0, -1.2), u=1.35, x=(-1.5, 2.45), y=(-0.6, 2.2), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        c = ValueTracker(1)
-        va = always_redraw(lambda: V.vec(c.get_value(), 1, DO, "a+i", (0, 1.1, 0)))
-        self.canh("The faster way is to look at the arguments. ^The argument of w is the difference of these two arguments. ^As a changes, the tip of a plus {i|eye} slides along a horizontal line.",
-                  [r"~\arg w = \arg(a+i) - \arg(2+i)", V.hinh, V.vec(2, 1, XANH, "2+i", (0.4, -1.2, 0)), FadeIn(va)],
-                  [Create(DashedLine(V.p(-1.5, 1), V.p(2.45, 1), color=NHAT, stroke_width=3)), c.animate.set_value(-1.2)], td="Way 2: compare the arrows", nghi=0.4, lau=2.4)
-        goc_v = VGroup(*[Line(V.p(*x), V.p(*y), color=CAM, stroke_width=4) for x, y in (((0.179, 0.089), (0.09, 0.268)), ((0.09, 0.268), (-0.089, 0.179)))])
-        self.canh("^w is real when the two arrows lie on the same line. So a equals two. ^It is purely imaginary when the two arrows are perpendicular. ^Their dot product is zero: two a plus one is zero, so a is negative one half. No conjugate needed.",
-                  lambda: [c.animate.set_value(2), (r"\text{(a) same line: } a = 2", LUC)], lambda: [c.animate.set_value(-0.5), r"\text{(b) perpendicular:}"], [FadeIn(goc_v), (r"2\cdot a + 1\cdot 1 = 0 \;\Rightarrow\; a = -\tfrac12", LUC)], nghi=1.0, lau=1.8)
+                  [r"~w = \frac{a+i}{2+i}\cdot\frac{2-i}{2-i}", r"w = \frac{(2a+1) + (2-a)i}{5}"], (r"\text{(a)}\;\; 2 - a = 0 \;\Rightarrow\; a = 2", LUC), (r"\text{(b)}\;\; 2a + 1 = 0 \;\Rightarrow\; a = -\tfrac12", LUC), td="A quotient", nghi=0.7)
         self.het_hinh()
         self.canh("One more example, with simple arguments. ^Here the unknown is an integer, n. ^Don't expand anything. Root three plus {i|eye} has argument pi over six, so its nth power has argument n times pi over six. ^The denominator has argument pi over three. Subtract it, and we get n minus two, times pi over six.",
                   r"p = \frac{(\sqrt3+i)^n}{1+i\sqrt3}", (r"\arg(\sqrt3+i)^n = n\cdot\tfrac\pi6", XANH), [r"\arg p = n\cdot\tfrac\pi6 - \tfrac\pi3", (r"\arg p = (n-2)\,\tfrac\pi6", CAM)], td="Simple arguments", nghi=0.6)
@@ -71,6 +62,6 @@ class Bai1_2(Bai):
                   lambda: [n.animate.set_value(2), r"\text{(a)}\;\; (n-2)\,\tfrac\pi6 = k\pi", (r"n = 2 + 6k", LUC)], lambda: [n.animate.set_value(5), r"\text{(b)}\;\; (n-2)\,\tfrac\pi6 = \tfrac\pi2 + k\pi", (r"n = 5 + 6k", LUC)], nghi=0.8, lau=1.8)
         self.canh("Check with the modulus: two to the n, over two. ^When n is two, p is two. ^When n is five, p is sixteen {i|eye}.",
                   (r"~n = 2:\;\; p = \tfrac{2^2}{2} = 2", LUC), (r"n = 5:\;\; p = \tfrac{2^5}{2}\,i = 16i", LUC), nghi=0.8)
-        self.nho([r"\text{Real: } \mathrm{Im} = 0, \qquad \arg = k\pi", r"\text{Purely imaginary: } \mathrm{Re} = 0, \qquad \arg = \tfrac\pi2 + k\pi", r"\text{Quotient: same line} \to \text{real, perpendicular} \to \text{imaginary}", r"\text{Simple arguments: add and subtract, then solve}"],
-                 "To recap. ^Real: the imaginary part is zero, so the argument is a multiple of pi. ^Purely imaginary: the real part is zero, so the argument is pi over two, plus a multiple of pi. ^For a quotient, compare the two arrows. ^And when the arguments are simple, don't expand. Add and subtract them, then solve.")
+        self.nho([r"\text{Real: } \mathrm{Im} = 0, \qquad \arg = k\pi", r"\text{Purely imaginary: } \mathrm{Re} = 0, \qquad \arg = \tfrac\pi2 + k\pi", r"\text{Simple arguments: add and subtract, then solve}"],
+                 "To recap. ^Real: the imaginary part is zero, so the argument is a multiple of pi. ^Purely imaginary: the real part is zero, so the argument is pi over two, plus a multiple of pi. ^And when the arguments are simple, don't expand. Add and subtract them, then solve.")
         self.luyen([r"w = \frac{a+3i}{1+i}"], "(a) real        (b) purely imaginary", "Your turn. For which real a is w a real number? And for which a is it purely imaginary?", 84)
