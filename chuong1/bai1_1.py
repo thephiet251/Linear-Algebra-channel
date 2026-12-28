@@ -16,10 +16,10 @@ class Bai1_1(Bai):
     def construct(self):
         self.mo("Simplify, then find the modulus", [r"z = \frac{(2-i)\,i^{2027}}{1+3i}"],
                 "Here is a complex number with a scary power of {i|eye}. Let's simplify it, then find its modulus.", co=90)
-        P = Phang(goc=(3.6, -0.3), u=1.15, x=(-2.4, 2.4), y=(-2.4, 2.4), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
-        v = P.vec(1.6, 0, XANH)
+        P = Phang(goc=(3.6, -0.3), u=2.05, x=(-1.35, 1.35), y=(-1.3, 1.3), ten=(r"\mathrm{Re}", r"\mathrm{Im}"))
+        v = P.vec(1, 0, XANH)
         nh = [MathTex(t, font_size=40, color=XANH).move_to(P.p(*q)) for t, q in
-              (("1", (1.95, 0.3)), ("i", (0.3, 1.95)), ("-1", (-1.95, 0.3)), ("-i", (0.38, -1.95)))]
+              (("1", (1.12, 0.17)), ("i", (0.17, 1.1)), ("-1", (-1.14, 0.17)), ("-i", (0.2, -1.1)))]
         quay = lambda: Rotate(v, PI / 2, about_point=P.p(0, 0))
         self.canh("Start with the power. ^Multiplying by {i|eye} is a quarter turn. ^So the powers go one, ^{i|eye}, ^negative one, ^negative {i|eye}, ^and back to one. They repeat every four.",
                   [P.hinh, v], FadeIn(nh[0]), [quay, FadeIn(nh[1])], [quay, FadeIn(nh[2])], [quay, FadeIn(nh[3])], quay,
@@ -30,8 +30,8 @@ class Bai1_1(Bai):
                   r"(2-i)(-i) = -2i + i^2 = -1-2i", td="Way 1: simplify")
         self.canh("^Now multiply top and bottom by the conjugate of the bottom, {1 − 3i|one minus three eye}. ^The bottom becomes ten.",
                   r"z = \frac{-1-2i}{1+3i}\cdot\frac{1-3i}{1-3i}", r"z = \frac{-1+3i-2i+6i^2}{1+9} = \frac{-7+i}{10}")
-        z = VGroup(P.vec(-0.7 * 2.2, 0.1 * 2.2, DO, "z", (0, 1, 0)))
-        zb = P.vec(-0.7 * 2.2, -0.1 * 2.2, CAM, r"\bar z", (0, -1, 0))
+        z = VGroup(P.vec(-0.7, 0.1, DO, "z", (0, 1, 0)))
+        zb = P.vec(-0.7, -0.1, CAM, r"\bar z", (0, -1, 0))
         self.canh("^So the real part is {−7/10|negative seven tenths}, and the imaginary part is {1/10|one tenth}. ^The conjugate just flips the sign of the imaginary part.",
                   [r"~z = -\tfrac{7}{10} + \tfrac{1}{10}i", (r"\mathrm{Re}\,z = -\tfrac{7}{10},\quad \mathrm{Im}\,z = \tfrac{1}{10}", DO), FadeOut(v), FadeOut(VGroup(*nh)), z],
                   [(r"\bar z = -\tfrac{7}{10} - \tfrac{1}{10}i", CAM), zb])

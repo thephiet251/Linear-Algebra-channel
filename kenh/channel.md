@@ -39,12 +39,13 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 
 **Playlist title:** Complex Numbers | Linear Algebra Chapter 1
 
-**Playlist description:** Simplify, solve and raise complex numbers to high powers, with the picture behind each step.
+**Playlist description:** Start with every basic operation and its picture, then simplify, solve, and compute high powers.
 
-1. Complex numbers: simplify and find the modulus | Linear Algebra 1.1
-2. When is a complex number real or purely imaginary? | Linear Algebra 1.2
-3. Quadratic equations with complex coefficients | Linear Algebra 1.3
-4. Polar form: a tenth power without expanding | Linear Algebra 1.4
+1. Complex numbers: every basic operation, with its picture | Linear Algebra 1.0
+2. Complex numbers: simplify and find the modulus | Linear Algebra 1.1
+3. When is a complex number real or purely imaginary? | Linear Algebra 1.2
+4. Quadratic equations with complex coefficients | Linear Algebra 1.3
+5. Polar form: a tenth power without expanding | Linear Algebra 1.4
 
 ### 2. Matrices, Determinants and Linear Systems
 
