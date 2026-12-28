@@ -18,7 +18,7 @@ _may = None
 _TEN_A = re.compile(
     r"(?<![.?!:] )(?<!^)\bA\b"  # A viết hoa giữa câu: ma trận A
     r"|\bA\b(?=[,.?!]| (?:is|times|squared|cubed|minus|plus|inverse|transpose|to the|keeps|drops|x)\b)"
-    r"|\ba\b(?=[,.?!:]| (?:equals|is|plus|changes|squared|cubed|times|and b|b\b|inside|to the)\b| minus (?!sign))"
+    r"|\ba\b(?=[,.?!:]| (?:equals|is|plus|changes|squared|cubed|times|and b|b\b|inside|into|back|to the)\b| minus (?!sign))"
     r"|(?<=\btwo )a\b|(?<=\breal )a\b(?= is)")
 
 

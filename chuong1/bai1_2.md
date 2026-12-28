@@ -6,17 +6,17 @@ When is a complex number real or purely imaginary? | Linear Algebra 1.2
 
 ## Description
 
-Find every real a that makes z = (3 + 4i)(a + i)² real, and every a that makes it purely imaginary. First by expanding, then with a perfect-square shortcut. Find the sign and the principal argument of each answer. Then do the same for a quotient, w = (a + i) / (2 + i), without the conjugate.
+When is a complex number real, and when is it purely imaginary? Three examples: expand and use the real and imaginary parts, compare the two arrows of a quotient, and solve with arguments when they are simple. We also find the sign and the principal argument of each answer.
 
 0:00 The problem
 0:10 The picture
-0:22 Way 1: expand
-0:44 Way 2: spot the square
-1:14 Real: which sign?
-1:35 Purely imaginary: up or down?
-2:03 A quotient, way 1: conjugate
-2:21 Way 2: compare the arrows
-2:55 Remember
+0:22 Expand z
+0:44 Real: which sign?
+1:07 Purely imaginary: up or down?
+1:29 A quotient, way 1: conjugate
+1:48 Way 2: compare the arrows
+2:21 Simple arguments
+3:17 Remember
 
 Practice: For which real a is w = (a + 3i) / (1 + i) real? For which a is it purely imaginary? Leave your answer in the comments!
 
