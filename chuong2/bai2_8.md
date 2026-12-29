@@ -2,22 +2,20 @@
 
 ## Title
 
-Linear systems 6: traffic flow around a block | Linear Algebra 2.8
+Linear systems 6: currents in a two-loop circuit | Linear Algebra 2.8
 
 ## Description
 
-Four one-way streets around a block, and some of the counts are missing. Write one equation per intersection, see why one street stays free, and find everything from a single camera.
+Use Kirchhoff's laws to turn a two-loop circuit into a linear system, solve it by elimination, and check the answer with equivalent resistance.
 
 0:00 The problem
-0:24 One equation per intersection
-0:46 One street stays free
-1:01 Drive around the block
-1:20 One camera is enough
-1:33 Close one street
-1:48 Remember
-2:01 Your turn
+0:16 Kirchhoff's two laws
+0:38 Unknowns on the left
+0:51 Eliminate
+1:13 Check: equivalent resistance
+1:27 Remember
 
-Practice: Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. A camera counts x₄ = 100. Find how many leave at D, and x₁, x₂, x₃. Leave your answer in the comments!
+Practice: Same circuit, but with a 20 V battery. What are the currents? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -25,8 +23,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, traffic flow, network flow, system of linear equations, free variable, application, worked example, math animation, manim
+linear algebra, kirchhoff laws, electric circuit, system of linear equations, application, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 500 + 100 − 200 = 400 cars leave at D. x₁ = 600, x₂ = 400, x₃ = 500.
+Practice answer: Everything doubles: I₁ = 6, I₂ = 4, I₃ = 2 amps.

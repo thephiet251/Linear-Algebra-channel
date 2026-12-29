@@ -27,8 +27,8 @@ Source code for the YouTube channel **Linear Algebra, Step by Step**. Each video
 | 2.4 | Linear systems 2: a 3×3 system without fractions | [bai2_4.py](chuong2/bai2_4.py) | [bai2_4.md](chuong2/bai2_4.md) |
 | 2.5 | Linear systems 3: none, one, or infinitely many solutions | [bai2_5.py](chuong2/bai2_5.py) | [bai2_5.md](chuong2/bai2_5.md) |
 | 2.6 | Linear systems 4: two receipts, three unknown prices | [bai2_6.py](chuong2/bai2_6.py) | [bai2_6.md](chuong2/bai2_6.md) |
-| 2.7 | Linear systems 5: currents in a two-loop circuit | [bai2_7.py](chuong2/bai2_7.py) | [bai2_7.md](chuong2/bai2_7.md) |
-| 2.8 | Linear systems 6: traffic flow around a block | [bai2_8.py](chuong2/bai2_8.py) | [bai2_8.md](chuong2/bai2_8.md) |
+| 2.7 | Linear systems 5: traffic flow around a block | [bai2_7.py](chuong2/bai2_7.py) | [bai2_7.md](chuong2/bai2_7.md) |
+| 2.8 | Linear systems 6: currents in a two-loop circuit | [bai2_8.py](chuong2/bai2_8.py) | [bai2_8.md](chuong2/bai2_8.md) |
 | 2.9 | Matrix multiplication and matrix polynomials | [bai2_9.py](chuong2/bai2_9.py) | [bai2_9.md](chuong2/bai2_9.md) |
 | 2.10 | Rank of a matrix, with and without a parameter | [bai2_10.py](chuong2/bai2_10.py) | [bai2_10.md](chuong2/bai2_10.md) |
 | 2.11 | Inverse of a 3×3 matrix by row operations | [bai2_11.py](chuong2/bai2_11.py) | [bai2_11.md](chuong2/bai2_11.md) |

@@ -2,19 +2,24 @@
 
 ## Title
 
-Linear systems 5: currents in a two-loop circuit | Linear Algebra 2.7
+Linear systems 5: traffic flow around a block | Linear Algebra 2.7
 
 ## Description
 
-Use Kirchhoff's laws to turn a two-loop circuit into a linear system, solve it, and check the answer with equivalent resistance.
+Four one-way streets around a block, and some of the counts are missing. Write one equation per intersection, move every unknown to the left, and eliminate: every coefficient is 1 or −1. The matrix shows which street stays free, and a single camera gives the rest.
 
 0:00 The problem
-0:16 Kirchhoff's two laws
-0:38 Solve, easiest first
-0:55 Check: equivalent resistance
-1:10 Remember
+0:24 One equation per intersection
+0:46 Unknowns on the left
+1:05 Eliminate
+1:38 Which street is free?
+1:53 Solve for the pivot variables
+2:09 General solution
+2:31 Close one street
+2:46 Remember
+3:04 Your turn
 
-Practice: Same circuit, but with a 20 V battery. What are the currents? Leave your answer in the comments!
+Practice: Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. A camera counts x₄ = 100. Find how many leave at D, and x₁, x₂, x₃. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -22,8 +27,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, kirchhoff laws, electric circuit, system of linear equations, application, worked example, math animation, manim
+linear algebra, traffic flow, network flow, system of linear equations, free variable, application, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Everything doubles: I₁ = 6, I₂ = 4, I₃ = 2 amps.
+Practice answer: 500 + 100 − 200 = 400 cars leave at D. x₁ = 600, x₂ = 400, x₃ = 500.

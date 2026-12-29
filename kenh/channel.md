@@ -60,8 +60,8 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 5. Linear systems 2: a 3×3 system without fractions | Linear Algebra 2.4
 6. Linear systems 3: none, one, or infinitely many solutions | Linear Algebra 2.5
 7. Linear systems 4: two receipts, three unknown prices | Linear Algebra 2.6
-8. Linear systems 5: currents in a two-loop circuit | Linear Algebra 2.7
-9. Linear systems 6: traffic flow around a block | Linear Algebra 2.8
+8. Linear systems 5: traffic flow around a block | Linear Algebra 2.7
+9. Linear systems 6: currents in a two-loop circuit | Linear Algebra 2.8
 10. Matrix multiplication and matrix polynomials | Linear Algebra 2.9
 11. Rank of a matrix, with and without a parameter | Linear Algebra 2.10
 12. Inverse of a 3×3 matrix by row operations | Linear Algebra 2.11
