@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.1", ten="Linear independence and linear combinations",
     bia=("Dependent or", "independent?", "one elimination, two answers", r"v = au_1 + bu_2 + cu_3 \;?"),
-    mo_ta="Are three vectors independent? Is v a combination of them? One elimination answers both questions, and one normal vector tests any v. Then a parameter, and vectors given without any numbers.",
+    mo_ta="Are three vectors independent? Is v a combination of them? See the meaning in a picture, answer both questions with one elimination, and read the coefficients from the RREF. Then the determinant test, a parameter, and vectors given without any numbers.",
     luyen="u₁ = (1, 1, 0, 2), u₂ = (0, 1, 1, 1), u₃ = (2, 1, −1, 3). Are they independent? For which m is v = (1, 3, 2, m) a combination of them?", dap_an="No: u₃ = 2u₁ − u₂. The first three entries force v = u₁ + 2u₂, so the last entry must be 2 + 2 = 4: m = 4.",
     the="linear independence, linear combination, span, vector space")
 
@@ -16,37 +16,69 @@ class Bai3_1(Bai):
     def construct(self):
         self.mo("Two questions about three vectors", [r"u_1 = (1,2,1),\;\; u_2 = (2,3,4),\;\; u_3 = (1,1,3)", r"v = (1,0,5)", "#Are they independent?  Is v a combination of them?"],
                 "Three vectors in space. Are they independent? And can you build v out of them?", 64)
-        K = KhongGian(goc=(3.6, -1.7), u=0.72, truc=3.2)
+        K = KhongGian(goc=(3.4, -1.5), u=0.85, truc=3.1)
         u1, u2, u3 = K.vec((1, 2, 1), XANH, "u_1"), K.vec((2, 3, 4), DO, "u_2"), K.vec((1, 1, 3), CAM, "u_3")
-        self.canh("Independent means that no vector can be built from the others. ^Take the first two. ^All their combinations fill a plane. ^The question is: does the third one leave the plane, or not?",
-                  [K.hinh, u1, u2], K.mat((1, 2, 1), (2, 3, 4), 1.35), u3, td="What it means")
+        self.bang(rong=6.6, y=2.3, co=50, buff=0.4)
+        ngoai = VGroup(K.net((1.9, -0.6, 1.7), (0.4, 0, 2)), K.vec((1.9, -0.6, 1.7), LUC, "w"))
+        self.canh("What does independent mean? ^Take {u₁|u one} and {u₂|u two}. ^All their combinations fill a plane. ^If a third vector leaves this plane, the three are independent. You cannot build it from the other two. ^But if it lies inside the plane, it is a combination of the other two. Then the three are dependent.",
+                  [K.hinh, u1, u2], K.mat((1, 2, 1), (2, 3, 4), 1.3), [ngoai, ("#Outside the plane: independent", LUC)], [FadeOut(ngoai), u3, ("#Inside the plane: dependent", DO)], td="What it means", nghi=0.8)
+        self.canh("^To test this with numbers, look for a combination that gives zero. ^If the only way is a, b and c all zero, the vectors are independent. ^If there is another way, they are dependent.",
+                  r"~a\,u_1 + b\,u_2 + c\,u_3 = 0", (r"\text{only } a=b=c=0:\;\text{ independent}", LUC), (r"\text{another solution: } \text{dependent}", DO), td="The test with numbers", nghi=0.8)
         self.het_hinh()
-        M = MaTran([r.split() for r in "1 2 1 1;2 3 1 0;1 4 3 5".split(";")], [-3.6, 0.5, 0], cot=1.15, hang=1.05)
-        t = VGroup(*[MathTex(x, font_size=36, color=NHAT).move_to(M.cho(0, j) + UP * 0.9) for j, x in enumerate(("u_1", "u_2", "u_3", "v"))])
-        self.canh("Answer both at once. ^Put the vectors in columns, with v on the right. ^Row two minus twice row one. ^Row three minus row one. ^Then row three plus twice row two.",
+
+        # ----- Cách 1: một lần khử, đọc cả hai câu -----
+        M = MaTran([r.split() for r in "1 2 1 1;2 3 1 0;1 4 3 5".split(";")], [-3.9, 0.6, 0], cot=1.1, hang=1.05)
+        t = VGroup(*[MathTex(x, font_size=40, color=m).move_to(M.cho(0, j) + UP * 0.95) for j, (x, m) in enumerate((("u_1", XANH), ("u_2", DO), ("u_3", CAM), ("v", LUC)))])
+        self.canh("Both questions are linear systems with the same left side. So solve them together. ^Put the vectors in columns, with v on the right. ^Row two minus twice row one. ^Row three minus row one. ^Then row three plus twice row two. The last row is zero.",
                   [M, t], self.khu(M, 1, "R_2-2R_1", "0 -1 -1 -2"), self.khu(M, 2, "R_3-R_1", "0 2 2 4"), self.khu(M, 2, "R_3+2R_2", "0 0 0 0"), td="Way 1: one elimination")
-        self.bang(x=1.4, rong=5.4, y=1.7)
-        self.canh("^Only two pivots for three vectors. So they are dependent. ^In fact, {u₃|u three} is {u₂|u two} minus {u₁|u one}.",
-                  lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), ("#Dependent", DO)], (r"u_3 = u_2 - u_1", CAM))
-        self.canh("^And v: there is no contradiction on the right, so yes, it is a combination. ^Reading upwards: two times {u₂|u two}, minus three times {u₁|u one}.",
-                  ("#v is a combination", LUC), (r"v = -3u_1 + 2u_2", LUC), nghi=0.8)
+        self.bang(x=1.0, rong=5.8, y=2.3, co=48, buff=0.32)
+        self.canh("^Two pivots, for three vectors. Column three has no pivot, so c is free, and the vectors are dependent. ^On the right, there is no contradiction. So v is a combination.",
+                  lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), ("#No pivot for c: dependent", DO)], ("#v is a combination", LUC), nghi=0.7)
+        self.canh("To find the numbers, go on to the reduced form. ^Row one plus twice row two. ^Then change the sign of row two. ^Now just read the columns. The third one says: {u₃|u three} is negative {u₁|u one}, plus {u₂|u two}. ^And the last one says: v is negative three {u₁|u one}, plus two {u₂|u two}.",
+                  lambda: [*self.xoa(), *self.khu(M, 0, "R_1+2R_2", "1 0 -1 -3")()], self.khu(M, 1, "-R_2", "0 1 1 2"),
+                  lambda: [FadeOut(M.nhan), Create(SurroundingRectangle(VGroup(*[M.o[k][2] for k in range(3)]), color=CAM, buff=0.12, stroke_width=4)), (r"u_3 = -u_1 + u_2", CAM)],
+                  [Create(SurroundingRectangle(VGroup(*[M.o[k][3] for k in range(3)]), color=LUC, buff=0.12, stroke_width=4)), (r"v = -3u_1 + 2u_2", LUC)], td="Read the coefficients", nghi=0.8)
+        self.canh("^Since c is free, call it t. Then a is t minus three, and b is two minus t. ^So there are infinitely many ways to build v. With t equal to zero, you get the one above.",
+                  r"c = t,\;\; a = -3 + t,\;\; b = 2 - t", (r"v = (-3+t)u_1 + (2-t)u_2 + t\,u_3", XANH), td="How many ways?", nghi=0.9)
         self.het_hinh()
-        self.bang()
-        K = KhongGian(goc=(3.6, -1.7), u=0.72, truc=3.2)
-        mat = K.mat((1, 2, 1), (2, 3, 4), 1.35)
-        self.canh("For three vectors in three dimensions, there is a faster test. ^The determinant is zero exactly when they are dependent.",
-                  [K.hinh, mat, K.vec((1, 2, 1), XANH, "u_1"), K.vec((2, 3, 4), DO, "u_2"), K.vec((1, 1, 3), CAM, "u_3"), r"\begin{vmatrix}1&2&1\\2&3&1\\1&4&3\end{vmatrix} = 0 \;\Rightarrow\; \text{dependent}"], td="Way 2: use the plane")
-        self.canh("^To test many vectors v, find one normal vector of the plane, with the cross product. ^A vector is in the plane exactly when its dot product with n is zero.",
-                  [r"n = u_1\times u_2 = (5,-2,-1)"], r"v \in \text{plane} \iff n\cdot v = 0")
-        self.canh("^For v: five, minus zero, minus five. Zero, so v is in the plane.", [(r"5\cdot1 - 2\cdot0 - 1\cdot5 = 0\ \checkmark", LUC), K.vec((1, 0, 5), LUC, "v")], nghi=0.9)
+        self.bang(-6.3, 12.4, 2.2, 56, 0.45)
+        self.canh("A common mistake. ^Look at our three vectors. No two of them are parallel. ^That does not make them independent. ^{u₃|u three} is still {u₂|u two} minus {u₁|u one}. Checking pairs is not enough. You must test all three together.",
+                  r"u_1 = (1,2,1),\;\; u_2 = (2,3,4),\;\; u_3 = (1,1,3)", sai("#No two are parallel, so independent"), (r"u_3 = u_2 - u_1", LUC), td="Pairs are not enough", nghi=0.8)
         self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 56, 0.3)
-        self.canh("With a parameter, the determinant does all the work. ^For which m are these three dependent? ^Expand, and it is {2m|two m} minus six. ^So they are dependent only when m is three.",
-                  r"u_1 = (1,2,1),\;\; u_2 = (2,m,4),\;\; u_3 = (1,1,3)", r"\begin{vmatrix}1&2&1\\2&m&4\\1&1&3\end{vmatrix} = 2m - 6", (r"\text{dependent} \iff m = 3", LUC), td="With a parameter", nghi=0.8)
-        self.canh("Sometimes there are no numbers at all. ^u, v and w are independent. What about these three sums? ^Write their coordinates in u, v, w, as columns. ^The determinant is two, not zero. So the sums are independent too.",
-                  r"~u + v,\quad v + w,\quad w + u", r"\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix} = 2", (r"\neq 0 \;\Rightarrow\; \text{independent}", LUC), td="No numbers at all")
-        self.canh("^With differences, it is even quicker. ^Add all three, and everything cancels. So they are dependent.",
-                  r"u - v,\quad v - w,\quad w - u", (r"(u-v) + (v-w) + (w-u) = 0:\; \text{dependent}", DO), nghi=0.8)
-        self.nho([r"\text{Vectors in columns: one pivot per vector} = \text{independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{Square case: } \det = 0 \iff \text{dependent}"],
-                 "To recap. ^Put the vectors in columns. A pivot in every column means independent. ^No contradiction on the right means v is a combination. ^And in the square case, just check the determinant.")
+
+        # ----- Cách 2: định thức và véctơ pháp tuyến -----
+        D = dt([[1, 2, 1], [2, 3, 1], [1, 4, 3]], [-4.0, 0.5, 0], cot=1.1, hang=1.05)
+        self.bang(x=0.6, rong=6.2, y=1.6, co=52, buff=0.4)
+        self.canh("If you have three vectors in three dimensions, and you only need yes or no, use the determinant. ^Same columns. ^Row two minus twice row one, and row three minus row one. ^The two by two that is left gives negative two plus two. Zero. ^The volume is zero, so the vectors are flat: dependent.",
+                  D, [self.khu(D, 1, "R_2-2R_1", "0 -1 -1"), lambda: self.khu(D, 2, "R_3-R_1", "0 2 2")()[1:]], [FadeIn(D.tru(0, 0)), r"\det = (-1)\cdot2 - (-1)\cdot2 = 0"], (r"\det = 0 \;\Rightarrow\; \text{dependent}", DO), td="Way 2: the determinant", nghi=0.8)
+        self.het_hinh()
+        self.bang(rong=7.2, y=2.3, co=48, buff=0.4)
+        K = KhongGian(goc=(4.0, -1.6), u=0.72, truc=3.0)
+        d, e = np.array([1, 0, 5.0]), np.array([-0.358, -0.931, 0.0716])
+        mat = Polygon(*[K.p(*(a * d + b * e)) for a, b in ((-0.3, -3.6), (1.12, -3.6), (1.12, 2.4), (-0.3, 2.4))], stroke_color=XANH, stroke_width=2, fill_color=XANH, fill_opacity=0.18).set_z_index(-4)
+        self.canh("^Now suppose you must test many vectors v. ^One normal vector of the plane is enough. Take the cross product of {u₁|u one} and {u₂|u two}: five, negative two, negative one. ^A vector is in the plane exactly when its dot product with n is zero. ^For v: five, minus zero, minus five. Zero. So v is a combination. ^For one, one, one, you get two. So this one is not.",
+                  [K.hinh, mat, K.vec((1, 2, 1), XANH, "u_1"), K.vec((2, 3, 4), DO, "u_2")], r"n = u_1\times u_2 = (5,-2,-1)", (r"x \in \text{plane} \iff 5x_1 - 2x_2 - x_3 = 0", XANH),
+                  [(r"v = (1,0,5):\;\; 5 - 0 - 5 = 0\ \checkmark", LUC), K.vec((1, 0, 5), LUC, "v")], (r"(1,1,1):\;\; 5 - 2 - 1 = 2 \neq 0", DO), td="Many vectors v? Use a normal vector", nghi=0.9)
+        self.het_hinh()
+
+        # ----- Tham số -----
+        E = dt([[1, 2, 1], [2, "m", 1], [1, 4, 3]], [-4.0, 0.3, 0], cot=1.3, hang=1.05)
+        self.bang(x=0.6, rong=6.2, y=1.6, co=52, buff=0.4)
+        self.canh("With a parameter, the determinant is the best tool. ^Replace the three in {u₂|u two} by m. For which m are the vectors dependent? ^Clear the first column, exactly as before. ^What is left is two times m minus four, plus two. That is {2m|two m} minus six. ^So they are dependent only when m is three, which was our first example. ^For any other m, they are independent.",
+                  [E, FadeIn(MathTex(r"u_1 = (1,2,1),\;\; u_2 = (2,m,4),\;\; u_3 = (1,1,3)", font_size=46).move_to([-6.3, 2.35, 0], aligned_edge=LEFT))], [self.khu(E, 1, "R_2-2R_1", "0 m-4 -1"), lambda: self.khu(E, 2, "R_3-R_1", "0 2 2")()[1:]],
+                  [FadeIn(E.tru(0, 0)), r"\det = 2(m-4) + 2 = 2m - 6"], (r"\text{dependent} \iff m = 3", DO), (r"m \neq 3:\;\text{ independent}", LUC), td="With a parameter", nghi=0.8)
+        self.het_hinh()
+
+        # ----- Không có số -----
+        G = dt([[1, 0, 1], [1, 1, 0], [0, 1, 1]], [-3.9, -0.35, 0], cot=1.35, hang=1.05)
+        self.bang(x=0.6, rong=6.2, y=1.6, co=52, buff=0.4)
+        cot_ = VGroup(*[MathTex(x, font_size=34, color=NHAT).move_to(G.cho(0, k) + UP * 0.95) for k, x in enumerate(("u+v", "v+w", "w+u"))])
+        self.canh("Sometimes there are no numbers at all. ^Suppose u, v and w are independent. What about these three sums? ^Write their coordinates in u, v, w, as columns. The first sum is one u, one v, zero w. ^Row two minus row one. ^Expand along the first column: one plus one is two. ^Not zero, so the sums are independent.",
+                  FadeIn(MathTex(r"u,v,w \text{ independent.}\quad u+v,\;\; v+w,\;\; w+u\;?", font_size=48).move_to([-6.3, 2.35, 0], aligned_edge=LEFT)), [G, cot_], self.khu(G, 1, "R_2-R_1", "0 1 -1"), [FadeIn(G.tru(0, 0)), r"\det = 1\cdot1 - (-1)\cdot1 = 2"], (r"\neq 0 \;\Rightarrow\; \text{independent}", LUC), td="No numbers at all", nghi=0.7)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.2, 60, 0.5)
+        self.canh("With differences, you can see it at once. ^Add all three, and everything cancels. ^That is a combination equal to zero, with coefficients one, one, one. So they are dependent.",
+                  [r"u - v,\quad v - w,\quad w - u", (r"(u-v) + (v-w) + (w-u) = 0", XANH)], (r"a = b = c = 1 \;\Rightarrow\; \text{dependent}", DO), td="Differences", nghi=0.8)
+        self.nho([r"\text{Vectors in columns. A pivot in every column: independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{RREF: read the coefficients in the columns}", r"n \text{ vectors in } \mathbb{R}^n:\;\; \det = 0 \iff \text{dependent}"],
+                 "To recap. ^Put the vectors in columns. A pivot in every column means independent. ^No contradiction on the right means v is a combination. ^In the reduced form, read the coefficients in the columns. ^And in the square case, just check the determinant.")
         self.luyen([r"u_1 = (1,1,0,2),\quad u_2 = (0,1,1,1)", r"u_3 = (2,1,-1,3),\quad v = (1,3,2,m)"], "Are the u’s independent? For which m is v a combination of them?", "Your turn, in four dimensions. Are these three vectors independent? And for which m is v a combination of them?", 72)
