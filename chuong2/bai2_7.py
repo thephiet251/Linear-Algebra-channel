@@ -5,50 +5,44 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.7", ten="Determinants: area first, then a fast 3×3",
-    bia=("Determinant", "of a 3×3", "one smart pivot", r"\begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"),
-    mo_ta="What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.",
-    luyen="Compute the determinant of [2 1 4; 3 2 5; 1 3 2].", dap_an="det = 2(4 − 15) − 1(6 − 5) + 4(9 − 2) = −22 − 1 + 28 = 5.",
-    the="determinant, cofactor expansion, row operations, area")
+    ma="2.7", ten="Leslie matrix: predict a population",
+    bia=("Leslie", "matrix", "three years ahead", r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0")),
+    mo_ta="Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.",
+    luyen="With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years.", dap_an="x₁ = (80, 5), x₂ = (20, 40), so the total is 60.",
+    the="leslie matrix, population model, application")
 
 
 class Bai2_7(Bai):
     def construct(self):
-        self.mo("Compute the determinant", [r"D = \begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"], "Before computing this determinant, let's see what a determinant measures.", 90)
-        P = Phang(goc=(2.6, -1.6), u=1.0, x=(-0.6, 4), y=(-0.6, 4))
-        u, v = P.vec(3, 0, XANH, "u"), P.vec(0, 2, DO, "v")
-        S = P.hinh_binh_hanh((3, 0), (0, 2))
-        self.canh("^Take two rows as arrows. The determinant is the area between them, with a sign. ^Here, three times two is six.",
-                  [P.hinh, S, u, v], [r"\begin{vmatrix}3&0\\0&2\end{vmatrix} = 6"], td="It measures area")
-        v2, S2 = P.vec(1.5, 2, DO, "v"), P.hinh_binh_hanh((3, 0), (1.5, 2))
-        self.canh("^Now add half of u to v. The shape leans over, but the base and height stay the same. ^So the area is still six. Adding a multiple of one row to another never changes the determinant.",
-                  [Transform(v, v2), Transform(S, S2)], (r"\begin{vmatrix}3&0\\1.5&2\end{vmatrix} = 6", LUC), lau=1.6)
-        self.canh("^Swapping two rows flips the sign. ^And multiplying one row by k multiplies the area by k.", "#Swap two rows: change the sign", r"\text{Row} \times k:\;\; \det \times k", nghi=0.7)
+        self.mo("How many females after 3 years?", [r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0") + r",\quad x_0 = " + cot(100, 60, 40)],
+                "A population has three age groups. This matrix says how it changes each year. How many females are there after three years?", 76)
+        M = MaTran([["0", "2", "3"], ["0.5", "0", "0"], ["0", "0.4", "0"]], [-3.9, 0.7, 0], cot=1.25, hang=1.1, vach=0, mau=(MUC, MUC, MUC))
+        self.bang(y=-1.4)
+        hinh = RoundedRectangle(corner_radius=0.15, width=3.7, height=0.95, stroke_width=0, fill_color="#BFD3F7", fill_opacity=1).move_to(M.cho(0, 1)).set_z_index(-1)
+        self.canh("^Read it by rows. ^The top row is births: each female in group two has two daughters a year, and each in group three has three. ^Below the diagonal is survival: half of group one reaches group two, ^and forty percent of group two reaches group three.",
+                  M, [hinh, "#Top row: births"], [M.tru(1, 0), "#Below the diagonal: survival"], M.tru(2, 1), td="Read the matrix")
+        nam = [(100, 60, 40), (240, 50, 24), (172, 120, 20), (300, 86, 48)]
+        t = ValueTracker(0)
+        gt = lambda k: np.interp(t.get_value(), range(4), [n[k] for n in nam])
+        day, cao, xs, mau = -2.6, 0.0145, (2.2, 4.0, 5.8), (XANH, DO, CAM)
+        hv = [always_redraw(lambda k=k: Rectangle(width=1.15, height=gt(k) * cao, stroke_width=0, fill_color=mau[k], fill_opacity=0.85).move_to([xs[k], day, 0], aligned_edge=DOWN)) for k in range(3)]
+        so = [always_redraw(lambda k=k: MathTex(f"{gt(k):.0f}", font_size=40, color=mau[k]).move_to([xs[k], day + gt(k) * cao + 0.28, 0])) for k in range(3)]
+        ten = VGroup(Line([1.4, day, 0], [6.6, day, 0], color=NHAT, stroke_width=3), *[chu(f"Group {k + 1}", 26, mau[k]).move_to([xs[k], day - 0.33, 0]) for k in range(3)])
+        nh = [chu(f"Year {k}", 32, NHAT).move_to([4, 2.9, 0]) for k in range(4)]
+        self.canh("^Start with one hundred, sixty, and forty.", [*[FadeIn(x) for x in hv + so], ten, nh[0], *self.xoa()], td="Year by year")
+        B = lambda k: [t.animate.set_value(k), FadeOut(nh[k - 1]), FadeIn(nh[k])]
+        self.canh("Year one. ^Births: two times sixty, plus three times forty, is two hundred forty. ^Half of one hundred is fifty. ^Forty percent of sixty is twenty four.",
+                  [r"2\cdot60 + 3\cdot40 = 240", *B(1)], r"0.5\cdot100 = 50", r"0.4\cdot60 = 24")
+        self.canh("Year two, the same way. ^One hundred seventy two, one hundred twenty, and twenty.",
+                  [r"~2\cdot50 + 3\cdot24 = 172", r"0.5\cdot240 = 120", r"0.4\cdot50 = 20", *B(2)])
+        self.canh("Year three. ^Three hundred, eighty six, and forty eight. ^The total is four hundred thirty four.",
+                  [r"~2\cdot120 + 3\cdot20 = 300", r"0.5\cdot172 = 86", r"0.4\cdot120 = 48", *B(3)], (r"300 + 86 + 48 = 434", LUC))
+        self.canh("One tip. The answer is L cubed times {x₀|x zero}. ^But don't compute L cubed. ^Multiply the vector three times: that is twenty seven products, instead of sixty three.",
+                  r"~x_3 = L^3x_0", (r"x_3 = L\,(L\,(L\,x_0))", LUC), td="Faster: keep it a vector", nghi=0.9)
         self.het_hinh()
-        self.bang(x=-6.3, rong=6.6, y=2.3)
-        D = MaTran([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [3.9, 0.7, 0], cot=1.15, hang=1.1, vach=0)
-        self.canh("Now our determinant. ^The direct way: expand along the first row. ^Each entry times the smaller determinant you get by crossing out its row and column, ^with signs plus, minus, plus.",
-                  [D, r"D ="], r"3\begin{vmatrix}4&3\\7&2\end{vmatrix} - 2\begin{vmatrix}5&3\\2&2\end{vmatrix} + 1\begin{vmatrix}5&4\\2&7\end{vmatrix}", [D.tru(0, 0), D.tru(0, 1), D.tru(0, 2)], td="Way 1: expand along a row")
-        self.canh("^Three times negative thirteen, minus two times four, plus twenty seven. ^That is negative twenty.", r"= 3(-13) - 2(4) + 1(27)", (r"= -39 - 8 + 27 = -20", LUC))
-        E = MaTran([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [3.2, 0.7, 0], cot=1.15, hang=1.1, vach=0)
-        self.canh("The faster way: first make zeros, using the easiest pivot, wherever it is. ^There is a one in the corner.",
-                  [*[FadeOut(m) for m in self.mobjects if m.z_index > -10 and m is not self.td and m not in self.dong], *self.xoa(), E, E.tru(0, 2)], td="Way 2: make zeros first")
-        self.canh("^Row two minus three times row one. ^Row three minus twice row one. ^The determinant has not changed, and column three is almost all zeros.",
-                  self.khu(E, 1, "R_2-3R_1", "-4 -2 0"), self.khu(E, 2, "R_3-2R_1", "-4 3 0"), "#Same determinant, more zeros")
-        self.canh("^Expand along column three. Only one term survives. ^The corner sign is plus. ^Negative twelve minus eight is negative twenty.",
-                  r"D = +1\cdot\begin{vmatrix}-4&-2\\-4&3\end{vmatrix}", FadeIn(MathTex(r"\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}", font_size=40, color=NHAT).move_to([3.2, -2.5, 0])),
-                  (r"= -12 - 8 = -20", LUC), nghi=0.9)
-        self.het_hinh()
-        G = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 7 2 4;1 1 1 2".split(";")], [-3.6, 0.2, 0], cot=1.1, hang=1.0, vach=0)
-        self.canh("For a four by four, making zeros first is the only sensible way. ^Use the one in the corner. ^Row two minus twice row one. ^Row three minus three times row one. ^Row four minus row one.",
-                  [G, G.tru(0, 0)], self.khu(G, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(G, 2, "R_3-3R_1", "0 1 2 1"), self.khu(G, 3, "R_4-R_1", "0 -1 1 1"), td="A 4×4 determinant")
-        self.bang(x=1.3, rong=5.2, y=1.7)
-        self.canh("Again, with the next one. ^Row three minus row two, ^and row four plus row two. ^Only a two by two is left: zero minus four. ^The determinant is negative four.",
-                  self.khu(G, 2, "R_3-R_2", "0 0 1 2"), self.khu(G, 3, "R_4+R_2", "0 0 2 0"), lambda: [FadeOut(G.nhan), Create(SurroundingRectangle(VGroup(G.o[2][2], G.o[2][3], G.o[3][2], G.o[3][3]), color=LUC, buff=0.18, stroke_width=4)), r"\det = 1\cdot1\cdot\begin{vmatrix}1&2\\2&0\end{vmatrix}"], (r"= 0 - 4 = -4", LUC), nghi=0.8)
-        self.het_hinh()
-        self.bang_rong()
-        self.canh("Last type: find m, when the determinant is given. ^Expand along the row that contains m. Then m appears only once. ^m times negative three, ^minus one times negative five, ^plus two times one. ^That must be one, so m is two.",
-                  r"\begin{vmatrix}m&1&2\\1&0&3\\2&1&1\end{vmatrix} = 1", (r"m(-3)", XANH), (r"-\,1\,(-5)", DO), lambda: [*[FadeOut(d) for d in self.dong[-2:]], self.dong.pop() and self.dong.pop() and None, r"-3m + 5 + 2 = 1"], (r"m = 2", LUC), td="Find m", nghi=0.9)
-        self.nho([r"\text{Row} + k\cdot\text{another row}: \det \text{ unchanged}", r"\text{Make zeros first, with the easiest pivot}", r"\text{Expand along the line with the most zeros}"],
-                 "To recap. ^Adding a multiple of another row changes nothing. ^So make zeros first, with the easiest pivot. ^Then expand along the line with the most zeros.")
-        self.luyen([r"\begin{vmatrix}2&1&4\\3&2&5\\1&3&2\end{vmatrix}"], "Which pivot makes it easy?", "Your turn. Compute this determinant. Which pivot makes it easy?", 90)
+        self.bang(-6.3, 12.4, 2.3, 58, 0.32)
+        self.canh("One more question: go back a year. ^Suppose this is the population now. What was it last year? ^You don't need the inverse of L. Start with the survival rows. ^Half of group one is fifty, so group one had one hundred. ^Forty percent of group two is twenty four, so group two had sixty. ^Then the births give group three: forty.",
+                  r"L\,x = " + cot(240, 50, 24) + r",\qquad x = " + cot("a", "b", "c") + r"= \;?", None, (r"0.5a = 50 \;\Rightarrow\; a = 100", XANH), (r"0.4b = 24 \;\Rightarrow\; b = 60", DO), (r"2\cdot60 + 3c = 240 \;\Rightarrow\; c = 40", CAM), td="Go back one year", nghi=0.9)
+        self.nho([r"\text{First row: daughters per female}", r"\text{Below the diagonal: survival rates}", r"\text{Multiply the vector, not the matrix}", r"\text{Going back: start with the survival rows}"],
+                 "To recap. ^The first row holds the births. ^Below the diagonal are the survival rates. ^Multiply the vector, not the matrix. ^And to go back, start with the survival rows.")
+        self.luyen([r"L = " + mt("0 4; 0.5 0") + r",\quad x_0 = " + cot(10, 20)], "What is the total after 2 years?", "Your turn. What is the total population after two years?", 80)

@@ -2,29 +2,29 @@
 
 ## Title
 
-Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra 2.9
+Determinant rules, and when a matrix is invertible | Linear Algebra 2.9
 
 ## Description
 
-Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch each row operation turn a line around the solution. At the end: a faster way, once you are comfortable.
+Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.
 
-0:00 Where do the two lines cross?
-0:24 Step 1: clear x from row 2
-0:50 Step 2: simplify row 2
-1:00 Step 3: clear y from row 1
-1:28 Faster, once you are comfortable
-2:02 Remember, and your turn
+0:00 The problem
+0:15 The trap: det(3A)
+0:37 Inverses
+0:50 Is it invertible?
+1:13 When the rows change
+1:35 Remember
 
-Practice: 2x + y = 7, x − 3y = 0. Leave your answer in the comments!
+Practice: A is 3×3 with det A = 4. Find det(2A⁻¹). Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
-#linearalgebra #gaussianelimination #math
+#linearalgebra #math
 
 ## Tags
 
-linear algebra, gaussian elimination, system of linear equations, augmented matrix, row operations, worked example, math animation, manim
+linear algebra, determinant properties, inverse, invertible matrix, parameter, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: x = 3, y = 1. In row one, y has coefficient 1, so clearing y first is quickest: row two plus three times row one gives 7x = 21.
+Practice answer: 2³ · 1/4 = 2.

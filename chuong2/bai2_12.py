@@ -5,38 +5,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.12", ten="Matrix equations: solve AX = 2X + B",
-    bia=("Matrix", "equations", "no inverse needed", r"AX = 2X + B"),
-    mo_ta="Solve AX = 2X + B. Avoid the two classic mistakes, then find X without ever computing an inverse. Then solve AX − XB = C, where X cannot be factored out.",
-    luyen="Solve XA = B for A = [1 1; 0 1], B = [2 5; 1 4].", dap_an="X = BA⁻¹ = [2 3; 1 3]. Note that A⁻¹ goes on the right.",
-    the="matrix equation, inverse matrix, row reduction")
+    ma="2.12", ten="Systems with a parameter: none, one, or infinitely many?",
+    bia=("Systems with", "a parameter", "none, one, infinitely many", r"0 = m - 2 \;?"),
+    mo_ta="Discuss the number of solutions of a 3×3 system according to m. Write the solutions when there are infinitely many, and use a determinant when the question is only about a unique or a nonzero solution.",
+    luyen="Discuss the system x + 2y = 3, 2x + my = 6.", dap_an="det = m − 4. One solution when m ≠ 4. When m = 4 the equations are the same, so there are infinitely many.",
+    the="system of linear equations, parameter, number of solutions, Rouché–Capelli theorem")
 
 
 class Bai2_12(Bai):
     def construct(self):
-        self.mo("Find the matrix X", [r"AX = 2X + B", r"A = " + mt("3 1; 2 5") + r",\quad B = " + mt("4 1; 9 4")], "This looks like an ordinary equation. But with matrices, two habits from algebra will get you into trouble.", 76)
-        self.bang(-6.3, 12.4, 2.3, 68, 0.4)
-        self.canh("^Collect the X terms on the left. ^Now factor out X. ^The first mistake is to write A minus two. You cannot subtract a number from a matrix. ^It must be two times the identity.",
-                  r"AX - 2X = B", None, (r"(A - 2)X = B \quad \times", DO), (r"(A - 2I)X = B", LUC), td="Isolate X")
-        self.canh("^The second mistake is about sides. ^X is on the right of A minus {2I|two I}, so the inverse goes on the left. The order matters.",
-                  (r"X = B(A-2I)^{-1} \quad \times", DO), (r"X = (A-2I)^{-1}B", LUC))
-        self.bang(-6.3, 12.4, 2.3)
-        self.canh("^Compute A minus {2I|two I}. Its determinant is one. ^The inverse: swap the diagonal, and change the other two signs. ^Then multiply.",
-                  r"~A - 2I = " + mt("1 1; 2 3") + r",\quad \det = 1", r"(A-2I)^{-1} = " + mt("3 -1; -2 1"), [r"X = " + mt("3 -1; -2 1") + mt("4 1; 9 4"), (r"X = " + mt("3 -1; 1 2"), LUC)], td="Way 1: use the inverse")
-        M = MaTran([r.split() for r in "1 1 4 1;2 3 9 4".split(";")], [-3.2, 0.9, 0], cot=1.2, hang=1.1, vach=2)
-        t = VGroup(MathTex("A-2I", font_size=36, color=NHAT).move_to((M.cho(0, 0) + M.cho(0, 1)) / 2 + UP * 0.95), MathTex("B", font_size=36, color=NHAT).move_to((M.cho(0, 2) + M.cho(0, 3)) / 2 + UP * 0.95))
-        self.canh("The faster way never finds the inverse. ^Write A minus {2I|two I} next to B, and row reduce both together.", [*self.xoa(), M, t], td="Way 2: reduce [A − 2I | B]")
-        self.canh("^Row two minus twice row one. ^Row one minus row two. ^The left side is the identity, so the right side is X.",
-                  self.khu(M, 1, "R_2-2R_1", "0 1 1 2"), self.khu(M, 0, "R_1-R_2", "1 0 3 -1"),
-                  lambda: [FadeOut(M.nhan), Create(SurroundingRectangle(VGroup(*[M.o[i][j] for i in (0, 1) for j in (2, 3)]), color=LUC, buff=0.2, stroke_width=4)), FadeIn(MathTex("X = " + mt("3 -1; 1 2"), font_size=60, color=LUC).move_to([3.6, 0.9, 0]))])
-        self.canh("^Two row operations, and no inverse. It works because every row operation acts on both sides at once.", FadeIn(MathTex(r"[\,M \mid B\,] \to [\,I \mid M^{-1}B\,]", font_size=54).move_to([0, -1.6, 0])), nghi=0.9)
+        self.mo("How many solutions, depending on m?", [r"\left\{\begin{aligned} x + y + z &= 2\\ x + 2y + 3z &= 5\\ 2x + 3y + m^2z &= m + 5\end{aligned}\right."],
+                "How many solutions does this system have? It depends on m. Let's find every case.", 76)
+        hp = lambda x, ds, t: VGroup(Square(2.7, color=NHAT, stroke_width=2), *[Line(*[np.array([*q, 0]) for q in d], color=c, stroke_width=6) for d, c in ds], chu(t, 28).move_to([0, -1.75, 0])).shift([x, 0.3, 0])
+        h = [hp(-4.4, (([(-1.2, -0.9), (1.2, 0.9)], XANH), ([(-1.2, 0.8), (1.2, -0.8)], DO)), "One solution"), hp(0, (([(-1.2, -0.9), (1.2, 0.3)], XANH), ([(-1.2, -0.1), (1.2, 1.1)], DO)), "No solution"),
+             hp(4.4, (([(-1.2, -0.6), (1.2, 0.6)], XANH), ([(-1.2, -0.63), (1.2, 0.57)], DO)), "Infinitely many")]
+        self.canh("Only three things can happen. In two dimensions, you can see them. ^Lines that cross: one solution. ^Parallel lines: none. ^The same line twice: infinitely many.", *h, td="Three possibilities")
+        M = MaTran([r.split() for r in "1 1 1 2;1 2 3 5;2 3 m^2 m+5".split(";")], [-3.3, 0.6, 0], cot=1.6, hang=1.05, co=54)
+        self.canh("^Now eliminate. ^Row two minus row one, ^and row three minus twice row one.", [*self.ra_hinh(*h), M], self.khu(M, 1, "R_2-R_1", "0 1 2 3"), self.khu(M, 2, "R_3-2R_1", "0 1 m^2-2 m+1"), td="Eliminate")
+        self.canh("^Then row three minus row two. Everything depends on the last row.", self.khu(M, 2, "R_3-R_2", "0 0 m^2-4 m-2"))
+        self.bang(x=1.7, rong=4.9, y=1.75, co=46)
+        self.canh("^If {m²|m squared} is not four, there is a pivot in every column, so exactly one solution. ^If m is two, the last row says zero equals zero: infinitely many. ^If m is negative two, it says zero equals negative four. Impossible.",
+                  lambda: [FadeOut(M.nhan), r"m \neq \pm2:\;\text{ one solution}"], (r"m = 2:\; 0 = 0,\text{ infinitely many}", LUC), (r"m = -2:\; 0 = -4,\text{ none}", DO))
         self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 54, 0.27)
-        self.canh("What if X has a matrix on each side? ^Then you cannot factor X out, and no inverse helps. ^Name the four entries, and compare. ^Each entry of the matrix gives one equation. ^Start with the ones that have a single unknown.",
-                  r"AX - XB = C:\quad A = " + mt("1 1; 0 2") + r",\; B = " + mt("3 0; 1 4") + r",\; C = " + mt("-5 -5; 0 -2"), r"X = " + mt("a b; c d"),
-                  (mt("-2a+c-b -3b+d; -c-d -2d") + "=" + mt("-5 -5; 0 -2"), XANH), None, td="X between two matrices")
-        self.canh("^{−2d|Negative two d} is negative two, so d is one. ^Then c is negative one. ^{−3b|Negative three b} plus one is negative five, so b is two. ^And a is one.",
-                  [(r"~" + mt("-2a+c-b -3b+d; -c-d -2d") + "=" + mt("-5 -5; 0 -2"), XANH), (r"-2d = -2 \;\Rightarrow\; d = 1", LUC)], (r"c = -d = -1", LUC), (r"-3b + 1 = -5 \;\Rightarrow\; b = 2", LUC), (r"-2a - 1 - 2 = -5 \;\Rightarrow\; a = 1", LUC), nghi=1)
-        self.nho([r"AX - 2X = (A - 2I)X", r"MX = B:\; X = M^{-1}B \qquad XM = B:\; X = BM^{-1}", r"\text{Faster: } [\,M \mid B\,] \to [\,I \mid X\,]", r"AX - XB = C:\; \text{compare the entries of } X"],
-                 "To recap. ^A number becomes a multiple of the identity. ^Keep track of the side. ^Reduce M next to B, instead of finding an inverse. ^And if X has matrices on both sides, compare entries.")
-        self.luyen([r"XA = B", r"A = " + mt("1 1; 0 1") + r",\quad B = " + mt("2 5; 1 4")], "Which side does the inverse go on?", "Your turn. Find X. Which side does the inverse go on?", 76)
+        self.bang(x=-6.3, rong=12.4, y=2.2)
+        self.canh("When there are infinitely many, write them down. ^For m equal to two, these two rows are left. ^z has no pivot, so it is free. Call it t. ^Row two gives y: three minus {2t|two t}. ^Row one gives x: two minus y minus z, which is t minus one.",
+                  r"m = 2:\quad x + y + z = 2,\qquad y + 2z = 3", (r"z = t", CAM), r"y = 3 - 2t", (r"x = 2 - (3 - 2t) - t = t - 1", XANH), td="Write the solutions")
+        self.canh("^So here is every solution, one for each t.", (r"(x,y,z) = (t-1,\; 3-2t,\; t)", LUC), nghi=0.9)
+        self.canh("Many questions ask only for a unique solution. ^Then one determinant is enough. It must not be zero, whatever is on the right. ^Here it is {m²|m squared} minus four, so m is neither two nor negative two.",
+                  r"~\text{Unique solution} \iff \det \neq 0", [r"\begin{vmatrix}1&1&1\\1&2&3\\2&3&m^2\end{vmatrix} = m^2 - 4", (r"m \neq \pm2", LUC)], td="Only asked for a unique solution?", nghi=0.8)
+        self.canh("And if every right side is zero? ^Then all zeros is always a solution. ^There are others exactly when the determinant is zero. ^Here, when m is two or negative two.",
+                  r"~\text{Right side } 0:\;\; x = y = z = 0 \text{ always works}", (r"\text{Nonzero solutions} \iff \det = 0", CAM), (r"m = \pm2", LUC), td="Homogeneous systems", nghi=0.8)
+        self.nho([r"r(A) < r(A|b):\; \text{no solution}", r"r(A) = r(A|b) = n:\; \text{one solution}", r"r(A) = r(A|b) < n:\; \text{infinitely many}"],
+                 "To recap, in terms of rank. ^If the extra column raises the rank, there is no solution. ^If the ranks agree and equal the number of unknowns, there is one. ^If they agree but are smaller, there are infinitely many.")
+        self.luyen([r"\left\{\begin{aligned} x + 2y &= 3\\ 2x + my &= 6\end{aligned}\right."], "Discuss the number of solutions.", "Your turn. Discuss the number of solutions, depending on m.", 90)

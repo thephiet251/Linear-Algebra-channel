@@ -20,21 +20,23 @@ Source code for the YouTube channel **Linear Algebra, Step by Step**. Each video
 
 | Lesson | Topic | Source | YouTube text |
 |---|---|---|---|
-| 2.1 | Row echelon form: spot it at a glance | [bai2_1.py](chuong2/bai2_1.py) | [bai2_1.md](chuong2/bai2_1.md) |
-| 2.2 | Matrix multiplication and matrix polynomials | [bai2_2.py](chuong2/bai2_2.py) | [bai2_2.md](chuong2/bai2_2.md) |
-| 2.3 | Rank of a matrix, with and without a parameter | [bai2_3.py](chuong2/bai2_3.py) | [bai2_3.md](chuong2/bai2_3.md) |
-| 2.4 | Inverse of a 3×3 matrix by row operations | [bai2_4.py](chuong2/bai2_4.py) | [bai2_4.md](chuong2/bai2_4.md) |
-| 2.5 | Markov chains: where do the customers end up? | [bai2_5.py](chuong2/bai2_5.py) | [bai2_5.md](chuong2/bai2_5.md) |
-| 2.6 | Leslie matrix: predict a population | [bai2_6.py](chuong2/bai2_6.py) | [bai2_6.md](chuong2/bai2_6.md) |
-| 2.7 | Determinants: area first, then a fast 3×3 | [bai2_7.py](chuong2/bai2_7.py) | [bai2_7.md](chuong2/bai2_7.md) |
-| 2.8 | Determinant rules, and when a matrix is invertible | [bai2_8.py](chuong2/bai2_8.py) | [bai2_8.md](chuong2/bai2_8.md) |
-| 2.9 | Gaussian elimination on a 2×2 system, then a faster way | [bai2_9.py](chuong2/bai2_9.py) | [bai2_9.md](chuong2/bai2_9.md) |
-| 2.10 | A 3×3 system, with a pivot chosen to avoid fractions | [bai2_10.py](chuong2/bai2_10.py) | [bai2_10.md](chuong2/bai2_10.md) |
-| 2.11 | Systems with a parameter: none, one, or infinitely many? | [bai2_11.py](chuong2/bai2_11.py) | [bai2_11.md](chuong2/bai2_11.md) |
-| 2.12 | Matrix equations: solve AX = 2X + B | [bai2_12.py](chuong2/bai2_12.py) | [bai2_12.md](chuong2/bai2_12.md) |
-| 2.13 | Two receipts, three prices: do you need to know them all? | [bai2_13.py](chuong2/bai2_13.py) | [bai2_13.md](chuong2/bai2_13.md) |
-| 2.14 | Find the currents in a two-loop circuit | [bai2_14.py](chuong2/bai2_14.py) | [bai2_14.md](chuong2/bai2_14.md) |
-| 2.15 | Traffic flow: find the cars on every street | [bai2_15.py](chuong2/bai2_15.py) | [bai2_15.md](chuong2/bai2_15.md) |
+| 2.0 | Matrix basics: size, sum, transpose and trace | [bai2_0.py](chuong2/bai2_0.py) | [bai2_0.md](chuong2/bai2_0.md) |
+| 2.1 | Row echelon form and reduced row echelon form | [bai2_1.py](chuong2/bai2_1.py) | [bai2_1.md](chuong2/bai2_1.md) |
+| 2.2 | Row operations: from any matrix to REF and RREF | [bai2_2.py](chuong2/bai2_2.py) | [bai2_2.md](chuong2/bai2_2.md) |
+| 2.3 | Matrix multiplication and matrix polynomials | [bai2_3.py](chuong2/bai2_3.py) | [bai2_3.md](chuong2/bai2_3.md) |
+| 2.4 | Rank of a matrix, with and without a parameter | [bai2_4.py](chuong2/bai2_4.py) | [bai2_4.md](chuong2/bai2_4.md) |
+| 2.5 | Inverse of a 3×3 matrix by row operations | [bai2_5.py](chuong2/bai2_5.py) | [bai2_5.md](chuong2/bai2_5.md) |
+| 2.6 | Markov chains: where do the customers end up? | [bai2_6.py](chuong2/bai2_6.py) | [bai2_6.md](chuong2/bai2_6.md) |
+| 2.7 | Leslie matrix: predict a population | [bai2_7.py](chuong2/bai2_7.py) | [bai2_7.md](chuong2/bai2_7.md) |
+| 2.8 | Determinants: area first, then a fast 3×3 | [bai2_8.py](chuong2/bai2_8.py) | [bai2_8.md](chuong2/bai2_8.md) |
+| 2.9 | Determinant rules, and when a matrix is invertible | [bai2_9.py](chuong2/bai2_9.py) | [bai2_9.md](chuong2/bai2_9.md) |
+| 2.10 | Gaussian elimination on a 2×2 system, then a faster way | [bai2_10.py](chuong2/bai2_10.py) | [bai2_10.md](chuong2/bai2_10.md) |
+| 2.11 | A 3×3 system, with a pivot chosen to avoid fractions | [bai2_11.py](chuong2/bai2_11.py) | [bai2_11.md](chuong2/bai2_11.md) |
+| 2.12 | Systems with a parameter: none, one, or infinitely many? | [bai2_12.py](chuong2/bai2_12.py) | [bai2_12.md](chuong2/bai2_12.md) |
+| 2.13 | Matrix equations: solve AX = 2X + B | [bai2_13.py](chuong2/bai2_13.py) | [bai2_13.md](chuong2/bai2_13.md) |
+| 2.14 | Two receipts, three prices: do you need to know them all? | [bai2_14.py](chuong2/bai2_14.py) | [bai2_14.md](chuong2/bai2_14.md) |
+| 2.15 | Find the currents in a two-loop circuit | [bai2_15.py](chuong2/bai2_15.py) | [bai2_15.md](chuong2/bai2_15.md) |
+| 2.16 | Traffic flow: find the cars on every street | [bai2_16.py](chuong2/bai2_16.py) | [bai2_16.md](chuong2/bai2_16.md) |
 
 ### Chapter 3: Vector spaces
 
@@ -95,11 +97,11 @@ python dung.py 2.3 --nhap     # quick 480p preview
 
 Output goes to `media/ra/`: `2.3.mp4`, `2.3.srt`, `2.3.png` and `2.3.md`. The narration is cached in `media/giong_doc/`, so only changed sentences are spoken again. Set `GIONG=am_adam` (or another Kokoro voice) to change the voice.
 
-Lessons 2.9 and 2.10 use the earlier format. Render them directly:
+Lessons 2.10 and 2.11 use the earlier format. Render them directly:
 
 ```bash
-manim -qh --fps 30 chuong2/bai2_9.py Bai01      # video
-manim -s -r 1280,720 chuong2/bai2_9.py Bia01    # thumbnail
+manim -qh --fps 30 chuong2/bai2_10.py Bai01      # video
+manim -s -r 1280,720 chuong2/bai2_10.py Bia01    # thumbnail
 ```
 
 Run these `manim` commands one at a time: two at once in the same folder delete each other's temporary files.

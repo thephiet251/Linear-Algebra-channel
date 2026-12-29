@@ -5,44 +5,48 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.6", ten="Leslie matrix: predict a population",
-    bia=("Leslie", "matrix", "three years ahead", r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0")),
-    mo_ta="Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.",
-    luyen="With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years.", dap_an="x₁ = (80, 5), x₂ = (20, 40), so the total is 60.",
-    the="leslie matrix, population model, application")
+    ma="2.6", ten="Markov chains: where do the customers end up?",
+    bia=("Markov", "steady state", "inflow = outflow", r"M = " + mt("0.8 0.1; 0.2 0.9")),
+    mo_ta="Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.",
+    luyen="Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state?", dap_an="0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.",
+    the="markov chain, transition matrix, steady state, application")
 
 
 class Bai2_6(Bai):
     def construct(self):
-        self.mo("How many females after 3 years?", [r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0") + r",\quad x_0 = " + cot(100, 60, 40)],
-                "A population has three age groups. This matrix says how it changes each year. How many females are there after three years?", 76)
-        M = MaTran([["0", "2", "3"], ["0.5", "0", "0"], ["0", "0.4", "0"]], [-3.9, 0.7, 0], cot=1.25, hang=1.1, vach=0, mau=(MUC, MUC, MUC))
-        self.bang(y=-1.4)
-        hinh = RoundedRectangle(corner_radius=0.15, width=3.7, height=0.95, stroke_width=0, fill_color="#BFD3F7", fill_opacity=1).move_to(M.cho(0, 1)).set_z_index(-1)
-        self.canh("^Read it by rows. ^The top row is births: each female in group two has two daughters a year, and each in group three has three. ^Below the diagonal is survival: half of group one reaches group two, ^and forty percent of group two reaches group three.",
-                  M, [hinh, "#Top row: births"], [M.tru(1, 0), "#Below the diagonal: survival"], M.tru(2, 1), td="Read the matrix")
-        nam = [(100, 60, 40), (240, 50, 24), (172, 120, 20), (300, 86, 48)]
-        t = ValueTracker(0)
-        gt = lambda k: np.interp(t.get_value(), range(4), [n[k] for n in nam])
-        day, cao, xs, mau = -2.6, 0.0145, (2.2, 4.0, 5.8), (XANH, DO, CAM)
-        hv = [always_redraw(lambda k=k: Rectangle(width=1.15, height=gt(k) * cao, stroke_width=0, fill_color=mau[k], fill_opacity=0.85).move_to([xs[k], day, 0], aligned_edge=DOWN)) for k in range(3)]
-        so = [always_redraw(lambda k=k: MathTex(f"{gt(k):.0f}", font_size=40, color=mau[k]).move_to([xs[k], day + gt(k) * cao + 0.28, 0])) for k in range(3)]
-        ten = VGroup(Line([1.4, day, 0], [6.6, day, 0], color=NHAT, stroke_width=3), *[chu(f"Group {k + 1}", 26, mau[k]).move_to([xs[k], day - 0.33, 0]) for k in range(3)])
-        nh = [chu(f"Year {k}", 32, NHAT).move_to([4, 2.9, 0]) for k in range(4)]
-        self.canh("^Start with one hundred, sixty, and forty.", [*[FadeIn(x) for x in hv + so], ten, nh[0], *self.xoa()], td="Year by year")
-        B = lambda k: [t.animate.set_value(k), FadeOut(nh[k - 1]), FadeIn(nh[k])]
-        self.canh("Year one. ^Births: two times sixty, plus three times forty, is two hundred forty. ^Half of one hundred is fifty. ^Forty percent of sixty is twenty four.",
-                  [r"2\cdot60 + 3\cdot40 = 240", *B(1)], r"0.5\cdot100 = 50", r"0.4\cdot60 = 24")
-        self.canh("Year two, the same way. ^One hundred seventy two, one hundred twenty, and twenty.",
-                  [r"~2\cdot50 + 3\cdot24 = 172", r"0.5\cdot240 = 120", r"0.4\cdot50 = 20", *B(2)])
-        self.canh("Year three. ^Three hundred, eighty six, and forty eight. ^The total is four hundred thirty four.",
-                  [r"~2\cdot120 + 3\cdot20 = 300", r"0.5\cdot172 = 86", r"0.4\cdot120 = 48", *B(3)], (r"300 + 86 + 48 = 434", LUC))
-        self.canh("One tip. The answer is L cubed times {x₀|x zero}. ^But don't compute L cubed. ^Multiply the vector three times: that is twenty seven products, instead of sixty three.",
-                  r"~x_3 = L^3x_0", (r"x_3 = L\,(L\,(L\,x_0))", LUC), td="Faster: keep it a vector", nghi=0.9)
+        self.mo("Two coffee shops, 12,000 customers", [r"\text{Each month } 20\% \text{ of A's customers move to B,}", r"\text{and } 10\% \text{ of B's customers move to A.}"],
+                "Two coffee shops share twelve thousand customers. Every month, twenty percent of A's customers switch to B, and ten percent of B's switch to A. Where does this settle?", 58)
+        day, cao = -2.6, 0.42
+        a = ValueTracker(9)
+        cot_ = lambda x, v, m: Rectangle(width=1.5, height=max(v * cao, 0.02), stroke_width=0, fill_color=m, fill_opacity=0.85).move_to([x, day, 0], aligned_edge=DOWN)
+        so = lambda x, v, m: MathTex(f"{v:.2f}", font_size=40, color=m).move_to([x, day + v * cao + 0.3, 0])
+        A, B = always_redraw(lambda: cot_(2.6, a.get_value(), XANH)), always_redraw(lambda: cot_(5.2, 12 - a.get_value(), DO))
+        sA, sB = always_redraw(lambda: so(2.6, a.get_value(), XANH)), always_redraw(lambda: so(5.2, 12 - a.get_value(), DO))
+        ten = VGroup(chu("Shop A", 28, XANH).move_to([2.6, day - 0.35, 0]), chu("Shop B", 28, DO).move_to([5.2, day - 0.35, 0]), Line([1.5, day, 0], [6.3, day, 0], color=NHAT, stroke_width=3))
+        thang = [chu(f"Month {k}", 30, NHAT).move_to([3.9, 2.75, 0]) for k in range(5)]
+        self.canh("^Say A starts with nine thousand, and B with three. ^A keeps eighty percent, and gains ten percent of B. ^In matrix form, each column says where one shop's customers go.",
+                  [FadeIn(A), FadeIn(B), FadeIn(sA), FadeIn(sB), ten, thang[0]], [r"a' = 0.8a + 0.1b", r"b' = 0.2a + 0.9b"], (r"M = " + mt("0.8 0.1; 0.2 0.9"), XANH), td="The Markov matrix")
+        gt = [9]
+        for _ in range(4):
+            gt.append(0.8 * gt[-1] + 0.1 * (12 - gt[-1]))
+        buoc = [lambda k=k: [a.animate.set_value(gt[k]), FadeOut(thang[k - 1]), FadeIn(thang[k])] for k in range(1, 5)]
+        self.canh("Multiply by M once for each month. ^A drops to seven and a half. ^Then further. ^And further. ^But each step is smaller. The numbers are settling.", *buoc, td="Month by month")
+        self.canh("At the steady state, one more month changes nothing. ^So M x equals x. ^Move everything to one side, and solve.",
+                  r"~Mx = x", [r"(M - I)x = 0", r"\left\{\begin{aligned}-0.2a + 0.1b &= 0\\ 0.2a - 0.1b &= 0\end{aligned}\right.", ], td="Way 1: solve Mx = x")
+        self.canh("^Both rows say the same thing: b is twice a. ^Together with the total of twelve, A has four thousand customers, and B has eight.",
+                  r"b = 2a,\quad a + b = 12", [(r"a = 4,\quad b = 8", LUC), a.animate.set_value(4), FadeOut(thang[4])])
+        m1 = Arrow([3.45, 0.55, 0], [4.35, 0.55, 0], buff=0, color=XANH, stroke_width=7)
+        m2 = Arrow([4.35, -0.35, 0], [3.45, -0.35, 0], buff=0, color=DO, stroke_width=7)
+        self.canh("The faster way uses no matrix at all. ^When nothing changes, the flow from A to B ^must balance the flow from B to A. ^One equation, and b is twice a.",
+                  [*self.xoa(), m1, MathTex("0.2a", font_size=34, color=XANH).next_to(m1, UP, 0.08)], [m2, MathTex("0.1b", font_size=34, color=DO).next_to(m2, DOWN, 0.08), r"\text{out of A} = \text{into A}"],
+                  [r"0.2a = 0.1b", (r"b = 2a \;\Rightarrow\; a = 4,\; b = 8", LUC)], td="Way 2: balance the flow")
+        self.canh("^And notice: the starting numbers did not matter. Only the total did.", "#Any starting split settles here.", nghi=0.9)
         self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 58, 0.32)
-        self.canh("One more question: go back a year. ^Suppose this is the population now. What was it last year? ^You don't need the inverse of L. Start with the survival rows. ^Half of group one is fifty, so group one had one hundred. ^Forty percent of group two is twenty four, so group two had sixty. ^Then the births give group three: forty.",
-                  r"L\,x = " + cot(240, 50, 24) + r",\qquad x = " + cot("a", "b", "c") + r"= \;?", None, (r"0.5a = 50 \;\Rightarrow\; a = 100", XANH), (r"0.4b = 24 \;\Rightarrow\; b = 60", DO), (r"2\cdot60 + 3c = 240 \;\Rightarrow\; c = 40", CAM), td="Go back one year", nghi=0.9)
-        self.nho([r"\text{First row: daughters per female}", r"\text{Below the diagonal: survival rates}", r"\text{Multiply the vector, not the matrix}", r"\text{Going back: start with the survival rows}"],
-                 "To recap. ^The first row holds the births. ^Below the diagonal are the survival rates. ^Multiply the vector, not the matrix. ^And to go back, start with the survival rows.")
-        self.luyen([r"L = " + mt("0 4; 0.5 0") + r",\quad x_0 = " + cot(10, 20)], "What is the total after 2 years?", "Your turn. What is the total population after two years?", 80)
+        self.bang(-6.3, 12.4, 2.3, 50, 0.24)
+        self.canh("With three shops, the same idea works. ^Here is the matrix, for the same twelve thousand customers. ^Look at C. It loses half of c, and gains ten percent of {a|eigh} and of b. ^But a plus b is twelve minus c. So c is two.",
+                  r"M = " + mt("0.7 0.1 0.3; 0.2 0.8 0.2; 0.1 0.1 0.5") + r",\qquad a + b + c = 12", (r"\text{C:}\;\; 0.5c = 0.1a + 0.1b", CAM), (r"0.5c = 0.1(12 - c) \;\Rightarrow\; c = 2", CAM), td="Three shops")
+        self.canh("^Now A. It loses thirty percent, and gains ten percent of b and thirty percent of c. ^Replace b by ten minus a, and a is four. ^So b is six.",
+                  (r"\text{A:}\;\; 0.3a = 0.1b + 0.3c", XANH), (r"0.3a = 0.1(10 - a) + 0.6 \;\Rightarrow\; a = 4", XANH), (r"(a,b,c) = (4,\,6,\,2)", LUC), nghi=0.9)
+        self.nho([r"\text{Each column of } M \text{ adds up to } 1", r"\text{After } n \text{ steps: } M^n x_0", r"\text{Steady state: } Mx = x, \text{ or inflow} = \text{outflow}"],
+                 "To recap. ^Each column of a Markov matrix adds up to one. ^After n steps, multiply by M to the n. ^And at the steady state, inflow equals outflow.")
+        self.luyen([r"\text{A} \to \text{B}: 30\% \qquad \text{B} \to \text{A}: 10\%", r"\text{Total: } 800"], "Find the steady state.", "Your turn. Thirty percent move from A to B, ten percent from B to A, and there are eight hundred customers. Find the steady state.", 64)

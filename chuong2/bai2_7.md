@@ -2,20 +2,19 @@
 
 ## Title
 
-Determinants: area first, then a fast 3×3 | Linear Algebra 2.7
+Leslie matrix: predict a population | Linear Algebra 2.7
 
 ## Description
 
-What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.
+Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.
 
 0:00 The problem
-0:34 Way 1: expand along a row
-0:55 Way 2: make zeros first
-1:25 A 4×4 determinant
-1:53 Find m
-2:11 Remember
+0:27 Year by year
+0:53 Faster: keep it a vector
+1:07 Go back one year
+1:30 Remember
 
-Practice: Compute the determinant of [2 1 4; 3 2 5; 1 3 2]. Leave your answer in the comments!
+Practice: With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -23,8 +22,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, determinant, cofactor expansion, row operations, area, worked example, math animation, manim
+linear algebra, leslie matrix, population model, application, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: det = 2(4 − 15) − 1(6 − 5) + 4(9 − 2) = −22 − 1 + 28 = 5.
+Practice answer: x₁ = (80, 5), x₂ = (20, 40), so the total is 60.

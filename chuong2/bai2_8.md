@@ -2,20 +2,20 @@
 
 ## Title
 
-Determinant rules, and when a matrix is invertible | Linear Algebra 2.8
+Determinants: area first, then a fast 3×3 | Linear Algebra 2.8
 
 ## Description
 
-Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.
+What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.
 
 0:00 The problem
-0:15 The trap: det(3A)
-0:37 Inverses
-0:50 Is it invertible?
-1:13 When the rows change
-1:35 Remember
+0:34 Way 1: expand along a row
+0:55 Way 2: make zeros first
+1:25 A 4×4 determinant
+1:53 Find m
+2:11 Remember
 
-Practice: A is 3×3 with det A = 4. Find det(2A⁻¹). Leave your answer in the comments!
+Practice: Compute the determinant of [2 1 4; 3 2 5; 1 3 2]. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -23,8 +23,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, determinant properties, inverse, invertible matrix, parameter, worked example, math animation, manim
+linear algebra, determinant, cofactor expansion, row operations, area, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 2³ · 1/4 = 2.
+Practice answer: det = 2(4 − 15) − 1(6 − 5) + 4(9 − 2) = −22 − 1 + 28 = 5.

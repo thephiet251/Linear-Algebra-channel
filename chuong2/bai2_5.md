@@ -2,22 +2,22 @@
 
 ## Title
 
-Markov chains: where do the customers end up? | Linear Algebra 2.5
+Inverse of a 3×3 matrix by row operations | Linear Algebra 2.5
 
 ## Description
 
-Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.
+Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why the method works, and check the answer in seconds. Then find an inverse from an equation such as A² − 3A + 2I = 0.
 
 0:00 The problem
-0:11 The Markov matrix
-0:24 Month by month
-0:34 Way 1: solve Mx = x
-0:52 Way 2: balance the flow
-1:10 Three shops
-1:39 Remember
-1:52 Your turn
+0:10 Set up [A | I]
+0:32 Up: clear above the diagonal
+0:45 Why it works
+1:02 A quick check
+1:15 Faster for 2×2
+1:44 Rules for inverses
+1:56 Remember
 
-Practice: Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state? Leave your answer in the comments!
+Practice: Find the inverse of [2 1; 5 3]. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -25,8 +25,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, markov chain, transition matrix, steady state, application, worked example, math animation, manim
+linear algebra, inverse matrix, row operations, gauss jordan, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.
+Practice answer: [3 −1; −5 2]: swap the diagonal, flip the other two signs, and divide by the determinant, which is 1.

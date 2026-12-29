@@ -53,21 +53,23 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 
 **Playlist description:** Row reduction, rank, inverses, determinants and systems of equations, plus real uses: Markov chains, populations and circuits.
 
-1. Row echelon form: spot it at a glance | Linear Algebra 2.1
-2. Matrix multiplication and matrix polynomials | Linear Algebra 2.2
-3. Rank of a matrix, with and without a parameter | Linear Algebra 2.3
-4. Inverse of a 3×3 matrix by row operations | Linear Algebra 2.4
-5. Markov chains: where do the customers end up? | Linear Algebra 2.5
-6. Leslie matrix: predict a population | Linear Algebra 2.6
-7. Determinants: area first, then a fast 3×3 | Linear Algebra 2.7
-8. Determinant rules, and when a matrix is invertible | Linear Algebra 2.8
-9. Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra 2.9
-10. Gaussian Elimination Without Fractions: Pick a Smart Pivot | Linear Algebra 2.10
-11. Systems with a parameter: none, one, or infinitely many? | Linear Algebra 2.11
-12. Matrix equations: solve AX = 2X + B | Linear Algebra 2.12
-13. Two receipts, three prices: do you need to know them all? | Linear Algebra 2.13
-14. Find the currents in a two-loop circuit | Linear Algebra 2.14
-15. Traffic flow: find the cars on every street | Linear Algebra 2.15
+1. Matrix basics: size, sum, transpose and trace | Linear Algebra 2.0
+2. Row echelon form and reduced row echelon form | Linear Algebra 2.1
+3. Row operations: from any matrix to REF and RREF | Linear Algebra 2.2
+4. Matrix multiplication and matrix polynomials | Linear Algebra 2.3
+5. Rank of a matrix, with and without a parameter | Linear Algebra 2.4
+6. Inverse of a 3×3 matrix by row operations | Linear Algebra 2.5
+7. Markov chains: where do the customers end up? | Linear Algebra 2.6
+8. Leslie matrix: predict a population | Linear Algebra 2.7
+9. Determinants: area first, then a fast 3×3 | Linear Algebra 2.8
+10. Determinant rules, and when a matrix is invertible | Linear Algebra 2.9
+11. Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra 2.10
+12. Gaussian Elimination Without Fractions: Pick a Smart Pivot | Linear Algebra 2.11
+13. Systems with a parameter: none, one, or infinitely many? | Linear Algebra 2.12
+14. Matrix equations: solve AX = 2X + B | Linear Algebra 2.13
+15. Two receipts, three prices: do you need to know them all? | Linear Algebra 2.14
+16. Find the currents in a two-loop circuit | Linear Algebra 2.15
+17. Traffic flow: find the cars on every street | Linear Algebra 2.16
 
 ### 3. Vector Spaces
 

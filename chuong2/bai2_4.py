@@ -5,39 +5,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.4", ten="Inverse of a 3×3 matrix by row operations",
-    bia=("Inverse of", "a 3×3", "one clean sweep", r"[\,A \mid I\,] \to [\,I \mid A^{-1}]"),
-    mo_ta="Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why the method works, and check the answer in seconds. Then find an inverse from an equation such as A² − 3A + 2I = 0.",
-    luyen="Find the inverse of [2 1; 5 3].", dap_an="[3 −1; −5 2]: swap the diagonal, flip the other two signs, and divide by the determinant, which is 1.",
-    the="inverse matrix, row operations, gauss jordan")
+    ma="2.4", ten="Rank of a matrix, with and without a parameter",
+    bia=("Rank of a", "matrix", "count what is left", mt("1 2 0 1; 2 5 1 1; 3 8 2 1")),
+    mo_ta="Find the rank by row reduction, then find every m that makes the rank equal to 2, and discuss a matrix with m in several places.",
+    luyen="Find m so that [1 2; 3 m] has rank 1.", dap_an="Row two must be three times row one, so m = 6.",
+    the="rank of a matrix, row reduction, echelon form, parameter")
 
 
 class Bai2_4(Bai):
     def construct(self):
-        self.mo("Find the inverse", [r"A = " + mt("1 2 1; 2 5 3; 1 3 3")], "How do you find the inverse of a three by three matrix? One idea does it: do the same row operations to A, and to the identity.", 84)
-        M = MaTran([r.split() for r in "1 2 1 1 0 0;2 5 3 0 1 0;1 3 3 0 0 1".split(";")], [-2.4, 0.6, 0], cot=1.05, hang=1.05, vach=3)
-        ten = VGroup(MathTex("A", font_size=44, color=NHAT).move_to(M.cho(0, 1) + UP * 0.95), MathTex("I", font_size=44, color=NHAT).move_to(M.cho(0, 4) + UP * 0.95))
-        self.canh("^Write A on the left, and the identity on the right. The goal: turn the left side into the identity. ^Then the right side is the inverse.", [M, ten], None, td="Set up [A | I]")
-        self.canh("^Clear the first column. Row two minus twice row one, ^and row three minus row one.",
-                  self.khu(M, 1, "R_2-2R_1", "0 1 1 -2 1 0"), self.khu(M, 2, "R_3-R_1", "0 1 2 -1 0 1"), td="Down: clear below the diagonal")
-        self.canh("^Row three minus row two. Now the left side is triangular, with ones on the diagonal.", self.khu(M, 2, "R_3-R_2", "0 0 1 1 -1 1"))
-        self.canh("Now go up. ^Row two minus row three. ^Row one minus row three. ^And row one minus twice row two.",
-                  self.khu(M, 1, "R_2-R_3", "0 1 0 -3 2 -1"), self.khu(M, 0, "R_1-R_3", "1 2 0 0 1 -1"), self.khu(M, 0, "R_1-2R_2", "1 0 0 6 -3 1"), td="Up: clear above the diagonal")
-        ten2 = VGroup(MathTex("I", font_size=44, color=NHAT).move_to(ten[0]), MathTex("A^{-1}", font_size=44, color=LUC).move_to(ten[1]))
-        khung = SurroundingRectangle(VGroup(*[M.o[i][j] for i in range(3) for j in (3, 4, 5)]), color=LUC, buff=0.18, stroke_width=4)
-        self.canh("^The left side is the identity. So the right side is the inverse.", lambda: [FadeOut(M.nhan), FadeOut(ten), ten2, Create(khung)])
-        self.canh("Why does this work? ^Every row operation multiplies from the left by some matrix. Call them all together E. ^E turns A into the identity, so E is A inverse. ^And A inverse times the identity is A inverse.",
-                  *[FadeIn(MathTex(t, font_size=46, color=c).move_to([-5.6 + dx, -2.2, 0], aligned_edge=LEFT)) for t, dx, c in ((r"E\,[\,A \mid I\,]", 0, MUC), (r"= [\,EA \mid E\,]", 2.6, MUC), (r"= [\,I \mid A^{-1}\,]", 6.2, LUC))], td="Why it works")
+        self.mo("What is the rank?", [mt("1 2 0 1; 2 5 1 1; 3 8 2 1")], "This matrix has three rows. But how many of them really carry new information? That number is the rank.", 84)
+        A = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 8 2 1".split(";")], [-3.6, 0.3, 0], cot=1.1, hang=1.05, vach=0)
+        self.bang(x=1.4, rong=5.2, y=1.3)
+        self.canh("^Reduce to echelon form. ^Row two minus twice row one. ^Row three minus three times row one.",
+                  A, self.khu(A, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(A, 2, "R_3-3R_1", "0 2 2 -2"), td="Row reduce")
+        self.canh("^Then row three minus twice row two. It vanishes. ^Two nonzero rows are left, so the rank is two.",
+                  self.khu(A, 2, "R_3-2R_2", "0 0 0 0"), lambda: [FadeOut(A.nhan), "#Two nonzero rows", (r"r(A) = 2", LUC)])
+
+        C = MaTran([r.split() for r in "1 -1 2;2 m 4;3 -3 m".split(";")], [-3.7, 0.3, 0], cot=1.6, hang=1.05, vach=0)
+        self.canh("Now with a parameter. ^For which m is the rank equal to two?", [FadeOut(A), C, r"~r(A) = 2 \;\text{ when } m = \;?"], td="With a parameter")
+        self.canh("^Same steps. Row two minus twice row one. ^Row three minus three times row one.",
+                  self.khu(C, 1, "R_2-2R_1", "0 m+2 0"), self.khu(C, 2, "R_3-3R_1", "0 0 m-6"))
+        self.canh("^For the rank to drop from three to two, one of these rows must vanish. ^So m is negative two, or m is six. ^They cannot both vanish, so the rank never drops to one.",
+                  lambda: [FadeOut(C.nhan), C.tru(1, 1).scale(1.25), C.tru(2, 2).scale(1.25)], (r"m = -2 \;\text{ or }\; m = 6", LUC), "#Otherwise the rank is 3.", nghi=0.9)
         self.het_hinh()
-        self.bang_rong()
-        self.canh("Always check. You do not need all nine entries. ^Multiply A by the first column of your answer. ^You should get one, zero, zero. ^A mistake almost always shows up here.",
-                  r"A\cdot" + cot(6, -3, 1) + "=" + cot("6-6+1", "12-15+3", "6-9+3"), (r"=" + cot(1, 0, 0) + r"\ \checkmark", LUC), None, td="A quick check", nghi=0.6)
-        self.canh("And for a two by two, skip the row operations. ^Swap the diagonal, change two signs, and divide by the determinant.",
-                  r"~\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}", td="Faster for 2×2", nghi=1.2)
-        self.canh("Sometimes you are not given A, only an equation for it. ^For example, A squared minus {3A|three A} plus {2I|two I} is zero. ^Move the identity to the other side, and take A out as a factor. ^So A times something is the identity. That something is the inverse.",
-                  r"~A^2 - 3A + 2I = 0", r"A\,(3I - A) = 2I", (r"A^{-1} = \tfrac12(3I - A)", LUC), td="Inverse from an equation", nghi=0.8)
-        self.canh("And three rules you will use all the time. ^For a product, the order is reversed. ^The transpose can be done before or after. ^And a number k becomes one over k.",
-                  r"~(AB)^{-1} = B^{-1}A^{-1}", r"(A^T)^{-1} = (A^{-1})^T", r"(kA)^{-1} = \tfrac1k\,A^{-1}", td="Rules for inverses", nghi=0.8)
-        self.nho([r"[\,A \mid I\,] \longrightarrow [\,I \mid A^{-1}\,]", r"\text{Go down first, then up}", r"\text{A zero row on the left means: no inverse}", r"(AB)^{-1} = B^{-1}A^{-1}"],
-                 "To recap. ^Turn A into the identity, and the identity turns into the inverse. ^Go down first, then up. ^If a zero row appears on the left, there is no inverse. ^And the inverse of a product reverses the order.")
-        self.luyen([mt("2 1; 5 3") + "^{-1}"], "Find the inverse.", "Your turn. Find this inverse.", 96)
+        D = MaTran([r.split() for r in "1 1 m;1 m 1;m 1 1".split(";")], [-3.3, 0.3, 0], cot=1.9, hang=1.05, co=52, vach=0)
+        self.canh("What if m appears in every row? ^Put a row that starts with one on top. Then the steps are the same. ^Row two minus row one. ^Row three minus m times row one. ^And row three plus row two.",
+                  D, self.khu(D, 1, "R_2-R_1", "0 m-1 1-m"), self.khu(D, 2, "R_3-mR_1", "0 1-m 1-m^2"), self.khu(D, 2, "R_3+R_2", "0 0 2-m-m^2"), td="m in every row")
+        self.bang(x=1.2, rong=5.4, y=1.7)
+        self.canh("^Factor the corner: one minus m, times m plus two. ^If m is one, rows two and three both vanish. The rank is one. ^If m is negative two, only row three vanishes. The rank is two. ^For every other m, the rank is three.",
+                  lambda: [FadeOut(D.nhan), r"2-m-m^2 = (1-m)(m+2)"], (r"m = 1:\;\; r = 1", DO), (r"m = -2:\;\; r = 2", CAM), (r"\text{otherwise: } r = 3", LUC), nghi=0.9)
+        self.nho([r"\text{Rank} = \text{number of nonzero rows in echelon form}", r"\text{Row operations never change the rank}", r"\text{A row built from the others adds nothing}"],
+                 "To recap. ^The rank is the number of nonzero rows in echelon form. ^Row operations never change it. ^And a row built from the others adds nothing.")
+        self.luyen([mt("1 2; 3 m")], "For which m is the rank equal to 1?", "Your turn. For which m does this matrix have rank one?", 96)

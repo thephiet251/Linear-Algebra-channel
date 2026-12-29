@@ -2,19 +2,22 @@
 
 ## Title
 
-Leslie matrix: predict a population | Linear Algebra 2.6
+Markov chains: where do the customers end up? | Linear Algebra 2.6
 
 ## Description
 
-Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.
+Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.
 
 0:00 The problem
-0:27 Year by year
-0:53 Faster: keep it a vector
-1:07 Go back one year
-1:30 Remember
+0:11 The Markov matrix
+0:24 Month by month
+0:34 Way 1: solve Mx = x
+0:52 Way 2: balance the flow
+1:10 Three shops
+1:39 Remember
+1:52 Your turn
 
-Practice: With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years. Leave your answer in the comments!
+Practice: Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -22,8 +25,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, leslie matrix, population model, application, worked example, math animation, manim
+linear algebra, markov chain, transition matrix, steady state, application, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: x₁ = (80, 5), x₂ = (20, 40), so the total is 60.
+Practice answer: 0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.

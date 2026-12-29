@@ -2,20 +2,32 @@
 
 ## Title
 
-Matrix multiplication and matrix polynomials | Linear Algebra 2.2
+Row operations: from any matrix to REF and RREF | Linear Algebra 2.2
 
 ## Description
 
-Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a shortcut for the trace of ABᵀ, and a high power found from its pattern.
+The three row operations, and how to use them to bring any matrix to row echelon form and then to reduced row echelon form. Every multiplier and every entry is explained, with the mistakes to avoid.
 
 0:00 The problem
-0:20 Way 1: term by term
-0:46 Check the sizes
-1:01 Bonus: a trace shortcut
-1:13 High powers: find the pattern
-1:32 Remember
+0:11 The three row operations
+0:52 Why these moves are safe
+1:08 Which multiple?
+1:36 Part 1, column 1: choose the pivot
+1:56 Column 1: clear row 2
+2:19 Column 1: clear row 3
+2:38 Column 2: a smaller matrix
+3:00 Column 3: skip
+3:12 REF reached
+3:25 Part 2: make the last pivot 1
+3:38 Clear above the last pivot
+4:01 Clear above the second pivot
+4:18 RREF reached
+4:35 No 1? Make one
+5:02 Mistakes to avoid
+5:30 Remember
+5:53 Your turn
 
-Practice: Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3]. Leave your answer in the comments!
+Practice: Bring [1 2 1 4; 2 5 1 9; 1 3 1 6] to REF, then to RREF. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -23,8 +35,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, matrix multiplication, matrix polynomial, trace, transpose, worked example, math animation, manim
+linear algebra, row operations, elementary row operations, gaussian elimination, gauss jordan, row echelon form, reduced row echelon form, pivot, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: f(A) = (A − I)(A + I) = [0 2; 0 2]·[2 2; 0 4] = [0 8; 0 8].
+Practice answer: REF: [1 2 1 4; 0 1 −1 1; 0 0 1 1]. RREF: [1 0 0 −1; 0 1 0 2; 0 0 1 1]. Your REF may look different, but the RREF must be the same.
