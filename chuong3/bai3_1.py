@@ -34,12 +34,24 @@ class Bai3_1(Bai):
         self.bang(x=1.0, rong=5.8, y=2.3, co=48, buff=0.32)
         self.canh("^Two pivots, for three vectors. Column three has no pivot, so c is free, and the vectors are dependent. ^On the right, there is no contradiction. So v is a combination.",
                   lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), ("#No pivot for c: dependent", DO)], ("#v is a combination", LUC), nghi=0.7)
-        self.canh("To find the numbers, go on to the reduced form. ^Row one plus twice row two. ^Then change the sign of row two. ^Now just read the columns. The third one says: {u₃|u three} is negative {u₁|u one}, plus {u₂|u two}. ^And the last one says: v is negative three {u₁|u one}, plus two {u₂|u two}.",
-                  lambda: [*self.xoa(), *self.khu(M, 0, "R_1+2R_2", "1 0 -1 -3")()], self.khu(M, 1, "-R_2", "0 1 1 2"),
-                  lambda: [FadeOut(M.nhan), Create(SurroundingRectangle(VGroup(*[M.o[k][2] for k in range(3)]), color=CAM, buff=0.12, stroke_width=4)), (r"u_3 = -u_1 + u_2", CAM)],
-                  [Create(SurroundingRectangle(VGroup(*[M.o[k][3] for k in range(3)]), color=LUC, buff=0.12, stroke_width=4)), (r"v = -3u_1 + 2u_2", LUC)], td="Read the coefficients", nghi=0.8)
+        self.canh("To find the numbers, go on to the reduced form. ^Row one plus twice row two. ^Then change the sign of row two.",
+                  lambda: [*self.xoa(), *self.khu(M, 0, "R_1+2R_2", "1 0 -1 -3")()], self.khu(M, 1, "-R_2", "0 1 1 2"), td="Find the coefficients", nghi=0.5)
+        o_cot = lambda k, m: SurroundingRectangle(VGroup(*[M.o[r][k] for r in range(3)]), color=m, buff=0.12, stroke_width=4)
+        hang = lambda r, k: VGroup(*[SurroundingRectangle(M.o[r][c], color=XANH, buff=0.1, stroke_width=4) for c in (0, 1, k)])
+        nay = [None]
+
+        def doc_hang(r, k, tex):
+            def chay():
+                cu, nay[0] = nay[0], hang(r, k)
+                return ([FadeOut(cu)] if cu else []) + [Create(nay[0]), tex]
+            return chay
+        self.canh("How do we build {u₃|u three} from {u₁|u one} and {u₂|u two}? ^We need a times {u₁|u one}, plus b times {u₂|u two}, equal to {u₃|u three}. ^That is a system, and it is already solved. The first two columns are the coefficients of a and b, and column three is the right side. ^Row one: one a, plus zero b, is negative one. So a is negative one. ^Row two: zero a, plus one b, is one. So b is one. ^So {u₃|u three} is negative {u₁|u one}, plus {u₂|u two}.",
+                  (r"a\,u_1 + b\,u_2 = u_3 \;?", CAM), lambda: [FadeOut(M.nhan), Create(o_cot(2, CAM))], doc_hang(0, 2, r"1a + 0b = -1 \;\Rightarrow\; a = -1"), doc_hang(1, 2, r"0a + 1b = 1 \;\Rightarrow\; b = 1"),
+                  lambda: [FadeOut(nay[0]), (r"u_3 = -u_1 + u_2", CAM)], td="Find the coefficients", nghi=0.8)
+        self.canh("^Quick check with the numbers: {u₂|u two} minus {u₁|u one} gives one, one, three. Correct. ^For v, use the last column in the same way: a is negative three, and b is two. ^So v is negative three {u₁|u one}, plus two {u₂|u two}.",
+                  (r"(2,3,4) - (1,2,1) = (1,1,3)\ \checkmark", LUC), lambda: [Create(o_cot(3, LUC)), *self.xoa(), (r"u_3 = -u_1 + u_2", CAM), r"\text{column } v:\;\; a = -3,\;\; b = 2"], (r"v = -3u_1 + 2u_2", LUC), nghi=0.8)
         self.canh("^Since c is free, call it t. Then a is t minus three, and b is two minus t. ^So there are infinitely many ways to build v. With t equal to zero, you get the one above.",
-                  r"c = t,\;\; a = -3 + t,\;\; b = 2 - t", (r"v = (-3+t)u_1 + (2-t)u_2 + t\,u_3", XANH), td="How many ways?", nghi=0.9)
+                  r"c = t:\;\; a = -3 + t,\;\; b = 2 - t", (r"v = (-3+t)u_1 + (2-t)u_2 + t\,u_3", XANH), td="How many ways?", nghi=0.9)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.2, 56, 0.45)
         self.canh("A common mistake. ^Look at our three vectors. No two of them are parallel. ^That does not make them independent. ^{u₃|u three} is still {u₂|u two} minus {u₁|u one}. Checking pairs is not enough. You must test all three together.",
