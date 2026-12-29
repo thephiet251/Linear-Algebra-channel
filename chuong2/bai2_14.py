@@ -7,48 +7,140 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.14", ten="Determinants: area first, then a fast 3×3",
     bia=("Determinant", "of a 3×3", "one smart pivot", r"\begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"),
-    mo_ta="What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.",
+    mo_ta="Compute a determinant by taking out one submatrix at a time: cross out a row and a column, and look at what is left. Then a faster way: make zeros first, using only the row operation that keeps the determinant the same. Plus a 4×4 determinant, and a determinant with a parameter.",
     luyen="Compute the determinant of [1 2 1 3; 2 5 1 4; 1 3 2 2; 3 6 4 8].", dap_an="R₂ − 2R₁, R₃ − R₁ and R₄ − 3R₁ leave the 3×3 determinant of [1 −1 −2; 1 1 −1; 0 1 −1], which is −3. So det = −3.",
     the="determinant, cofactor expansion, row operations, area")
 
 
+def dt(so, tam, **k):
+    """Định thức: như MaTran nhưng hai bên là vạch thẳng."""
+    m = MaTran(so, tam, vach=0, **k)
+    for v in m.ngoac[0]:
+        x = v.get_left()[0] if v.get_center()[0] < tam[0] else v.get_right()[0]
+        v.set_points_as_corners([[x, v.get_top()[1], 0], [x, v.get_bottom()[1], 0]])
+    return m
+
+
+def gach(m, i, j):
+    """Hai đường gạch bỏ hàng i và cột j."""
+    return VGroup(Line(m.cho(i, 0) + LEFT * 0.55, m.cho(i, m.n - 1) + RIGHT * 0.55), Line(m.cho(0, j) + UP * 0.5, m.cho(m.m - 1, j) + DOWN * 0.5)).set_stroke(DO, 7, 0.55).set_z_index(3)
+
+
+def trich(m, i, j, tam, **k):
+    """Ma trận con sau khi bỏ hàng i, cột j; các số bay từ m sang. Trả về (ma trận con, các animation)."""
+    h, c = [a for a in range(m.m) if a != i], [b for b in range(m.n) if b != j]
+    con = dt([[m.o[a][b].get_tex_string() for b in c] for a in h], tam, mau=[m.mau[a] for a in h], **k)
+    return con, [FadeIn(con.ngoac), *[TransformFromCopy(m.o[a][b], con.o[x][y], path_arc=-0.4) for x, a in enumerate(h) for y, b in enumerate(c)]]
+
+
 class Bai2_14(Bai):
     def construct(self):
-        self.mo("Compute the determinant", [r"D = \begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"], "Before computing this determinant, let's see what a determinant measures.", 90)
+        self.mo("Compute the determinant", [r"D = \begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"], "How do you compute a determinant like this one? We will take it apart, one submatrix at a time.", 90)
+        # ----- 2×2 -----
+        self.bang(x=-6.3, rong=6.0, y=1.6, co=60)
+        N = dt([["a", "b"], ["c", "d"]], [3.3, 0.4, 0], cot=1.7, hang=1.5, co=80, mau=(MUC, MUC))
+        ct = MathTex(r"\det =", r"\;ad", r"\;-\;bc", font_size=76).move_to([-3.2, 0.4, 0])
+        ct[1].set_color(LUC)
+        ct[2].set_color(DO)
+        cheo = lambda a, b, m: Line(N.cho(*a), N.cho(*b)).set_length(3.1).set_stroke(m, 26, 0.3).set_z_index(-1)
+        self.canh("Before computing this determinant, start small. ^For a two by two, there is a short formula. ^Multiply down the main diagonal: {a|eigh} times d. ^Then subtract the other diagonal: b times c.",
+                  N, [Create(cheo((0, 0), (1, 1), LUC)), FadeIn(ct[0]), FadeIn(ct[1])], [Create(cheo((0, 1), (1, 0), DO)), FadeIn(ct[2])], td="The 2×2 formula", nghi=0.7)
+        self.het_hinh()
+        self.bang()
+
+        # ----- Diện tích và ba phép biến đổi -----
         P = Phang(goc=(2.6, -1.6), u=1.0, x=(-0.6, 4), y=(-0.6, 4))
         u, v = P.vec(3, 0, XANH, "u"), P.vec(0, 2, DO, "v")
         S = P.hinh_binh_hanh((3, 0), (0, 2))
-        self.canh("^Take two rows as arrows. The determinant is the area between them, with a sign. ^Here, three times two is six.",
+        self.canh("^What does it measure? Take the two rows as arrows. The determinant is the area between them, with a sign. ^Here, three times two is six.",
                   [P.hinh, S, u, v], [r"\begin{vmatrix}3&0\\0&2\end{vmatrix} = 6"], td="It measures area")
         v2, S2 = P.vec(1.5, 2, DO, "v"), P.hinh_binh_hanh((3, 0), (1.5, 2))
-        self.canh("^Now add half of u to v. The shape leans over, but the base and height stay the same. ^So the area is still six. Adding a multiple of one row to another never changes the determinant.",
+        self.canh("^Now add half of row one to row two. The shape leans over, but the base and the height stay the same. ^So the area is still six.",
                   [Transform(v, v2), Transform(S, S2)], (r"\begin{vmatrix}3&0\\1.5&2\end{vmatrix} = 6", LUC), lau=1.6)
-        self.canh("^Swapping two rows flips the sign. ^And multiplying one row by k multiplies the area by k.", "#Swap two rows: change the sign", r"\text{Row} \times k:\;\; \det \times k", nghi=0.7)
         self.het_hinh()
-        self.bang(x=-6.3, rong=6.6, y=2.3)
-        D = MaTran([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [3.9, 0.7, 0], cot=1.15, hang=1.1, vach=0)
-        self.canh("Now our determinant. ^The direct way: expand along the first row. ^Each entry times the smaller determinant you get by crossing out its row and column, ^with signs plus, minus, plus.",
-                  [D, r"D ="], r"3\begin{vmatrix}4&3\\7&2\end{vmatrix} - 2\begin{vmatrix}5&3\\2&2\end{vmatrix} + 1\begin{vmatrix}5&4\\2&7\end{vmatrix}", [D.tru(0, 0), D.tru(0, 1), D.tru(0, 2)], td="Way 1: expand along a row")
-        self.canh("^Three times negative thirteen, minus two times four, plus twenty seven. ^That is negative twenty.", r"= 3(-13) - 2(4) + 1(27)", (r"= -39 - 8 + 27 = -20", LUC))
-        E = MaTran([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [3.2, 0.7, 0], cot=1.15, hang=1.1, vach=0)
-        self.canh("The faster way: first make zeros, using the easiest pivot, wherever it is. ^There is a one in the corner.",
-                  [*[FadeOut(m) for m in self.mobjects if m.z_index > -10 and m is not self.td and m not in self.dong], *self.xoa(), E, E.tru(0, 2)], td="Way 2: make zeros first")
-        self.canh("^Row two minus three times row one. ^Row three minus twice row one. ^The determinant has not changed, and column three is almost all zeros.",
-                  self.khu(E, 1, "R_2-3R_1", "-4 -2 0"), self.khu(E, 2, "R_3-2R_1", "-4 3 0"), "#Same determinant, more zeros")
-        self.canh("^Expand along column three. Only one term survives. ^The corner sign is plus. ^Negative twelve minus eight is negative twenty.",
-                  r"D = +1\cdot\begin{vmatrix}-4&-2\\-4&3\end{vmatrix}", FadeIn(MathTex(r"\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}", font_size=40, color=NHAT).move_to([3.2, -2.5, 0])),
-                  (r"= -12 - 8 = -20", LUC), nghi=0.9)
+        self.bang(-6.3, 12.4, 2.2, 54, 0.45)
+        self.canh("Remember the three row moves? Each one does something different to a determinant. ^Move one, swap two rows: the sign changes. ^Move two, multiply a row by k: the determinant is multiplied by k. ^Move three, add a multiple of another row: nothing changes. That is the picture you just saw. ^So here we use only move three. Then there is nothing to correct at the end.",
+                  (r"\text{Move 1:}\;\; R_i \leftrightarrow R_j \qquad\;\;\; \det \to -\det", DO), (r"\text{Move 2:}\;\; R_i \to kR_i \qquad\;\; \det \to k\det", DO), (r"\text{Move 3:}\;\; R_i \to R_i + kR_j \quad \det \text{ stays the same}", LUC), ("#For determinants, use only move 3", LUC), td="Which row moves are safe?", nghi=0.9)
         self.het_hinh()
-        G = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 7 2 4;1 1 1 2".split(";")], [-3.6, 0.2, 0], cot=1.1, hang=1.0, vach=0)
-        self.canh("For a four by four, making zeros first is the only sensible way. ^Use the one in the corner. ^Row two minus twice row one. ^Row three minus three times row one. ^Row four minus row one.",
-                  [G, G.tru(0, 0)], self.khu(G, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(G, 2, "R_3-3R_1", "0 1 2 1"), self.khu(G, 3, "R_4-R_1", "0 -1 1 1"), td="A 4×4 determinant")
-        self.bang(x=1.3, rong=5.2, y=1.7)
-        self.canh("Again, with the next one. ^Row three minus row two, ^and row four plus row two. ^Only a two by two is left: zero minus four. ^The determinant is negative four.",
-                  self.khu(G, 2, "R_3-R_2", "0 0 1 2"), self.khu(G, 3, "R_4+R_2", "0 0 2 0"), lambda: [FadeOut(G.nhan), Create(SurroundingRectangle(VGroup(G.o[2][2], G.o[2][3], G.o[3][2], G.o[3][3]), color=LUC, buff=0.18, stroke_width=4)), r"\det = 1\cdot1\cdot\begin{vmatrix}1&2\\2&0\end{vmatrix}"], (r"= 0 - 4 = -4", LUC), nghi=0.8)
+
+        # ----- Cách 1: tách từng ma trận con -----
+        def khai_trien(M):
+            """Các bước cho từng số ở hàng 1: chọn số, gạch hàng và cột, tách ma trận con, tính."""
+            cu = []
+
+            def so_hang(j, y, he_so, tinh, mau):
+                g, t = gach(M, 0, j), M.tru(0, j)
+
+                def chon():
+                    ra = [FadeOut(m) for m in cu]
+                    cu[:] = [t, g]
+                    return [*ra, FadeIn(t), FadeIn(MathTex(he_so, font_size=50, color=mau).move_to([-0.85, y, 0], aligned_edge=RIGHT))]
+                return (chon, lambda: Create(g), lambda: trich(M, 0, j, np.array([0.15, y, 0]), cot=0.72, hang=0.62, co=44)[1],
+                        lambda: FadeIn(MathTex(tinh, font_size=42, color=mau).move_to([1.2, y, 0], aligned_edge=LEFT)))
+            return so_hang, cu
+        D = dt([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [-4.45, 0.55, 0], cot=1.15, hang=1.15, mau=(MUC, MUC, MUC))
+        dau = MaTran([["+", "-", "+"], ["-", "+", "-"], ["+", "-", "+"]], [3.2, 0.55, 0], cot=1.15, hang=1.15, vach=0, mau=(NHAT, NHAT, NHAT))
+        for h in dau.o:
+            for x in h:
+                x.set_color(LUC if x.get_tex_string() == "+" else DO)
+        self.canh("Now our three by three. The direct way: expand along the first row. ^Every position has a sign. The corner is plus, and then the signs alternate, like a chessboard. ^So the first row has plus, minus, plus.",
+                  [D, dau], Create(SurroundingRectangle(VGroup(*dau.o[0]), color=VANG, buff=0.2, stroke_width=6)), td="Way 1: expand along a row", nghi=0.6)
+        self.play(*[FadeOut(m) for m in self.mobjects if m.get_center()[0] > 0.5 and m.z_index > -10], run_time=0.5)
+        so_hang, cu = khai_trien(D)
+        self.canh("^Take the three. Its sign is plus. ^Cross out its row and its column. ^Four numbers are left. Take them out: they form a smaller determinant. ^Four times two, minus three times seven, is negative thirteen. Times three, that is negative thirty nine.",
+                  *so_hang(0, 1.95, "+3", r"= 3\,(4\cdot2 - 3\cdot7) = -39", XANH), td="Way 1: the first submatrix", lau=1.5, nghi=0.6)
+        self.canh("^Next, the two, with a minus. ^Cross out its row and its column. ^Take out what is left: five and three, two and two. ^Ten minus six is four. So the term is negative eight.",
+                  *so_hang(1, 0.55, "-2", r"= -2\,(5\cdot2 - 3\cdot2) = -8", DO), td="Way 1: the second submatrix", lau=1.5, nghi=0.6)
+        self.canh("^Last, the one. Its sign is plus. ^Cross out its row and its column. ^Five and four, two and seven. ^Thirty five minus eight is twenty seven.",
+                  *so_hang(2, -0.85, "+1", r"= 1\,(5\cdot7 - 4\cdot2) = 27", CAM), td="Way 1: the third submatrix", lau=1.5, nghi=0.6)
+        self.canh("^Add the three terms. The determinant is negative twenty.", lambda: [*[FadeOut(m) for m in cu], FadeIn(MathTex(r"D = -39 - 8 + 27 = -20", font_size=54, color=LUC).move_to([1.2, -2.5, 0]))], nghi=0.9)
         self.het_hinh()
-        self.bang_rong()
-        self.canh("Last type: find m, when the determinant is given. ^Expand along the row that contains m. Then m appears only once. ^m times negative three, ^minus one times negative five, ^plus two times one. ^That must be one, so m is two.",
-                  r"\begin{vmatrix}m&1&2\\1&0&3\\2&1&1\end{vmatrix} = 1", (r"m(-3)", XANH), (r"-\,1\,(-5)", DO), lambda: [*[FadeOut(d) for d in self.dong[-2:]], self.dong.pop() and self.dong.pop() and None, r"-3m + 5 + 2 = 1"], (r"m = 2", LUC), td="Find m", nghi=0.9)
-        self.nho([r"\text{Row} + k\cdot\text{another row}: \det \text{ unchanged}", r"\text{Make zeros first, with the easiest pivot}", r"\text{Expand along the line with the most zeros}"],
-                 "To recap. ^Adding a multiple of another row changes nothing. ^So make zeros first, with the easiest pivot. ^Then expand along the line with the most zeros.")
-        self.luyen([r"\begin{vmatrix}1&2&1&3\\2&5&1&4\\1&3&2&2\\3&6&4&8\end{vmatrix}"], "Make zeros first.", "Your turn, with a four by four, and no zeros to help you. Make the zeros first.", 90)
+
+        # ----- Cách 2: tạo số 0 bằng phép loại 3 -----
+        E = dt([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [-4.2, 0.55, 0], cot=1.15, hang=1.15)
+        self.canh("That was three small determinants. The faster way: make zeros first, so that only one is left. ^Look for the easiest pivot. There is a one in the corner. ^We clear the rest of its column, with move three only.",
+                  E, E.tru(0, 2), td="Way 2: make zeros first")
+        self.canh("^Row two minus three times row one. Five minus nine, four minus six, three minus three. ^Row three minus twice row one. Two minus six, seven minus four, two minus two. ^Only move three, so this is still the same determinant.",
+                  self.khu(E, 1, "R_2-3R_1", "-4 -2 0"), self.khu(E, 2, "R_3-2R_1", "-4 3 0"), lambda: [FadeOut(E.nhan), FadeIn(chu("same determinant", 32, LUC, dam=True).move_to([-4.2, -1.75, 0]))], nghi=0.6)
+        ge = gach(E, 0, 2)
+        self.canh("^Now expand along column three. The two zeros give nothing, so only the one is left. ^It sits in the top right corner, where the sign is plus. Cross out its row and its column, ^and take out the two by two. ^Negative four times three is negative twelve. Negative two times negative four is eight. ^Negative twelve minus eight is negative twenty. Same answer, with one small determinant instead of three.",
+                  [Indicate(E.o[1][2], color=DO, scale_factor=1.6), Indicate(E.o[2][2], color=DO, scale_factor=1.6)], [Create(ge), FadeIn(MathTex(r"D = +1\cdot", font_size=56).move_to([-0.3, 1.1, 0]))],
+                  lambda: trich(E, 0, 2, np.array([2.2, 1.1, 0]), cot=1.1, hang=0.95, co=56)[1], FadeIn(MathTex(r"= (-4)\cdot3 - (-2)(-4)", font_size=50).move_to([-1.2, -0.6, 0], aligned_edge=LEFT)),
+                  FadeIn(MathTex(r"= -12 - 8 = -20", font_size=54, color=LUC).move_to([-1.2, -1.6, 0], aligned_edge=LEFT)), td="Way 2: one submatrix left", lau=1.5, nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.1, 58, 0.5)
+        self.canh("Be careful with a hidden move two. ^Suppose you clear the five with the three in the first column. To avoid fractions, you may write three times row two, minus five times row one. ^But three times row two is move two. The determinant is now three times too big: negative sixty. ^So the row that you change must keep the coefficient one.",
+                  r"R_2 \to 3R_2 - 5R_1", (r"\det:\;\; -20 \;\to\; 3\cdot(-20) = -60", DO), (r"\text{Safe: } R_2 \to \mathbf{1}\cdot R_2 + k\,R_1", LUC), td="The trap: a hidden move 2", nghi=0.9)
+        self.het_hinh()
+
+        # ----- 4×4: tách 3×3 rồi 2×2 -----
+        G = dt([r_.split() for r_ in "1 2 0 1;2 5 1 1;3 7 2 4;1 1 1 2".split(";")], [-4.5, 0.4, 0], cot=0.92, hang=0.95, co=52)
+        self.canh("^For a four by four, expanding right away gives four determinants of size three. ^So make zeros first. Use the one in the corner, and move three. ^Row two minus twice row one. ^Row three minus three times row one. ^Row four minus row one.",
+                  G, G.tru(0, 0), self.khu(G, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(G, 2, "R_3-3R_1", "0 1 2 1"), self.khu(G, 3, "R_4-R_1", "0 -1 1 1"), td="A 4×4 determinant")
+        o = [None]
+
+        def ra3():
+            o[0], a = trich(G, 0, 0, np.array([1.05, 0.4, 0]), cot=0.92, hang=0.95, co=52)
+            return [FadeIn(MathTex(r"= +1\cdot", font_size=48).move_to([-1.45, 0.4, 0])), *a]
+        self.canh("^Cross out the first row and the first column. ^A three by three comes out, multiplied by one.", lambda: [FadeOut(G.nhan), Create(gach(G, 0, 0))], ra3, td="4×4: take out the 3×3", lau=1.5, nghi=0.6)
+        self.canh("Do it again, with the one in its corner. ^Row two minus row one. ^Row three plus row one.", lambda: [FadeIn(o[0].tru(0, 0)), *self.khu(o[0], 1, "R_2-R_1", "0 1 2")()], lambda: self.khu(o[0], 2, "R_3+R_1", "0 2 0")(), nghi=0.5)
+        self.canh("^Cross out again. ^Now a two by two comes out. ^One times zero, minus two times two. The determinant is negative four.",
+                  lambda: [FadeOut(o[0].nhan), Create(gach(o[0], 0, 0))], lambda: [FadeIn(MathTex(r"= +1\cdot", font_size=48).move_to([3.4, 0.4, 0])), *trich(o[0], 0, 0, np.array([5.2, 0.4, 0]), cot=0.92, hang=0.95, co=52)[1]],
+                  FadeIn(MathTex(r"= 1\cdot0 - 2\cdot2 = -4", font_size=54, color=LUC).move_to([3.6, -2.0, 0])), td="4×4: take out the 2×2", lau=1.5, nghi=0.9)
+        self.het_hinh()
+
+        # ----- Tìm m -----
+        H = dt([["m", 1, 2], [1, 0, 3], [2, 1, 1]], [-4.45, 0.55, 0], cot=1.15, hang=1.15, mau=(MUC, MUC, MUC))
+        so_hang, cu = khai_trien(H)
+
+        def gop(*b):
+            chon, gach_, tach, tinh = b
+            return [lambda: [*chon(), gach_(), *tach()], tinh]
+        self.canh("^Last type: find m, when the determinant is given. Here it is one. Expand along the row that contains m. Then m appears only once. ^First m. Its sign is plus. ^Zero minus three, so m times negative three.",
+                  [H, FadeIn(MathTex(r"D = 1", font_size=50).move_to([-4.45, -1.75, 0]))], *gop(*so_hang(0, 1.95, "+m", r"= m\,(0\cdot1 - 3\cdot1) = -3m", XANH)), td="Find m", lau=1.6)
+        self.canh("^Then the one, with a minus. ^One minus six is negative five, so the term is plus five. ^And the two. Its sign is plus. ^One minus zero is one, times two.",
+                  *gop(*so_hang(1, 0.55, "-1", r"= -1\,(1\cdot1 - 3\cdot2) = 5", DO)), *gop(*so_hang(2, -0.85, "+2", r"= 2\,(1\cdot1 - 0\cdot2) = 2", CAM)), lau=1.6)
+        self.canh("^The determinant is one, so seven minus {3m|three m} is one, ^and m is two.", lambda: [*[FadeOut(m) for m in cu], FadeIn(MathTex(r"-3m + 5 + 2 = 1", font_size=54).move_to([-1.9, -2.5, 0]))], FadeIn(MathTex(r"\Rightarrow\; m = 2", font_size=54, color=LUC).move_to([2.6, -2.5, 0])), nghi=0.9)
+        self.nho([r"\text{Expand: sign} \cdot \text{entry} \cdot \det(\text{submatrix})", r"\text{Submatrix: cross out one row and one column}", r"\text{Only move 3: } R_i + kR_j \text{ keeps the determinant}", r"\text{Make zeros first, then one submatrix is left}"],
+                 "To recap. ^Each term is a sign, times an entry, times the determinant of a submatrix. ^To get the submatrix, cross out one row and one column. ^Use only move three. It keeps the determinant. ^And make zeros first, so that only one submatrix is left.")
+        self.luyen([r"\begin{vmatrix}1&2&1&3\\2&5&1&4\\1&3&2&2\\3&6&4&8\end{vmatrix}"], "Make zeros first, with move 3 only.", "Your turn, with a four by four, and no zeros to help you. Make the zeros first, and use only move three.", 90)
