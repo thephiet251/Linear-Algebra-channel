@@ -6,12 +6,14 @@ Linear systems 2: a 3×3 system without fractions | Linear Algebra 2.4
 
 ## Description
 
-One 3×3 system, solved twice. Way 1 follows the textbook order and writes nine fractions. Way 2 picks the easiest pivot and needs none.
+One 3×3 system, solved three ways. Way 1 follows the textbook order and writes nine fractions. Way 2 keeps that order but first makes a pivot of 1, and writes only three. Way 3 picks the easiest pivot and needs none.
 
-0:00 One system, solved twice
-0:14 Way 1: by increasing index
-1:10 Way 2: pick the easiest pivot
-2:10 How to choose a pivot
+0:00 One system, three ways
+0:15 Way 1: by increasing index
+1:11 Way 2: make a pivot of 1
+1:57 Way 3: pick the easiest pivot
+2:57 How to choose a pivot
+3:25 Your turn
 
 Practice:
 2x₁ + 5x₂ + 3x₃ = 9

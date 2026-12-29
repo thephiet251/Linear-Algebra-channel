@@ -1,4 +1,4 @@
-"""Bài 2: hệ ba ẩn, khử Gauss theo thứ tự chỉ số rồi làm lại bằng cách tự chọn trụ."""
+"""Bài 2: hệ ba ẩn, giải ba cách: theo thứ tự chỉ số, tạo trụ 1 bằng R1 - R2, và tự chọn trụ dễ nhất."""
 import sys
 from pathlib import Path
 
@@ -62,10 +62,10 @@ class Bai02(BaiGiai):
         he = VGroup(*[MathTex(t, font_size=72, color=m) for t, m in (
             (r"3x_1 + 2x_2 + x_3 = 3", XANH), (r"2x_1 + 3x_2 + 2x_3 = 3", DO), (r"4x_1 + 4x_2 + x_3 = 2", CAM))
                       ]).arrange(DOWN, buff=0.4, aligned_edge=RIGHT)
-        hoi = chu(tr("Một hệ, hai cách giải", "One system, solved twice"), 50, dam=True)
+        hoi = chu(tr("Một hệ, ba cách giải", "One system, three ways"), 50, dam=True)
         VGroup(hoi, he).arrange(DOWN, buff=0.7)
-        with self.giang("Let's solve one system twice. First in the textbook order. Then the faster way, for when you are comfortable.",
-                        "Ta sẽ giải một hệ theo hai cách. Trước hết theo đúng thứ tự trong sách. Sau đó là cách nhanh hơn, khi bạn đã quen."):
+        with self.giang("Let's solve one system in three ways. First in the textbook order. Then with fewer fractions. And then with none at all.",
+                        "Ta sẽ giải một hệ theo ba cách. Trước hết theo đúng thứ tự trong sách. Sau đó là cách ít phân số hơn. Cuối cùng là cách không có phân số nào."):
             self.play(FadeIn(hoi, shift=UP * 0.2), LaggedStart(*[Write(e) for e in he], lag_ratio=0.35), run_time=2.6)
 
         mt = MaTran(DAU, [TRAI, 0.35, 0], cot=1.25, hang=1.15, co=56)
@@ -124,12 +124,50 @@ class Bai02(BaiGiai):
             self.wait(1.6)
             self.play(Indicate(self.dem, color=DO, scale_factor=1.2), run_time=1.2)
 
-        # ---------- Cách 2 ----------
+        # ---------- Cách 2: tạo trụ 1 ----------
         moi = MaTran(DAU, [TRAI, 0.35, 0], cot=1.25, hang=1.15, co=56)
-        with self.giang("Way two. Start again, and look for the easiest number, not the first one. Here is a 1, in row one, under x₃.",
-                        "Cách 2. Làm lại từ đầu, và tìm số dễ nhất chứ không phải số đầu tiên. Đây là số 1, ở hàng một, cột x₃.",
-                        "Way two. Start again, and look for the easiest number, not the first one. Here is a one, in row one, under x three."):
-            self.play(self.tieu_de(tr("Cách 2: tự chọn trụ dễ nhất", "Way 2: pick the easiest pivot")),
+        with self.giang("Way two. Same order, but first make a better pivot. Row one minus row two starts with 3 − 2 = 1.",
+                        "Cách 2. Vẫn theo thứ tự cũ, nhưng trước hết tạo một trụ đẹp hơn. Hàng một trừ hàng hai bắt đầu bằng 3 − 2 = 1.",
+                        "Way two. The same order, but first, make a better pivot. Row one minus row two starts with three minus two. That is one."):
+            self.play(self.tieu_de(tr("Cách 2: tạo trụ bằng 1", "Way 2: make a pivot of 1")),
+                      FadeOut(self.bt), FadeOut(mt), FadeIn(moi), self.dem_ps(0), run_time=1)
+            self.bt, mt = None, moi
+            self.wait(1.6)
+            self.bien_doi(mt, 0, r"H_1 \to H_1 - H_2", [r"3 - 2 = 1", r"2 - 3 = -1", r"1 - 2 = -1", r"3 - 3 = 0"], [1, -1, -1, 0], 0.4)
+            t1 = mt.tru(0, 0)
+            self.play(FadeIn(t1, scale=0.6), run_time=0.6)
+        with self.giang("Now the multipliers are whole numbers. Row two minus twice row one: 0, 5, 4, 3.",
+                        "Giờ các hệ số nhân đều là số nguyên. Hàng hai trừ hai lần hàng một: 0, 5, 4, 3.",
+                        "Now the multipliers are whole numbers. Row two, minus twice row one: zero, five, four, three."):
+            self.wait(1)
+            self.bien_doi(mt, 1, r"H_2 \to H_2 - 2H_1", [r"2 - 2\cdot 1 = 0", r"3 - 2(-1) = 5", r"2 - 2(-1) = 4", r"3 - 2\cdot 0 = 3"], [0, 5, 4, 3], 0.4)
+        with self.giang("Row three minus four times row one: 0, 8, 5, 2. Column one is done, with no fractions.",
+                        "Hàng ba trừ bốn lần hàng một: 0, 8, 5, 2. Xong cột một mà chưa có phân số nào.",
+                        "Row three, minus four times row one: zero, eight, five, two. Column one is done, with no fractions."):
+            self.bien_doi(mt, 2, r"H_3 \to H_3 - 4H_1", [r"4 - 4\cdot 1 = 0", r"4 - 4(-1) = 8", r"1 - 4(-1) = 5", r"2 - 4\cdot 0 = 2"], [0, 8, 5, 2], 0.4)
+        with self.giang("In column two, the pivot is 5, so the multiplier is 8/5. Row three becomes 0, 0, −7/5, −14/5.",
+                        "Ở cột hai, trụ là 5, nên hệ số nhân là 8/5. Hàng ba thành 0, 0, −7/5, −14/5.",
+                        "In column two, the pivot is five, so the multiplier is eight fifths. Row three becomes zero, zero, negative seven fifths, and negative fourteen fifths."):
+            t2 = mt.tru(1, 1)
+            self.play(FadeOut(t1), FadeIn(t2, scale=0.6), run_time=0.8)
+            self.wait(1.2)
+            self.bien_doi(mt, 2, r"H_3 \to H_3 - \tfrac{8}{5}H_2",
+                          [r"0 - \tfrac85\cdot 0 = 0", r"8 - \tfrac85\cdot 5 = 0", r"5 - \tfrac85\cdot 4 = -\tfrac75", r"2 - \tfrac85\cdot 3 = -\tfrac{14}5"],
+                          [0, 0, ps(-7, 5), ps(-14, 5)], 0.6, dem=3)
+        with self.giang("From the bottom up: x₃ = 2, x₂ = −1, and x₁ = 1. Three fractions instead of nine.",
+                        "Đọc từ dưới lên: x₃ = 2, x₂ = −1, và x₁ = 1. Ba phân số thay vì chín.",
+                        "From the bottom up: x three is two, x two is negative one, and x one is one. Three fractions, instead of nine.", nghi=1.0):
+            self.play(FadeOut(t2), run_time=0.4)
+            self.giai_nguoc([(r"-\tfrac75x_3 = -\tfrac{14}5", "x_3 = 2", CAM), (r"5x_2 + 4\cdot 2 = 3", "x_2 = -1", DO),
+                             (r"x_1 - (-1) - 2 = 0", "x_1 = 1", XANH)], (0.4, 0.4, 0))
+            self.play(Indicate(self.dem, color=DO, scale_factor=1.2), run_time=1)
+
+        # ---------- Cách 3: tự chọn trụ ----------
+        moi = MaTran(DAU, [TRAI, 0.35, 0], cot=1.25, hang=1.15, co=56)
+        with self.giang("Way three. Start again, and look for the easiest number, not the first one. Here is a 1, in row one, under x₃.",
+                        "Cách 3. Làm lại từ đầu, và tìm số dễ nhất chứ không phải số đầu tiên. Đây là số 1, ở hàng một, cột x₃.",
+                        "Way three. Start again, and look for the easiest number, not the first one. Here is a one, in row one, under x three."):
+            self.play(self.tieu_de(tr("Cách 3: tự chọn trụ dễ nhất", "Way 3: pick the easiest pivot")),
                       FadeOut(self.bt), FadeOut(mt), FadeIn(moi), self.dem_ps(0), run_time=1)
             self.bt, mt = None, moi
             self.wait(3)
@@ -179,13 +217,13 @@ class Bai02(BaiGiai):
 
         # ---------- Cách chọn trụ ----------
         quy = VGroup(*[VGroup(chu(str(k + 1), 52, m, dam=True), chu(s, 38)).arrange(RIGHT, buff=0.4) for k, (s, m) in enumerate((
-            (tr("Tìm số 1 hoặc −1 trước.", "Look for a 1 or a −1 first."), XANH),
+            (tr("Tìm số 1 hoặc −1, hoặc tạo ra nó.", "Look for a 1 or a −1, or make one."), XANH),
             (tr("Ưu tiên cột đã có sẵn số 0.", "Prefer a column that already has zeros."), DO),
             (tr("Mỗi hàng, mỗi cột chỉ làm trụ một lần.", "Use each row and each column only once."), CAM)))
                        ]).arrange(DOWN, buff=0.65, aligned_edge=LEFT).move_to([-6.1, 0.35, 0], aligned_edge=LEFT)
-        with self.giang("How do you choose? First, look for a 1 or a −1.",
-                        "Chọn trụ thế nào? Thứ nhất, tìm số 1 hoặc −1.",
-                        "How do you choose? First, look for a one, or a negative one.", nghi=0.4):
+        with self.giang("How do you choose? First, look for a 1 or a −1. If there is none, subtract two rows to make one.",
+                        "Chọn trụ thế nào? Thứ nhất, tìm số 1 hoặc −1. Nếu không có, trừ hai hàng cho nhau để tạo ra.",
+                        "How do you choose? First, look for a one, or a negative one. If there is none, subtract two rows to make one.", nghi=0.4):
             self.play(self.tieu_de(tr("Chọn trụ thế nào?", "How to choose a pivot")),
                       FadeOut(VGroup(mt, ten, self.bt, self.dem)), run_time=0.8)
             self.play(FadeIn(quy[0], shift=RIGHT * 0.3), run_time=0.7)
@@ -195,9 +233,9 @@ class Bai02(BaiGiai):
         with self.giang("Third, use each row and each column as a pivot only once. Otherwise you undo your own work.",
                         "Thứ ba, mỗi hàng và mỗi cột chỉ làm trụ một lần. Nếu không, bạn sẽ phá mất phần vừa khử."):
             self.play(FadeIn(quy[2], shift=RIGHT * 0.3), run_time=0.7)
-        with self.giang("One warning. If a question asks for row echelon form, stay with the standard order.",
-                        "Một lưu ý: nếu đề yêu cầu đưa về dạng bậc thang, hãy làm theo thứ tự chuẩn."):
-            luu = chu(tr("Đề yêu cầu dạng bậc thang? Dùng Cách 1.", "Asked for row echelon form? Use Way 1."), 32, NHAT
+        with self.giang("One warning. If a question asks for row echelon form, stay with the standard order: way one, or way two.",
+                        "Một lưu ý: nếu đề yêu cầu đưa về dạng bậc thang, hãy làm theo thứ tự chuẩn: cách 1 hoặc cách 2."):
+            luu = chu(tr("Đề yêu cầu dạng bậc thang? Dùng Cách 1 hoặc 2.", "Asked for row echelon form? Use Way 1 or 2."), 32, NHAT
                       ).move_to([-6.1, -2.7, 0], aligned_edge=LEFT)
             self.wait(0.8)
             self.play(FadeIn(luu), run_time=0.8)
