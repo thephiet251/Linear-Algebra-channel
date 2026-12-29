@@ -21,8 +21,8 @@ The three row operations, and how to use them to bring any matrix to row echelon
 3:24 Part 2: make the last pivot 1
 3:37 Clear above the last pivot
 4:00 Clear above the second pivot
-4:16 RREF reached
-4:33 No 1? Make one
+4:17 RREF reached
+4:34 No 1? Make one
 5:00 Mistakes to avoid
 5:29 Remember
 5:52 Your turn

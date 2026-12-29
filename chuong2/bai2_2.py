@@ -107,9 +107,9 @@ class Bai2_2(Bai):
 
         # ----- Lỗi hay gặp -----
         self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 54, 0.4)
+        self.bang(-6.3, 12.4, 2.5, 42, 0.14)
         self.canh("Four mistakes to avoid. ^One: clearing column two with row one. That brings back a number in column one. Use the row of the current pivot. ^Two: changing two rows at the same time, each using the other. Do one, write the matrix, then do the next. ^Three: multiplying a row by zero. That erases an equation. ^Four: forgetting the last entries of the row. The operation acts on the whole row.",
-                  r"\text{1. Column 2: use the row of its own pivot, not } R_1", r"\text{2. One changed row at a time}", r"\text{3. Never multiply a row by } 0", r"\text{4. Change the whole row, not just one entry}", td="Mistakes to avoid", nghi=1)
+                  [sai(r"\text{1. Clear column 2 with } R_1"), (r"\quad\text{Use the row of the current pivot}", LUC)], [sai(r"\text{2. Change two rows at the same time}"), (r"\quad\text{One changed row at a time}", LUC)], [sai(r"\text{3. Multiply a row by } 0"), (r"\quad\text{Only by a nonzero number}", LUC)], [sai(r"\text{4. Change just one entry}"), (r"\quad\text{Change the whole row}", LUC)], td="Mistakes to avoid", nghi=1)
         self.nho([r"\text{Down, left to right: pivot, then clear below it}", r"\text{multiplier} = \text{number to remove} : \text{pivot}", r"\text{Column with no pivot: skip it}", r"\text{Up, right to left: pivot } 1 \text{, then clear above it}"],
                  "To recap. ^To reach echelon form, go down, from left to right. Choose a pivot, and clear everything below it. ^The multiplier is the number to remove, divided by the pivot. ^If a column has no pivot, skip it. ^To reach the reduced form, go back up, from right to left. Make each pivot a one, and clear everything above it.")
         self.luyen([mt("2 4 1 1 1; 1 2 1 0 2; 3 6 1 2 4")], "Find an REF, then the RREF.", "Your turn, with five columns, and some of them have no pivot. Bring this matrix to echelon form, and then to the reduced form. Pause the video, and write every step.", 84)

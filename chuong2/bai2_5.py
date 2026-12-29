@@ -83,7 +83,7 @@ class Bai2_5(Bai):
                   r"x_1 + 2x_2 + 3x_4 = (4 - 2s - 3t) + 2s + 3t", (r"= 4\ \checkmark", LUC), nghi=0.8)
         self.het_hinh()
         self.canh("Why not choose any two variables as free? ^Suppose you take {x₃|x three} and {x₄|x four}. ^Row two ties them together. Once {x₄|x four} is chosen, {x₃|x three} is already decided. They cannot both be free. ^Variables without a pivot are never tied like this. So choosing them always works.",
-                  r"x_3 = s,\;\; x_4 = t \;?", (r"\text{Row 2: } x_3 - x_4 = 2 \quad\Rightarrow\quad \text{not both free}", DO), (r"\text{Free variables} = \text{columns without a pivot}", LUC), td="Which variables can be free?", nghi=0.9)
+                  r"x_3 = s,\;\; x_4 = t \;?", [r"~\text{Row 2: } x_3 - x_4 = 2 \;\Rightarrow\; x_3 = 2 + x_4", sai(r"x_3 = s,\;\; x_4 = t", "NOT BOTH FREE")], (r"\text{Free variables} = \text{columns without a pivot}", LUC), td="Which variables can be free?", nghi=0.9)
 
         # ----- Tham số -----
         self.canh("So after elimination, ask two questions. ^Does some row say zero equals a nonzero number? Then there is no solution. ^If not, does every unknown have a pivot? Then there is exactly one. ^If some unknown has no pivot, it is free, and there are infinitely many.",

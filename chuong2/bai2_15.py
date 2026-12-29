@@ -26,7 +26,7 @@ class Bai2_15(Bai):
         nhan = MathTex(r"\det \times 1", font_size=40).move_to([4.6, 2.5, 0])
         nhan2 = MathTex(r"\det \times 3^3 = 27", font_size=40, color=DO).move_to([4.6, 2.5, 0])
         self.canh("Here is the famous trap. ^In three dimensions, the determinant is a volume. ^Multiply the matrix by three, and all three directions stretch. ^The volume grows by three cubed: twenty seven, not three.",
-                  [k, nhan], [Transform(k, hop(2.4)), FadeOut(nhan)], [nhan2, (r"\det(3A) = 3^3\det A", DO)], td="The trap: det(3A)", lau=1.4)
+                  [k, nhan], [Transform(k, hop(2.4)), FadeOut(nhan)], [nhan2, sai(r"\det(3A) = 3\det A"), (r"\det(3A) = 3^3\det A", LUC)], td="The trap: det(3A)", lau=1.4)
         self.canh("^So the first answer is twenty seven, times four, times negative five: ^negative five hundred forty.",
                   r"\det(3A^2B^T) = 27\cdot 4\cdot(-5)", (r"= -540", LUC))
         self.canh("Now the second. ^The determinant of an inverse is one over the determinant. ^Two A has determinant eight times two, sixteen. ^So the answer is negative five sixteenths.",
@@ -50,7 +50,7 @@ class Bai2_15(Bai):
         self.bang(x=-6.3, rong=6.2, y=2.35, co=46, buff=0.32)
         K = dt([[1, 1, 0], [0, 3, 1], [1, 0, 2]], [2.1, 0.5, 0], cot=0.95, hang=0.95, co=52)
         self.canh("^Second, the determinant of a sum. The determinant of A is three, and B is given. ^Careful: there is no rule for sums. You cannot add two determinants. ^But A is on the left of both terms, so take it out. ^Now it is a product. The first determinant is three, and only the second one is left.",
-                  [r"\det A = 3,\quad \det(AB + 2A) = \;?", r"B = " + mt("-1 1 0; 0 1 1; 1 0 0")], (r"\det(X + Y) \neq \det X + \det Y", DO), (r"AB + 2A = A(B + 2I)", XANH), r"\det = 3\cdot\det(B + 2I)", td="Example: a sum", nghi=0.5)
+                  [r"\det A = 3,\quad \det(AB + 2A) = \;?", r"B = " + mt("-1 1 0; 0 1 1; 1 0 0")], sai(r"\det(X + Y) = \det X + \det Y"), (r"AB + 2A = A(B + 2I)", XANH), r"\det = 3\cdot\det(B + 2I)", td="Example: a sum", nghi=0.5)
         self.canh("^Add two on the diagonal of B. Here is B plus two I. ^Row three minus row one. That is move three, so nothing changes. ^Row one, column one: the sum is even, so plus. Cross out the row and the column, ^and take out the two by two. Six plus one is seven. ^Three times seven is twenty one.",
                   [K, FadeIn(MathTex(r"B + 2I", font_size=42, color=NHAT).move_to([2.1, 2.45, 0]))], [FadeIn(K.tru(0, 0)), *self.khu(K, 2, "R_3-R_1", "0 -1 2")()], lambda: [FadeOut(K.nhan), Create(gach(K, 0, 0)), FadeIn(MathTex(r"=+1\cdot", font_size=40).move_to([4.3, 0.5, 0]))],
                   lambda: [*trich(K, 0, 0, np.array([5.95, 0.5, 0]), cot=0.85, hang=0.95, co=50)[1], FadeIn(MathTex(r"= 3\cdot2 - 1\cdot(-1) = 7", font_size=46).move_to([3.7, -1.7, 0]))], (r"= 3\cdot7 = 21", LUC), lau=1.4, nghi=0.9)

@@ -23,7 +23,7 @@ class Bai4_2(Bai):
         self.canh("Now find m. ^You don't have to test every vector of F. The spanning vectors are enough. ^With {f₁|f one}: two times one, minus two. Zero. Good. ^With {f₂|f two}: negative two, plus m. So m is two.",
                   r"u \perp f_1 \;\text{ and }\; u \perp f_2", (r"(u,f_1) = 2\cdot1\cdot1 + (-2)\cdot1 = 0\ \checkmark", XANH), [(r"(u,f_2) = -2 + m = 0", DO), (r"m = 2", LUC), K.vec((0.8, -1.6, 1.6), LUC, "u")], td="Test the spanning vectors", nghi=0.8)
         self.canh("Don't forget the weight, two, on the first coordinate. ^With the usual dot product you would get one minus two, and wrongly say that u never works.",
-                  ("#Do not forget the weight 2", DO))
+                  [(r"~(u,f_1) = 2\cdot1\cdot1 + (-2)\cdot1 = 0\ \checkmark", LUC), sai(r"1\cdot1 + (-2)\cdot1 = -1")])
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 56, 0.3)
         self.canh("Second type: F is given by an equation. ^Same inner product. For which m is one, two, m in the complement?",

@@ -22,9 +22,9 @@ class Bai2_17(Bai):
         self.canh("^Case one. X is on the right of A. ^Step one: collect the X terms on the left side.",
                   r"AX = 2X + B,\qquad A = " + mt("3 1; 2 5") + r",\;\; B = " + mt("4 1; 9 4"), r"AX - 2X = B", td="Case 1: AX")
         self.canh("^Step two: factor out X. But you cannot write A minus two, because a matrix minus a number makes no sense. ^Write two X as two I times X. The identity changes nothing. ^Now both terms have a matrix on the left of X, and X comes out on the right.",
-                  (r"(A - 2)X = B \quad \times", DO), (r"AX - 2I\,X = B", CAM), (r"(A - 2I)X = B", LUC), nghi=0.8)
+                  sai(r"(A - 2)X = B"), (r"AX - 2I\,X = B", CAM), (r"(A - 2I)X = B", LUC), nghi=0.8)
         self.canh("Step three: remove A minus {2I|two I}. ^It stands on the left of X, so multiply by its inverse on the left, on both sides. ^On the left side they cancel, and X is alone. ^If you multiply on the right instead, X is in the middle, and nothing cancels.",
-                  [r"~(A - 2I)X = B", (r"(A-2I)^{-1}(A - 2I)X = (A-2I)^{-1}B", XANH)], (r"X = (A-2I)^{-1}B", LUC), (r"(A - 2I)\,X\,(A-2I)^{-1} \quad \text{no cancellation}", DO), td="Case 1: which side?", nghi=0.8)
+                  [r"~(A - 2I)X = B", (r"(A-2I)^{-1}(A - 2I)X = (A-2I)^{-1}B", XANH)], (r"X = (A-2I)^{-1}B", LUC), sai(r"(A - 2I)\,X\,(A-2I)^{-1} = B(A-2I)^{-1}", "WRONG SIDE"), td="Case 1: which side?", nghi=0.8)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 50, 0.26)
         self.canh("^Now the numbers. Subtract two on the diagonal only: three minus two is one, five minus two is three. ^The determinant is three minus two, which is one. ^For the inverse, swap the diagonal, and change the other two signs.",
@@ -52,7 +52,7 @@ class Bai2_17(Bai):
         # ----- Trường hợp 3: AX và XB -----
         self.bang(-6.3, 12.4, 2.3, 52, 0.32)
         self.canh("^Case three. X has a matrix on its left in one term, and on its right in the other. ^You cannot factor X out. A minus B, times X, would be wrong, because {XB|X B} is not {BX|B X}. ^So no inverse helps. Instead, name the four entries of X, and compare.",
-                  r"AX - XB = C:\quad A = " + mt("1 1; 0 2") + r",\; B = " + mt("3 0; 1 4") + r",\; C = " + mt("-5 -5; 0 -2"), (r"(A - B)X = C \quad \times", DO), (r"X = " + mt("a b; c d"), LUC), td="Case 3: AX and XB")
+                  r"AX - XB = C:\quad A = " + mt("1 1; 0 2") + r",\; B = " + mt("3 0; 1 4") + r",\; C = " + mt("-5 -5; 0 -2"), sai(r"(A - B)X = C"), (r"X = " + mt("a b; c d"), LUC), td="Case 3: AX and XB")
         self.canh("^First, {A|eigh} times X. ^Then X times B. ^Subtract, entry by entry.",
                   r"~AX = " + mt("1 1; 0 2") + mt("a b; c d") + "=" + mt("a+c b+d; 2c 2d"), r"XB = " + mt("a b; c d") + mt("3 0; 1 4") + "=" + mt("3a+b 4b; 3c+d 4d"),
                   (r"AX - XB = " + mt("-2a-b+c -3b+d; -c-d -2d"), XANH), td="Case 3: two products", nghi=0.7)

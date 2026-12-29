@@ -99,7 +99,7 @@ class Bai2_14(Bai):
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.1, 58, 0.5)
         self.canh("Be careful with a hidden move two. ^Suppose you clear the five with the three in the first column. To avoid fractions, you may write three times row two, minus five times row one. ^But three times row two is move two. The determinant is now three times too big: negative sixty. ^So the row that you change must keep the coefficient one.",
-                  r"R_2 \to 3R_2 - 5R_1", (r"\det:\;\; -20 \;\to\; 3\cdot(-20) = -60", DO), (r"\text{Safe: } R_2 \to \mathbf{1}\cdot R_2 + k\,R_1", LUC), td="The trap: a hidden move 2", nghi=0.9)
+                  r"R_2 \to 3R_2 - 5R_1", sai(r"\det = 3\cdot(-20) = -60"), (r"\text{Safe: } R_2 \to \mathbf{1}\cdot R_2 + k\,R_1", LUC), td="The trap: a hidden move 2", nghi=0.9)
         self.het_hinh()
 
         # ----- 4×4: tách 3×3 rồi 2×2 -----

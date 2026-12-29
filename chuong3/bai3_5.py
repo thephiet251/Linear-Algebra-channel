@@ -46,7 +46,7 @@ class Bai3_5(Bai):
         self.het_hinh()
         self.bang_rong()
         self.canh("How do you show that a set is a subspace? ^Check that it contains zero, ^that it keeps sums, ^and that it keeps multiples. ^A homogeneous equation always passes. ^But with a one on the right, zero fails. So this is not a subspace.",
-                  r"0 \in F", r"x, y \in F \;\Rightarrow\; x + y \in F", r"x \in F \;\Rightarrow\; kx \in F", (r"x_1 + 2x_2 - x_3 = 0 \quad \checkmark", LUC), (r"x_1 + 2x_2 - x_3 = 1 \quad \times", DO), td="Is it a subspace?", nghi=0.9)
+                  r"0 \in F", r"x, y \in F \;\Rightarrow\; x + y \in F", r"x \in F \;\Rightarrow\; kx \in F", (r"x_1 + 2x_2 - x_3 = 0 \quad \checkmark", LUC), sai(r"x_1 + 2x_2 - x_3 = 1", "NOT A SUBSPACE"), td="Is it a subspace?", nghi=0.9)
         self.nho([r"\text{Span: row reduce, keep the nonzero rows}", r"AX = 0:\; \text{one basis vector per free variable}", r"\dim \mathrm{Null}(A) = n - r(A)"],
                  "To recap. ^For a span, row reduce, and keep the nonzero rows. ^For a homogeneous system, you get one basis vector per free variable. ^The dimension is n minus the rank.")
         self.luyen([r"\left\{\begin{aligned} x_1 + x_2 + x_5 &= 0 \\ x_3 - x_4 + x_5 &= 0 \\ x_1 + x_2 + x_3 - x_4 + 2x_5 &= 0\end{aligned}\right.", r"x \in \mathbb{R}^5"], "What is the dimension? Give a basis.", "Your turn, in five dimensions. What is the dimension of this subspace? Be careful, count the pivots, not the equations. And can you give a basis?", 72)

@@ -15,11 +15,11 @@ See why a system has no solution, one solution, or infinitely many, on the lines
 2:18 Step 1: find the free variables
 2:56 Step 2: solve for the pivot variables
 3:20 Step 3: write the general solution
-3:52 Which variables can be free?
+3:53 Which variables can be free?
 4:13 Two questions
 4:33 A system with a parameter
 5:05 General solution for m = 2
-5:39 Homogeneous systems
+5:40 Homogeneous systems
 5:57 Remember
 6:20 Your turn
 

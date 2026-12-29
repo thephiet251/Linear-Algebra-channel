@@ -9,6 +9,7 @@ Mỗi bước hình là một trong các kiểu:
   ("tex", màu)    như trên, có màu
   "#chữ"          viết một dòng chữ thường
   "~..."          xoá bảng rồi mới viết
+  sai("tex")      dòng sai: khung đỏ, rồi đóng dấu WRONG (nhãn khác: sai("tex", "NOT A BASIS"))
   Animation       chạy animation; danh sách [..] chạy các mục cùng lúc
   hàm             gọi hàm (hàm trả về Animation thì chạy nó)
 """
@@ -33,6 +34,21 @@ def mt(s, vach=None):
     n = len(h[0])
     cot = "r" * n if not vach else "r" * vach + "|" + "r" * (n - vach)
     return r"\left[\begin{array}{%s}%s\end{array}\right]" % (cot, r"\\".join("&".join(r) for r in h))
+
+
+def sai(s, nhan="WRONG"):
+    """Dòng sai: chữ đỏ trong khung đỏ, có con dấu đỏ ở cuối khung (không gạch lên chữ: dễ che dấu trừ)."""
+    return (s, "!" + nhan)
+
+
+def con_dau(nhan, co=34):
+    """Con dấu đỏ đặc, chữ trắng, có dấu X đậm."""
+    t = chu(nhan, co, WHITE, dam=True)
+    a = t.height * 0.5
+    x = VGroup(*[Line([-a, -k * a, 0], [a, k * a, 0], color=WHITE, stroke_width=9) for k in (1, -1)])
+    g = VGroup(x, t).arrange(RIGHT, buff=0.22)
+    o = RoundedRectangle(corner_radius=0.13, width=g.width + 0.5, height=t.height + 0.36, color=DO, stroke_width=0, fill_color=DO, fill_opacity=1)
+    return VGroup(o.move_to(g), g)
 
 
 def cot(*v):
@@ -60,7 +76,13 @@ class Bai(BaiGiai):
         if isinstance(s, tuple):
             s, mau = s
         x, rong, y, co, buff = self._b
+        nhan, mau = (mau[1:], DO) if str(mau)[0] == "!" else (None, mau)
         m = chu(s[1:], co * 0.66, mau) if s.startswith("#") else MathTex(s, font_size=co, color=mau)
+        if nhan:
+            dau = con_dau(nhan, max(28, co * 0.6)).next_to(m, RIGHT, buff=0.4)
+            khung = VGroup(m, dau)
+            khung = RoundedRectangle(corner_radius=0.15, width=khung.width + 0.36, height=khung.height + 0.24, color=DO, stroke_width=5, fill_color="#F9D5D0", fill_opacity=1).move_to(khung)
+            m = VGroup(m.set_z_index(2), khung.set_z_index(1), dau.set_z_index(2))
         if m.width > rong:
             m.scale(rong / m.width)
         tren = self.dong[-1].get_bottom()[1] - buff if self.dong else y
@@ -78,6 +100,8 @@ class Bai(BaiGiai):
             anim, self.dong = [FadeOut(d) for d in self.dong], []
             s = (ma[1:], s[1]) if isinstance(s, tuple) else ma[1:]
         m = self._dong(s)
+        if isinstance(s, tuple) and str(s[1])[0] == "!":  # chữ hiện trước, rồi khung và con dấu
+            return AnimationGroup(*anim, LaggedStart(FadeIn(m[0], shift=UP * 0.15), AnimationGroup(FadeIn(m[1]), FadeIn(m[2], scale=1.9)), lag_ratio=0.8))
         return AnimationGroup(*anim, FadeIn(m, shift=UP * 0.15))
 
     def xoa(self):

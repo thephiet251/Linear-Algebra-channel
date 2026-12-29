@@ -55,10 +55,10 @@ class Bai2_1(Bai):
         self.het_hinh()
         o_vang = lambda i, j: RoundedRectangle(corner_radius=0.12, width=0.9, height=0.9, stroke_width=0, fill_color=VANG, fill_opacity=1).move_to([-3.4 + (j - 1) * 1.1, 0.2 + (1 - i) * 1.05, 0]).set_z_index(-1)
         self.canh("Let's test three matrices. ^Is this one reduced? ^No. It is in echelon form, but the second pivot is a five, not a one.",
-                  ve("1 0 3;0 5 2;0 0 0"), [o_vang(1, 1), ("~#No: this pivot is 5, not 1", DO)], td="Reduced or not?")
+                  ve("1 0 3;0 5 2;0 0 0"), [o_vang(1, 1), sai("~#No", "NOT REDUCED"), ("#This pivot is 5, not 1", DO)], td="Reduced or not?")
         self.xoa_het()
         self.canh("The second one? ^Look above the pivot in column two. There is a four, so it is not reduced.",
-                  [ve("1 4 3;0 1 2;0 0 0"), o_vang(1, 1), khung_do(-3.4, 1.25), ("~#No: there is a 4 above the pivot", DO)])
+                  [ve("1 4 3;0 1 2;0 0 0"), o_vang(1, 1), khung_do(-3.4, 1.25), sai("~#No", "NOT REDUCED"), ("#There is a 4 above the pivot", DO)])
         self.xoa_het()
         self.canh("And the third? ^Pivots are one, in columns one and three. Around them, only zeros. ^Yes, it is reduced. Column two has no pivot, so the four is allowed.",
                   [ve("1 4 0;0 0 1;0 0 0"), o_vang(0, 0), o_vang(1, 2)], (r"\text{RREF } \checkmark", LUC), nghi=0.8)

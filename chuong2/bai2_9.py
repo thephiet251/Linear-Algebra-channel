@@ -41,7 +41,7 @@ class Bai2_9(Bai):
         self.het_hinh()
         self.bang_rong()
         self.canh("^Row times column only works if the row and the column have the same length. So look at the sizes first. Here are two matrices, both two by three. ^For A times B, the inner numbers are three and two. They are different, so the product does not exist. ^For A times B transpose, the inner numbers are both three, so it works. ^The outer numbers give the size of the answer: two by two.",
-                  r"A = " + mt("2 1 0; 1 -1 3") + r",\;\; B = " + mt("1 4 2; 0 2 1"), (r"AB:\;\; (2\times\boxed{3})(\boxed{2}\times3) \quad \times", DO), (r"AB^T:\;\; (2\times\boxed{3})(\boxed{3}\times2) \quad \checkmark", LUC), (r"\text{size of } AB^T = 2\times2", LUC), td="Check the sizes first", nghi=0.8)
+                  r"A = " + mt("2 1 0; 1 -1 3") + r",\;\; B = " + mt("1 4 2; 0 2 1"), sai(r"AB:\;\; (2\times\boxed{3})(\boxed{2}\times3)", "DOES NOT EXIST"), (r"AB^T:\;\; (2\times\boxed{3})(\boxed{3}\times2) \quad \checkmark", LUC), (r"\text{size of } AB^T = 2\times2", LUC), td="Check the sizes first", nghi=0.8)
 
         # ----- Thứ tự nhân -----
         self.het_hinh()
@@ -63,7 +63,7 @@ class Bai2_9(Bai):
                   FadeIn(k1), FadeIn(k2), [Indicate(VGroup(*ht[1:]), color=None, scale_factor=1.15), Indicate(VGroup(*hp[1:]), color=None, scale_factor=1.15)], nghi=0.9)
         self.het_hinh()
         self.canh("^So be careful with formulas from school. A plus B, squared, gives four terms. ^You cannot join A B and B A into two A B, ^unless A and B commute, which means A B equals B A.",
-                  r"(A+B)^2 = A^2 + AB + BA + B^2", (r"\ne A^2 + 2AB + B^2 \text{ in general}", DO), (r"\text{equal only when } AB = BA", LUC), td="Order matters: AB and BA", nghi=0.7)
+                  r"(A+B)^2 = A^2 + AB + BA + B^2", sai(r"(A+B)^2 = A^2 + 2AB + B^2"), (r"\text{true only when } AB = BA", LUC), td="Order matters: AB and BA", nghi=0.7)
 
         # ----- Đa thức -----
         self.canh("^Back to our polynomial. A constant becomes that constant times the identity matrix. ^We already have A squared. Add entry by entry, ^and we get the answer.",
