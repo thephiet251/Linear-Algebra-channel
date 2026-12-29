@@ -98,11 +98,11 @@ python dung.py 2.9 --nhap     # quick 480p preview
 
 Output goes to `media/ra/`: `2.9.mp4`, `2.9.srt`, `2.9.png` and `2.9.md`. The narration is cached in `media/giong_doc/`, so only changed sentences are spoken again. Set `GIONG=am_adam` (or another Kokoro voice) to change the voice.
 
-Lessons 2.3 and 2.4 use the earlier format. Render them directly:
+Lesson 2.4 uses the earlier format. Render it directly:
 
 ```bash
-manim -qh --fps 30 chuong2/bai2_3.py Bai01      # video
-manim -s -r 1280,720 chuong2/bai2_3.py Bia01    # thumbnail
+manim -qh --fps 30 chuong2/bai2_4.py Bai02      # video
+manim -s -r 1280,720 chuong2/bai2_4.py Bia02    # thumbnail
 ```
 
 Run these `manim` commands one at a time: two at once in the same folder delete each other's temporary files.

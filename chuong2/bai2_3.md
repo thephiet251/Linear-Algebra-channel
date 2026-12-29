@@ -6,20 +6,24 @@ Linear systems 1: Gaussian elimination on a 2×2 system | Linear Algebra 2.3
 
 ## Description
 
-Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch each row operation turn a line around the solution. At the end: a faster way, once you are comfortable.
+Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch the matrix, the equations and the two lines side by side. Every row operation changes all three, but never the solution. At the end: a faster way, once you are comfortable.
 
-0:00 Where do the two lines cross?
-0:24 Step 1: clear x from row 2
-0:50 Step 2: simplify row 2
-1:00 Step 3: clear y from row 1
-1:28 Faster, once you are comfortable
-2:02 Remember, and your turn
+0:00 The problem
+0:18 Keep only the numbers
+0:28 One row = one equation = one line
+0:41 Step 1: clear x from row 2
+1:22 Step 2: simplify row 2
+1:37 Step 3: clear y from row 1
+2:00 Read the answer
+2:12 Check
+3:01 Remember
+3:16 Your turn
 
-Practice: 2x + y = 7, x − 3y = 0. Leave your answer in the comments!
+Practice: Solve 2x + y = 7, x − 3y = 0. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
-#linearalgebra #gaussianelimination #math
+#linearalgebra #math
 
 ## Tags
 

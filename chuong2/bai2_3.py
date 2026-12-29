@@ -1,226 +1,120 @@
-"""Bài 1: giải hệ hai phương trình bằng khử Gauss, nhìn từng bước trên hình."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from chung.khung import *
+from chung.bai import *
 
-TRAI = -3.6  # trục giữa của nửa trái
+THONG_TIN = dict(
+    ma="2.3", ten="Linear systems 1: Gaussian elimination on a 2×2 system",
+    bia=("Gaussian", "elimination", "one row = one equation = one line", r"\left[\begin{array}{rr|r}1&2&4\\3&-1&5\end{array}\right]"),
+    mo_ta="Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch the matrix, the equations and the two lines side by side. Every row operation changes all three, but never the solution. At the end: a faster way, once you are comfortable.",
+    luyen="Solve 2x + y = 7, x − 3y = 0.", dap_an="x = 3, y = 1. In row one, y has coefficient 1, so clearing y first is quickest: row two plus three times row one gives 7x = 21.",
+    the="gaussian elimination, system of linear equations, augmented matrix, row operations")
+
+X1, X2, Y = -4.75, 0.45, 0.95  # tâm cột ma trận, chỗ dấu bằng của cột hệ, tâm theo chiều dọc
+DAU = [[1, 2, 4], [3, -1, 5]]
 
 
-class Bai01(BaiGiai):
-    def xoay(self, duong, dau, cuoi, mau, giay):
-        """Biến đường thẳng `dau` thành `cuoi` đúng như phép biến đổi hàng đang làm."""
+class Bai2_3(Bai):
+    # ----- Ba cột -----
+    def pt(self, i, tex, y=None, co=50, mau=None):
+        """Phương trình i, dấu bằng luôn thẳng cột, cùng độ cao với hàng i của ma trận."""
+        m = MathTex(*tex.split("|"), font_size=co, color=mau or (XANH, DO)[i])
+        return m.shift(np.array([X2, Y + (0.5 - i) if y is None else y, 0]) - m[1].get_center())
+
+    def doi_pt(self, i, tex):
+        cu, self.he[i] = self.he[i], self.pt(i, tex)
+        return [FadeOut(cu), FadeIn(self.he[i])]
+
+    def xoay(self, k, dau, cuoi):
         dau, cuoi = np.array(dau, float), np.array(cuoi, float)
-        self.play(UpdateFromAlphaFunc(
-            duong, lambda m, t: m.become(self.mp.duong(*(dau + t * (cuoi - dau)), mau))),
-            run_time=giay, rate_func=smooth)
+        return UpdateFromAlphaFunc(self.d[k], lambda m, t: m.become(self.mp.duong(*(dau + t * (cuoi - dau)), (XANH, DO)[k])))
 
-    def nhan(self, tex, mau, cho):
-        return MathTex(tex, font_size=38, color=mau).move_to(cho).set_background_stroke(
-            color=GIAY, width=8)
+    def tinh(self, i, phep, pt_phep, h1, h2, kq, p1, p2, pk):
+        """Phép tính viết song song: hàng của ma trận bên trái, phương trình ở giữa."""
+        mau = (XANH, DO)[i]
+        a, b = i + 1, 2 - i
+        dau = VGroup(MathTex(phep, font_size=42, color=mau).move_to([X1, -0.72, 0]), chu(pt_phep, 26, mau).move_to([-0.1, -0.72, 0]))
+        d = lambda t, h: t + " & " + " & ".join(h.split())
+        s = r"{\def\arraystretch{1.3}\arraycolsep=4pt\begin{array}{r|rrr}" + d(f"R_{a}", h1) + r"\\" + d(phep.split("R_%d" % a, 1)[1].strip(), h2) + r"\\ \hline " + d(r"\text{new }R_%d" % a, kq) + r"\end{array}}"
+        bang = MathTex(s, font_size=42)
+        bang.scale(min(1, 4.1 / bang.width)).move_to([X1, -2.05, 0])
+        ys = [bang.get_top()[1] - 0.2, -2.05 + 0.02, bang.get_bottom()[1] + 0.2]
+        cot2 = VGroup(*[self.pt(0, t, y, 42, m) for t, y, m in zip((p1, p2, pk), ys, (MUC, MUC, mau))])
+        gach = Line([-1.35, (ys[1] + ys[2]) / 2, 0], [1.25, (ys[1] + ys[2]) / 2, 0], color=MUC, stroke_width=2)
+        self.pb = VGroup(dau, bang, cot2, gach)
+        return dau, [bang, cot2, gach]
 
-    def construct(self):
-        mp = self.mp = MatPhang()
-        d1, d2 = mp.duong(1, 2, 4, XANH), mp.duong(3, -1, 5, DO)
-        nghiem = Dot(mp.p(2, 1), radius=0.13, color=LUC).set_z_index(5)
-        hoi = Circle(0.33, color=LUC, stroke_width=5).move_to(mp.p(2, 1))
-
-        with self.giang("Where do these two lines cross? Answering that is exactly what it means to solve a linear system.",
-                        "Hai đường thẳng này cắt nhau ở đâu? Trả lời câu hỏi đó chính là giải một hệ phương trình tuyến tính."):
-            cau = VGroup(chu(tr("Hai đường này", "Where do these"), 50, dam=True),
-                         chu(tr("cắt nhau ở đâu?", "two lines cross?"), 50, dam=True)
-                         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([TRAI, 0.6, 0])
-            self.add(mp.hinh)
-            self.play(Create(d1), Create(d2), FadeIn(cau, shift=UP * 0.2), run_time=1.3)
-            self.play(Create(hoi), FadeIn(nghiem, scale=0.3), run_time=0.7)
-            self.play(Indicate(hoi, color=LUC, scale_factor=1.3))
-
-        he = MathTex(r"x + 2y &= 4 \\ 3x - y &= 5", font_size=62)
-        he[0].move_to([TRAI, 1.7, 0])
-        # Tô màu từng phương trình theo vị trí dọc của ký hiệu
-        pt1 = VGroup(*[m for m in he[0] if m.get_y() > 1.7]).set_color(XANH)
-        pt2 = VGroup(*[m for m in he[0] if m.get_y() <= 1.7]).set_color(DO)
-        n1 = self.nhan("x+2y=4", XANH, mp.p(1.0, 2.4))
-        n2 = self.nhan("3x-y=5", DO, mp.p(4.15, 3.6))
-
-        with self.giang("Here is the problem: x + 2y = 4, and 3x − y = 5. Each equation is one line.",
-                        "Đề bài: x + 2y = 4, và 3x − y = 5. Mỗi phương trình là một đường thẳng.",
-                        "Here is the problem: x plus two y equals four, and three x minus y equals five. Each equation is one line."):
-            self.play(FadeOut(cau), FadeOut(hoi), self.tieu_de(tr("Đề bài: giải hệ phương trình", "Solve the system")), run_time=0.7)
-            self.wait(0.6)
-            self.play(Write(pt1), run_time=1.3)
-            self.play(Write(pt2), run_time=1.3)
-            self.wait(0.6)
-            self.play(TransformFromCopy(pt1, n1), TransformFromCopy(pt2, n2), run_time=1.2)
-
-        DAU = [[1, 2, 4], [3, -1, 5]]
-        mt = MaTran(DAU, [TRAI, -0.65, 0])
-        cot = VGroup(*[MathTex(s, font_size=36, color=NHAT).move_to(mt.cho(1, j) + DOWN * 0.85)
-                       for j, s in enumerate(("x", "y"))],
-                     chu(tr("vế phải", "right side"), 20, NHAT).move_to(mt.cho(1, 2) + DOWN * 0.85))
-        with self.giang("Keep only the numbers, in an augmented matrix: the x coefficients, the y coefficients, then the right-hand side.",
-                        "Chỉ giữ lại các con số, xếp vào ma trận mở rộng: hệ số của x, hệ số của y, rồi đến vế phải."):
-            self.play(self.tieu_de(tr("Viết ma trận mở rộng", "Augmented matrix")), Create(mt.ngoac), run_time=1)
-            self.play(LaggedStart(*[TransformFromCopy(pt1 if i == 0 else pt2, mt.o[i][j])
-                                    for i in range(2) for j in range(3)], lag_ratio=0.12), run_time=2)
-            self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in cot], lag_ratio=0.6), run_time=2.2)
-
-        def phep(tex):
-            return MathTex(hang(tex), font_size=50, color=MUC).move_to([TRAI, -2.65, 0])
-
-        def tinh(tex):
-            return MathTex(tex, font_size=44, color=MUC).move_to([TRAI, -3.35, 0])
-
-        def tung_o(i, cac_o, khoanh):
-            """Đổi lần lượt từng số ở hàng i, mỗi số kèm phép tính và lời đọc."""
-            for k, (en, vi, loi, bt, j, moi) in enumerate(cac_o):
-                with self.giang(en, vi, loi, nghi=0.25):
-                    t = tinh(bt)
-                    self.play(FadeIn(t), *([FadeOut(khoanh)] if k == 0 else []), run_time=0.4)
-                    self.wait(0.4)
-                    self.play(mt.doi(i, j, moi), run_time=0.7)
-                self.remove(t)
-
-        op = phep(r"H_2 \to H_2 - 3H_1")
-        with self.giang("Step 1: clear x from row two. It has a 3 there, so take row two minus three times row one.",
-                        "Bước 1: khử x ở hàng hai. Ở đó có số 3, nên lấy hàng hai trừ ba lần hàng một.",
-                        "Step one: clear x from row two. It has a three there, so take row two minus three times row one."):
-            self.play(self.tieu_de(tr("Bước 1: khử x ở hàng 2", "Step 1: clear x from row 2")), FadeOut(cot), run_time=0.8)
-            khoanh = Circle(0.4, color=DO, stroke_width=4).move_to(mt.o[1][0])
-            self.play(Create(khoanh), run_time=0.8)
-            self.wait(1.6)
-            self.play(Write(op), run_time=1.3)
-        tung_o(1, (
-            ("3 − 3 = 0.", "3 − 3 = 0.", "Three minus three is zero.", r"3 - 3\cdot 1 = 0", 0, 0),
-            ("−1 − 6 = −7.", "−1 − 6 = −7.", "Negative one minus six is negative seven.", r"-1 - 3\cdot 2 = -7", 1, -7),
-            ("5 − 12 = −7.", "5 − 12 = −7.", "Five minus twelve is negative seven.", r"5 - 3\cdot 4 = -7", 2, -7),
-        ), khoanh)
-
-        with self.giang("Now watch the picture. The red line turns, but it still passes through the same crossing point. It ends up flat, because x is gone.",
-                        "Nhìn sang hình: đường đỏ xoay đi, nhưng vẫn qua giao điểm cũ. Cuối cùng nó nằm ngang, vì x đã biến mất."):
-            self.play(FadeOut(n2), run_time=0.5)
-            self.wait(0.6)
-            self.xoay(d2, (3, -1, 5), (0, -7, -7), DO, 3.4)
-            n2 = self.nhan("-7y=-7", DO, mp.p(4.2, 1.4))
-            self.play(FadeIn(n2), Flash(nghiem, color=LUC, flash_radius=0.35), run_time=0.8)
-
-        with self.giang("Step 2: divide row two by −7, and we get y = 1. The line does not move. Its equation just gets simpler.",
-                        "Bước 2: chia hàng hai cho −7, ta được y = 1. Đường thẳng vẫn như cũ, chỉ phương trình gọn hơn.",
-                        "Step two: divide row two by negative seven, and we get y equals one. The line does not move. Its equation just gets simpler."):
-            op2 = phep(r"H_2 \to H_2 : (-7)" if CHU == "vi" else r"R_2 \to R_2 \div (-7)")
-            self.play(self.tieu_de(tr("Bước 2: làm gọn hàng 2", "Step 2: simplify row 2")), FadeOut(op), FadeIn(op2), run_time=0.9)
-            self.wait(1.2)
-            self.play(mt.doi(1, 1, 1), mt.doi(1, 2, 1), run_time=0.8)
-            n2b = self.nhan("y=1", DO, mp.p(4.4, 1.4))
-            self.play(FadeOut(n2), FadeIn(n2b), run_time=0.8)
-
-        with self.giang("Step 3: clear y from row one. Take row one minus twice row two.",
-                        "Bước 3: khử y ở hàng một. Lấy hàng một trừ hai lần hàng hai.",
-                        "Step three: clear y from row one. Take row one, minus two times row two."):
-            op3 = phep(r"H_1 \to H_1 - 2H_2")
-            self.play(self.tieu_de(tr("Bước 3: khử y ở hàng 1", "Step 3: clear y from row 1")), FadeOut(op2), run_time=0.8)
-            khoanh = Circle(0.4, color=XANH, stroke_width=4).move_to(mt.o[0][1])
-            self.play(Create(khoanh), run_time=0.7)
-            self.wait(0.7)
-            self.play(Write(op3), run_time=1.2)
-        tung_o(0, (
-            ("2 − 2 = 0.", "2 − 2 = 0.", "Two minus two is zero.", r"2 - 2\cdot 1 = 0", 1, 0),
-            ("4 − 2 = 2.", "4 − 2 = 2.", "Four minus two is two.", r"4 - 2\cdot 1 = 2", 2, 2),
-        ), khoanh)
-
-        with self.giang("The blue line turns until it stands upright. Now just read the answer: x = 2, y = 1.",
-                        "Đường xanh xoay thành thẳng đứng. Giờ chỉ việc đọc kết quả: x = 2, y = 1.",
-                        "The blue line turns until it stands upright. Now just read the answer: x equals two, y equals one."):
-            self.play(FadeOut(n1), FadeOut(op3), run_time=0.4)
-            self.xoay(d1, (1, 2, 4), (1, 0, 2), XANH, 2.4)
-            n1 = self.nhan("x=2", XANH, mp.p(2.7, 3.9))
-            kq = MathTex("x = 2,", r"\quad y = 1", font_size=60, color=LUC).move_to([TRAI, -2.85, 0])
-            self.play(FadeIn(n1), Write(kq), run_time=1.2)
-            toa_do = self.nhan(tr(r"(2;\,1)", "(2, 1)"), LUC, mp.p(1.2, 0.55))
-            self.play(FadeIn(toa_do), Flash(nghiem, color=LUC, flash_radius=0.4), run_time=0.8)
-
-        with self.giang("Check it in the original equations. 2 + 2·1 = 4. Correct. 3·2 − 1 = 5. Also correct.",
-                        "Thử lại vào đề bài: 2 + 2·1 = 4, đúng. 3·2 − 1 = 5, cũng đúng.",
-                        "Check it in the original equations. Two plus two times one is four. Correct. Three times two, minus one, is five. Also correct."):
-            t1 = MathTex(r"2 + 2\cdot 1 = 4\ \checkmark", font_size=52, color=XANH).move_to([TRAI, -0.25, 0])
-            t2 = MathTex(r"3\cdot 2 - 1 = 5\ \checkmark", font_size=52, color=DO).move_to([TRAI, -1.15, 0])
-            self.play(self.tieu_de(tr("Thử lại", "Check")), FadeOut(mt), run_time=0.8)
-            self.wait(1.2)
-            self.play(Write(t1), run_time=1.6)
-            self.wait(1.2)
-            self.play(Write(t2), run_time=1.6)
-
-        # Cách nhanh: khử y trước vì hệ số của y ở hàng 2 là -1
-        mt = MaTran(DAU, [TRAI, -0.65, 0])
-        with self.giang("Once you are comfortable, you can go faster. You do not have to start with x. Pick the number that makes the arithmetic easy.",
-                        "Khi đã quen, bạn có thể làm nhanh hơn. Không bắt buộc bắt đầu từ x. Hãy chọn số nào làm phép tính dễ nhất."):
-            n1m, n2m = self.nhan("x+2y=4", XANH, mp.p(1.0, 2.4)), self.nhan("3x-y=5", DO, mp.p(4.15, 3.6))
-            self.play(self.tieu_de(tr("Khi đã quen: làm nhanh hơn", "Faster, once you are comfortable")),
-                      FadeOut(VGroup(t1, t2, kq, n1, n2b, toa_do)), FadeIn(mt), run_time=0.9)
-            self.play(d1.animate.become(mp.duong(1, 2, 4, XANH)), d2.animate.become(mp.duong(3, -1, 5, DO)), run_time=1.5)
-            self.play(FadeIn(n1m), FadeIn(n2m), run_time=0.5)
-        with self.giang("Here, y has a −1 in row two. So clear y first: row one plus twice row two.",
-                        "Ở đây, hệ số của y ở hàng hai là −1. Vậy khử y trước: hàng một cộng hai lần hàng hai.",
-                        "Here, y has a negative one in row two. So clear y first: row one plus twice row two."):
-            tru = mt.tru(1, 1)
-            self.play(FadeIn(tru, scale=0.6), run_time=0.7)
-            self.wait(1.9)
-            op4 = phep(r"H_1 \to H_1 + 2H_2")
-            self.play(Write(op4), run_time=1.3)
-        with self.giang("That gives 7x = 14, so x = 2. The blue line stands up in a single move.",
-                        "Ta được 7x = 14, nên x = 2. Đường xanh đứng thẳng chỉ sau một phép biến đổi.",
-                        "That gives seven x equals fourteen, so x equals two. The blue line stands up in a single move."):
-            self.play(mt.doi(0, 0, 7), mt.doi(0, 1, 0), mt.doi(0, 2, 14), FadeOut(n1m), run_time=0.9)
-            self.wait(0.5)
-            self.xoay(d1, (1, 2, 4), (7, 0, 14), XANH, 2.4)
-            n1 = self.nhan("x=2", XANH, mp.p(1.4, 3.9))
-            self.play(FadeOut(n2m), FadeIn(n1), run_time=0.6)
-        with self.giang("Put x = 2 into row two: 6 − y = 5, so y = 1. Same answer, with one elimination instead of two.",
-                        "Thay x = 2 vào hàng hai: 6 − y = 5, nên y = 1. Cùng đáp số, chỉ khử một lần thay vì hai.",
-                        "Put x equals two into row two. Six minus y is five, so y equals one. Same answer, with one elimination instead of two."):
-            the = MathTex(r"6 - y = 5", r"\;\Rightarrow\; y = 1", font_size=52, color=LUC).move_to([TRAI, -2.75, 0])
-            self.play(FadeOut(op4), run_time=0.5)
-            self.wait(1)
-            self.play(Write(the[0]), run_time=1)
-            self.play(Write(the[1]), Flash(nghiem, color=LUC, flash_radius=0.4), run_time=1)
-
-        with self.giang("Remember: row operations change the lines, but never the solution. That is why the order is up to you.",
-                        "Điều cần nhớ: phép biến đổi hàng làm đường thẳng thay đổi, nhưng nghiệm thì giữ nguyên. Vì vậy thứ tự khử là do bạn chọn."):
-            nho = VGroup(chu(tr("Biến đổi hàng:", "Row operations:"), 40, dam=True),
-                         chu(tr("đường thẳng thay đổi,", "the lines change,"), 36),
-                         chu(tr("nghiệm giữ nguyên.", "the solution does not."), 36, LUC, dam=True)
-                         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([TRAI, 0.4, 0])
-            self.play(self.tieu_de(tr("Điều cần nhớ", "Remember")), FadeOut(VGroup(pt1, pt2, mt, tru, the, n1)), run_time=0.7)
-            self.play(FadeIn(nho[0], shift=UP * 0.2), run_time=0.6)
-            self.play(FadeIn(nho[1]), d1.animate.become(mp.duong(1, 2, 4, XANH)), run_time=1.4)
-            self.play(FadeIn(nho[2], shift=UP * 0.2), Flash(nghiem, color=LUC, flash_radius=0.4), run_time=1)
-
-        with self.giang("Your turn: 2x + y = 7, and x − 3y = 0. Which variable would you clear first?",
-                        "Đến lượt bạn: 2x + y = 7, và x − 3y = 0. Bạn sẽ khử ẩn nào trước?",
-                        "Your turn: two x plus y equals seven, and x minus three y equals zero. Which variable would you clear first?", nghi=2.5):
-            self.play(FadeOut(VGroup(nho, d1, d2, nghiem, mp.hinh, self.td)), run_time=0.7)
-            tt = VGroup(chu(tr("Đến lượt bạn", "Your turn"), 58, dam=True),
-                        MathTex(r"\begin{cases} 2x + y = 7 \\ x - 3y = 0 \end{cases}", font_size=84),
-                        chu(tr("Bạn sẽ khử ẩn nào trước?", "Which variable would you clear first?"), 34, NHAT)).arrange(DOWN, buff=0.6)
-            self.play(FadeIn(tt[0], shift=UP * 0.2), run_time=0.6)
-            self.play(Write(tt[1]), run_time=2)
-            self.play(FadeIn(tt[2]), run_time=0.6)
-
-
-class Bia01(BaiGiai):
-    """Ảnh bìa YouTube (1280x720)."""
+    def bo_tinh(self):
+        cu, self.pb = getattr(self, "pb", None), None
+        return [FadeOut(cu)] if cu is not None else []
 
     def construct(self):
-        mp = MatPhang()
-        cu = mp.duong(3, -1, 5, DO).set_stroke(opacity=0.25)
-        giua = mp.duong(1.5, -4, -1, DO).set_stroke(opacity=0.45)
-        self.add(mp.truc, cu, giua, mp.duong(0, 1, 1, DO).set_stroke(width=14),
-                 mp.duong(1, 2, 4, XANH).set_stroke(width=14),
-                 Dot(mp.p(2, 1), radius=0.24, color=LUC))
-        self.add(VGroup(
-            *([chu("Khử Gauss", 92, dam=True)] if CHU == "vi" else
-              [chu("Gaussian", 80, dam=True), chu("elimination", 80, dam=True)]),
-            chu(tr("nhìn là hiểu", "you can see"), tr(72, 60), DO, dam=True),
-            MathTex(r"\begin{cases} x + 2y = 4 \\ 3x - y = 5 \end{cases}", font_size=tr(88, 68)),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=tr(0.5, 0.45)).move_to([-6.4, 0, 0], aligned_edge=LEFT))
+        mp = self.mp = Phang(goc=(2.65, -1.75), u=0.8, x=(-0.8, 4.8), y=(-0.9, 4.6), so=True)
+        self.d = [mp.duong(1, 2, 4, XANH), mp.duong(3, -1, 5, DO)]
+        nghiem = Dot(mp.p(2, 1), radius=0.12, color=LUC).set_z_index(5)
+        hoi = Circle(0.32, color=LUC, stroke_width=5).move_to(nghiem)
+        cau = VGroup(chu("Where do these", 50, dam=True), chu("two lines cross?", 50, dam=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([-6.3, 0.6, 0], aligned_edge=LEFT)
+        self.moc.append((0, "The problem"))
+        self.canh("^Where do these two lines cross? ^Answering that is exactly what it means to solve a linear system.",
+                  [FadeIn(mp.hinh), Create(self.d[0]), Create(self.d[1]), FadeIn(cau)], [FadeIn(nghiem), Create(hoi)])
+
+        # ----- Dựng ba cột -----
+        ten = [chu(t, 30, NHAT, dam=True).move_to([x, 2.4 - 0.04 * (t == "System"), 0]) for t, x in (("Matrix", X1), ("System", -0.1), ("Picture", 4.5))]
+        ke = VGroup(*[DashedLine([x, 2.6, 0], [x, -3.5, 0], color=KE, stroke_width=3) for x in (-2.0, 1.75)])
+        self.he = [self.pt(0, "x + 2y|=|4"), self.pt(1, "3x - y|=|5")]
+        self.canh("Here is the system. ^Each equation is one line. ^x plus two y equals four is the blue line. ^Three x minus y equals five is the red one.",
+                  [FadeOut(cau), FadeOut(hoi), ten[1], ten[2], FadeIn(ke[1])], [self.he[0], Indicate(self.d[0], color=XANH, scale_factor=1.04)], [self.he[1], Indicate(self.d[1], color=DO, scale_factor=1.04)], td="Each equation is a line")
+        M = self.M = MaTran(DAU, [X1, Y, 0], cot=1.05, hang=1.0, co=54)
+        ncot = VGroup(MathTex("x", font_size=34, color=NHAT).move_to([M.cho(1, 0)[0], -0.35, 0]), MathTex("y", font_size=34, color=NHAT).move_to([M.cho(1, 1)[0], -0.35, 0]), chu("right side", 20, NHAT).move_to([M.cho(1, 2)[0], -0.35, 0]))
+        self.canh(
+                  "Now the matrix. ^Keep only the numbers: ^the x coefficients, the y coefficients, and then the right side. This is called the augmented matrix.",
+                  [ten[0], FadeIn(ke[0]), FadeIn(M.ngoac)], [*[TransformFromCopy(self.he[i], M.o[i][j]) for i in (0, 1) for j in range(3)], FadeIn(ncot)], td="Keep only the numbers", nghi=0.6)
+        dai = lambda i: RoundedRectangle(corner_radius=0.15, width=8.2, height=0.9, stroke_width=0, fill_color=("#BFD3F7", "#F6C9C5")[i], fill_opacity=0.8).move_to([-2.45, Y + 0.5 - i, 0]).set_z_index(-3)
+        b0, b1 = dai(0), dai(1)
+        self.canh("So we have three views of the same thing. ^Row one is equation one, and the blue line. ^Row two is equation two, and the red line. ^Whatever we do to a row, happens in all three.",
+                  [FadeIn(b0), Indicate(self.d[0], color=XANH, scale_factor=1.04)], [FadeOut(b0), FadeIn(b1), Indicate(self.d[1], color=DO, scale_factor=1.04)], [FadeOut(b1), FadeOut(ncot)], td="One row = one equation = one line")
+
+        # ----- Bước 1 -----
+        dau, than = self.tinh(1, "R_2 - 3R_1", "Eq. 2 − 3 × Eq. 1", "3 -1 5", "-3 -6 -12", "0 -7 -7", "3x - y|=|5", "-3x - 6y|=|-12", "-7y|=|-7")
+        tru = M.tru(0, 0)
+        self.canh("Step one: clear x from row two. ^The pivot is one, and below it is a three. ^So take row two, minus three times row one. In the system, that is equation two, minus three times equation one.",
+                  FadeIn(tru), dau, td="Step 1: clear x from row 2")
+        self.canh("^The arithmetic is the same on both sides. Three minus three is zero. Negative one minus six is negative seven. Five minus twelve is negative seven.", than, nghi=0.5)
+        self.canh("^So row two becomes zero, negative seven, negative seven. ^In the system, x is gone from equation two. ^And in the picture, the red line turns until it is flat. It still passes through the same point.",
+                  [M.doi(1, 0, 0), M.doi(1, 1, -7), M.doi(1, 2, -7)], lambda: self.doi_pt(1, "-7y|=|-7"), [self.xoay(1, (3, -1, 5), (0, -7, -7)), Flash(nghiem, color=LUC, flash_radius=0.35)], lau=2.2, nghi=0.7)
+
+        # ----- Bước 2 -----
+        nhe = lambda phep, s, i: VGroup(MathTex(phep, font_size=42, color=(XANH, DO)[i]).move_to([X1, -0.72, 0]), chu(s, 26, (XANH, DO)[i]).move_to([-0.1, -0.72, 0]))
+        p2 = nhe(r"R_2 \div (-7)", "Eq. 2 ÷ (−7)", 1)
+        self.canh(
+                  "^Step two: divide row two by negative seven. ^Row two becomes zero, one, one. ^Equation two becomes y equals one. ^The line does not move. It is the same line, with a simpler equation.",
+                  lambda: [*self.bo_tinh(), p2], [M.doi(1, 1, 1), M.doi(1, 2, 1)], lambda: self.doi_pt(1, "y|=|1"), Indicate(self.d[1], color=DO, scale_factor=1.04), td="Step 2: simplify row 2", nghi=0.6)
+
+        # ----- Bước 3 -----
+        dau, than = self.tinh(0, "R_1 - 2R_2", "Eq. 1 − 2 × Eq. 2", "1 2 4", "0 -2 -2", "1 0 2", "x + 2y|=|4", "-2y|=|-2", "x|=|2")
+        tru2 = M.tru(1, 1)
+        self.canh("Step three: clear y from row one. ^The pivot is the one in row two. ^So take row one, minus twice row two. ^One stays one. Two minus two is zero. Four minus two is two.",
+                  [FadeOut(p2), FadeOut(tru), FadeIn(tru2)], dau, than, td="Step 3: clear y from row 1")
+        self.canh("^Row one becomes one, zero, two. ^Equation one becomes x equals two. ^And the blue line turns until it stands upright.",
+                  [M.doi(0, 1, 0), M.doi(0, 2, 2)], lambda: self.doi_pt(0, "x|=|2"), [self.xoay(0, (1, 2, 4), (1, 0, 2)), Flash(nghiem, color=LUC, flash_radius=0.35)], lau=2, nghi=0.7)
+        td_ = MathTex("(2,\\,1)", font_size=38, color=LUC).set_background_stroke(color=GIAY, width=8).move_to(mp.p(2.75, 0.5))
+        kq = [chu("RREF", 34, LUC, dam=True).move_to([X1, -0.8, 0]), MathTex(r"x = 2,\;\; y = 1", font_size=48, color=LUC).move_to([-0.1, -0.8, 0])]
+        self.canh("Now all three say the same thing. ^The matrix is in reduced form. ^The system reads: x is two, y is one. ^And the lines cross at the point two, one.",
+                  lambda: [*self.bo_tinh(), FadeOut(tru2), kq[0]], kq[1], [td_, Flash(nghiem, color=LUC, flash_radius=0.4)], td="Read the answer", nghi=0.8)
+        thu = VGroup(MathTex(r"2 + 2\cdot 1 = 4\ \checkmark", font_size=44, color=XANH), MathTex(r"3\cdot 2 - 1 = 5\ \checkmark", font_size=44, color=DO)).arrange(DOWN, buff=0.3).move_to([-0.1, -2.1, 0])
+        self.canh("Check it in the original equations. ^Two plus two times one is four. ^Three times two, minus one, is five. Both are correct.", thu[0], thu[1], td="Check", nghi=0.6)
+
+        # ----- Nhanh hơn -----
+        self.canh("^Once you are comfortable, you can go faster. You do not have to start with x. ^Pick the number that makes the arithmetic easy. ^Here, y has a negative one in row two, so clear y first.",
+                  lambda: [FadeOut(thu), FadeOut(kq[0]), FadeOut(kq[1]), FadeOut(td_), M.doi(0, 1, 2), M.doi(0, 2, 4), M.doi(1, 0, 3), M.doi(1, 1, -1), M.doi(1, 2, 5), *self.doi_pt(0, "x + 2y|=|4"), *self.doi_pt(1, "3x - y|=|5"), self.xoay(0, (1, 0, 2), (1, 2, 4)), self.xoay(1, (0, 1, 1), (3, -1, 5))],
+                  None, lambda: FadeIn(M.tru(1, 1)), td="Faster, once you are comfortable", lau=1.5)
+        dau, than = self.tinh(0, "R_1 + 2R_2", "Eq. 1 + 2 × Eq. 2", "1 2 4", "6 -2 10", "7 0 14", "x + 2y|=|4", "6x - 2y|=|10", "7x|=|14")
+        self.canh("^Row one plus twice row two. ^One plus six is seven, two minus two is zero, four plus ten is fourteen. ^Seven x is fourteen, so x is two. The blue line stands up in a single move.",
+                  dau, than, lambda: [M.doi(0, 0, 7), M.doi(0, 1, 0), M.doi(0, 2, 14), *self.doi_pt(0, "7x|=|14"), self.xoay(0, (1, 2, 4), (7, 0, 14))], lau=2)
+        the = MathTex(r"6 - y = 5 \;\Rightarrow\; y = 1", font_size=38, color=LUC).move_to([-0.1, -0.9, 0])
+        self.canh("^Put x equals two into equation two. Six minus y is five, so y is one. ^Same answer, with one elimination instead of two.",
+                  lambda: [*self.bo_tinh(), the], [td_.copy(), Flash(nghiem, color=LUC, flash_radius=0.4)], nghi=0.8)
+        self.nho([r"\text{One row} = \text{one equation} = \text{one line}", r"\text{Row operations change the lines, not the solution}", r"\text{So the order is up to you: pick easy numbers}"],
+                 "To recap. ^One row is one equation, and one line. ^Row operations change the lines, but never the solution. ^So the order is up to you. And from the next lesson on, we will work with the matrix alone.")
+        self.luyen([r"\left\{\begin{aligned} 2x + y &= 7\\ x - 3y &= 0\end{aligned}\right."], "Which variable would you clear first?", "Your turn. Two x plus y equals seven, and x minus three y equals zero. Which variable would you clear first?", 90)

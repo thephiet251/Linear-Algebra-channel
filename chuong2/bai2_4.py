@@ -76,7 +76,7 @@ class Bai02(BaiGiai):
                       he.animate.scale(0.62).move_to([PHAI, 2.65, 0]), Create(mt.ngoac), run_time=1.2)
             self.play(LaggedStart(*[TransformFromCopy(he[i], mt.o[i][j]) for i in range(3) for j in range(4)],
                                   lag_ratio=0.08), run_time=1.8)
-            self.play(FadeIn(ten, shift=DOWN * 0.15), run_time=0.7)
+            self.play(FadeIn(ten, shift=DOWN * 0.15), FadeOut(he), run_time=0.7)  # từ đây chỉ làm trên ma trận
 
         # ---------- Cách 1 ----------
         with self.giang("Way one: go by index. Clear x₁ using row one, then clear x₂ using row two.",
@@ -187,7 +187,7 @@ class Bai02(BaiGiai):
                         "Chọn trụ thế nào? Thứ nhất, tìm số 1 hoặc −1.",
                         "How do you choose? First, look for a one, or a negative one.", nghi=0.4):
             self.play(self.tieu_de(tr("Chọn trụ thế nào?", "How to choose a pivot")),
-                      FadeOut(VGroup(mt, ten, he, self.bt, self.dem)), run_time=0.8)
+                      FadeOut(VGroup(mt, ten, self.bt, self.dem)), run_time=0.8)
             self.play(FadeIn(quy[0], shift=RIGHT * 0.3), run_time=0.7)
         with self.giang("Second, prefer a column that already has zeros. That is less work.",
                         "Thứ hai, ưu tiên cột đã có sẵn số 0, vì đỡ phải khử.", nghi=0.4):
