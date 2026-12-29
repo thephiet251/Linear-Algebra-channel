@@ -12,15 +12,17 @@ Are three vectors independent? Is v a combination of them? See the meaning in a 
 0:26 The test with numbers
 0:41 Way 1: one elimination
 1:12 Find the coefficients
-2:05 How many ways?
-2:19 Pairs are not enough
-2:36 Way 2: the determinant
-2:58 Many vectors v? Use a normal vector
-3:25 With a parameter
-3:51 No numbers at all
-4:16 Differences
-4:29 Remember
-4:48 Your turn
+1:49 Why row moves are safe
+2:28 Check, then the same for v
+2:44 How many ways?
+2:58 Pairs are not enough
+3:14 Way 2: the determinant
+3:36 Many vectors v? Use a normal vector
+4:04 With a parameter
+4:30 No numbers at all
+4:54 Differences
+5:08 Remember
+5:26 Your turn
 
 Practice: u₁ = (1, 1, 0, 2), u₂ = (0, 1, 1, 1), u₃ = (2, 1, −1, 3). Are they independent? For which m is v = (1, 3, 2, m) a combination of them? Leave your answer in the comments!
 
