@@ -79,13 +79,23 @@ class Bai2_14(Bai):
                         lambda: FadeIn(MathTex(tinh, font_size=42, color=mau).move_to([1.2, y, 0], aligned_edge=LEFT)))
             return so_hang, cu
         D = dt([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [-4.45, 0.55, 0], cot=1.15, hang=1.15, mau=(MUC, MUC, MUC))
-        dau = MaTran([["+", "-", "+"], ["-", "+", "-"], ["+", "-", "+"]], [3.2, 0.55, 0], cot=1.15, hang=1.15, vach=0, mau=(NHAT, NHAT, NHAT))
-        for h in dau.o:
-            for x in h:
-                x.set_color(LUC if x.get_tex_string() == "+" else DO)
-        self.canh("Now our three by three. The direct way: expand along the first row. ^Every position has a sign. The corner is plus, and then the signs alternate, like a chessboard. ^So the first row has plus, minus, plus.",
-                  [D, dau], Create(SurroundingRectangle(VGroup(*dau.o[0]), color=VANG, buff=0.2, stroke_width=6)), td="Way 1: expand along a row", nghi=0.6)
-        self.play(*[FadeOut(m) for m in self.mobjects if m.get_center()[0] > 0.5 and m.z_index > -10], run_time=0.5)
+        chi_so = VGroup(*[MathTex(str(k + 1), font_size=34, color=NHAT).move_to(q) for k in range(3) for q in (D.cho(0, k) + UP * 0.92, D.cho(k, 0) + LEFT * 0.95)])
+        ten_ij = VGroup(MathTex("j", font_size=36, color=TIM).move_to(D.cho(0, 2) + UP * 0.92 + RIGHT * 0.6), MathTex("i", font_size=36, color=TIM).move_to(D.cho(2, 0) + LEFT * 0.95 + DOWN * 0.6))
+        luat = VGroup(MathTex(r"i + j \text{ even: } +", font_size=52, color=LUC), MathTex(r"i + j \text{ odd: } -", font_size=52, color=DO)).arrange(RIGHT, buff=1.0).move_to([2.9, 1.95, 0])
+        o_ = [None]
+
+        def xet(j, y, tex, mau):
+            def chay():
+                t = D.tru(0, j)
+                ra = [FadeIn(t), FadeIn(MathTex(tex, font_size=48, color=mau).move_to([0.0, y, 0], aligned_edge=LEFT))] + ([FadeOut(o_[0])] if o_[0] else [])
+                o_[0] = t
+                return ra
+            return chay
+        self.canh("^Now our three by three. The direct way: expand along the first row. ^Each entry needs a sign. Add its row number i and its column number j. ^If the sum is even, the sign is plus. ^If it is odd, the sign is minus.",
+                  D, [FadeIn(chi_so), FadeIn(ten_ij)], FadeIn(luat[0]), FadeIn(luat[1]), td="Way 1: expand along a row", nghi=0.5)
+        self.canh("^The three: one plus one is two, even. Plus. ^The two: one plus two is three, odd. Minus. ^The one: one plus three is four, even. Plus.",
+                  xet(0, 0.8, r"3:\quad 1 + 1 = 2 \;\text{ even} \;\to\; +", LUC), xet(1, 0.0, r"2:\quad 1 + 2 = 3 \;\text{ odd} \;\to\; -", DO), xet(2, -0.8, r"1:\quad 1 + 3 = 4 \;\text{ even} \;\to\; +", LUC), nghi=0.8)
+        self.play(FadeOut(o_[0]), FadeOut(ten_ij), *[FadeOut(m) for m in self.mobjects if m.get_center()[0] > 0.5 and m.z_index > -10], run_time=0.5)
         so_hang, cu = khai_trien(D)
         self.canh("^Take the three. Its sign is plus. ^Cross out its row and its column. ^Four numbers are left. Take them out: they form a smaller determinant. ^Four times two, minus three times seven, is negative thirteen. Times three, that is negative thirty nine.",
                   *so_hang(0, 1.95, "+3", r"= 3\,(4\cdot2 - 3\cdot7) = -39", XANH), td="Way 1: the first submatrix", lau=1.5, nghi=0.6)
@@ -103,8 +113,8 @@ class Bai2_14(Bai):
         self.canh("^Row two minus three times row one. Five minus nine, four minus six, three minus three. ^Row three minus twice row one. Two minus six, seven minus four, two minus two. ^Only move three, so this is still the same determinant.",
                   self.khu(E, 1, "R_2-3R_1", "-4 -2 0"), self.khu(E, 2, "R_3-2R_1", "-4 3 0"), lambda: [FadeOut(E.nhan), FadeIn(chu("same determinant", 32, LUC, dam=True).move_to([-4.2, -1.75, 0]))], nghi=0.6)
         ge = gach(E, 0, 2)
-        self.canh("^Now expand along column three. The two zeros give nothing, so only the one is left. ^It sits in the top right corner, where the sign is plus. Cross out its row and its column, ^and take out the two by two. ^Negative four times three is negative twelve. Negative two times negative four is eight. ^Negative twelve minus eight is negative twenty. Same answer, with one small determinant instead of three.",
-                  [Indicate(E.o[1][2], color=DO, scale_factor=1.6), Indicate(E.o[2][2], color=DO, scale_factor=1.6)], [Create(ge), FadeIn(MathTex(r"D = +1\cdot", font_size=56).move_to([-0.3, 1.1, 0]))],
+        self.canh("^Now expand along column three. The two zeros give nothing, so only the one is left. ^It is in row one, column three. One plus three is four, even, so the sign is plus. Cross out its row and its column, ^and take out the two by two. ^Negative four times three is negative twelve. Negative two times negative four is eight. ^Negative twelve minus eight is negative twenty. Same answer, with one small determinant instead of three.",
+                  [Indicate(E.o[1][2], color=DO, scale_factor=1.6), Indicate(E.o[2][2], color=DO, scale_factor=1.6)], [Create(ge), FadeIn(MathTex(r"D = +1\cdot", font_size=56).move_to([-0.3, 1.1, 0])), FadeIn(MathTex(r"1 + 3 = 4 \;\text{ even} \;\to\; +", font_size=42, color=LUC).move_to([0.9, 2.3, 0]))],
                   lambda: trich(E, 0, 2, np.array([2.2, 1.1, 0]), cot=1.1, hang=0.95, co=56)[1], FadeIn(MathTex(r"= (-4)\cdot3 - (-2)(-4)", font_size=50).move_to([-1.2, -0.6, 0], aligned_edge=LEFT)),
                   FadeIn(MathTex(r"= -12 - 8 = -20", font_size=54, color=LUC).move_to([-1.2, -1.6, 0], aligned_edge=LEFT)), td="Way 2: one submatrix left", lau=1.5, nghi=0.9)
         self.het_hinh()
@@ -122,7 +132,7 @@ class Bai2_14(Bai):
         def ra3():
             o[0], a = trich(G, 0, 0, np.array([1.05, 0.4, 0]), cot=0.92, hang=0.95, co=52)
             return [FadeIn(MathTex(r"= +1\cdot", font_size=48).move_to([-1.45, 0.4, 0])), *a]
-        self.canh("^Cross out the first row and the first column. ^A three by three comes out, multiplied by one.", lambda: [FadeOut(G.nhan), Create(gach(G, 0, 0))], ra3, td="4×4: take out the 3×3", lau=1.5, nghi=0.6)
+        self.canh("^Row one, column one: the sum is even, so plus. Cross out the row and the column. ^A three by three comes out, multiplied by one.", lambda: [FadeOut(G.nhan), Create(gach(G, 0, 0)), FadeIn(MathTex(r"1 + 1 = 2 \;\text{ even} \;\to\; +", font_size=42, color=LUC).move_to([0.6, 2.35, 0]))], ra3, td="4×4: take out the 3×3", lau=1.5, nghi=0.6)
         self.canh("Do it again, with the one in its corner. ^Row two minus row one. ^Row three plus row one.", lambda: [FadeIn(o[0].tru(0, 0)), *self.khu(o[0], 1, "R_2-R_1", "0 1 2")()], lambda: self.khu(o[0], 2, "R_3+R_1", "0 2 0")(), nghi=0.5)
         self.canh("^Cross out again. ^Now a two by two comes out. ^One times zero, minus two times two. The determinant is negative four.",
                   lambda: [FadeOut(o[0].nhan), Create(gach(o[0], 0, 0))], lambda: [FadeIn(MathTex(r"= +1\cdot", font_size=48).move_to([3.4, 0.4, 0])), *trich(o[0], 0, 0, np.array([5.2, 0.4, 0]), cot=0.92, hang=0.95, co=52)[1]],
@@ -141,6 +151,6 @@ class Bai2_14(Bai):
         self.canh("^Then the one, with a minus. ^One minus six is negative five, so the term is plus five. ^And the two. Its sign is plus. ^One minus zero is one, times two.",
                   *gop(*so_hang(1, 0.55, "-1", r"= -1\,(1\cdot1 - 3\cdot2) = 5", DO)), *gop(*so_hang(2, -0.85, "+2", r"= 2\,(1\cdot1 - 0\cdot2) = 2", CAM)), lau=1.6)
         self.canh("^The determinant is one, so seven minus {3m|three m} is one, ^and m is two.", lambda: [*[FadeOut(m) for m in cu], FadeIn(MathTex(r"-3m + 5 + 2 = 1", font_size=54).move_to([-1.9, -2.5, 0]))], FadeIn(MathTex(r"\Rightarrow\; m = 2", font_size=54, color=LUC).move_to([2.6, -2.5, 0])), nghi=0.9)
-        self.nho([r"\text{Expand: sign} \cdot \text{entry} \cdot \det(\text{submatrix})", r"\text{Submatrix: cross out one row and one column}", r"\text{Only move 3: } R_i + kR_j \text{ keeps the determinant}", r"\text{Make zeros first, then one submatrix is left}"],
-                 "To recap. ^Each term is a sign, times an entry, times the determinant of a submatrix. ^To get the submatrix, cross out one row and one column. ^Use only move three. It keeps the determinant. ^And make zeros first, so that only one submatrix is left.")
+        self.nho([r"\text{Expand: sign} \cdot \text{entry} \cdot \det(\text{submatrix})", r"\text{Sign: } + \text{ if } i + j \text{ is even}, \; - \text{ if odd}", r"\text{Only move 3: } R_i + kR_j \text{ keeps the determinant}", r"\text{Make zeros first, then one submatrix is left}"],
+                 "To recap. ^Each term is a sign, times an entry, times the determinant of a submatrix. ^The sign is plus when i plus j is even, and minus when it is odd. ^Use only move three. It keeps the determinant. ^And make zeros first, so that only one submatrix is left.")
         self.luyen([r"\begin{vmatrix}1&2&1&3\\2&5&1&4\\1&3&2&2\\3&6&4&8\end{vmatrix}"], "Make zeros first, with move 3 only.", "Your turn, with a four by four, and no zeros to help you. Make the zeros first, and use only move three.", 90)
