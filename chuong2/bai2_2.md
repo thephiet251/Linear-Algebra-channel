@@ -18,14 +18,14 @@ The three row operations, and how to use them to bring any matrix to row echelon
 2:38 Column 2: a smaller matrix
 3:00 Column 3: skip
 3:12 REF reached
-3:25 Part 2: make the last pivot 1
-3:38 Clear above the last pivot
-4:01 Clear above the second pivot
-4:18 RREF reached
-4:35 No 1? Make one
-5:02 Mistakes to avoid
-5:30 Remember
-5:53 Your turn
+3:24 Part 2: make the last pivot 1
+3:36 Clear above the last pivot
+4:00 Clear above the second pivot
+4:16 RREF reached
+4:33 No 1? Make one
+5:00 Mistakes to avoid
+5:29 Remember
+5:52 Your turn
 
 Practice: Bring [1 2 1 4; 2 5 1 9; 1 3 1 6] to REF, then to RREF. Leave your answer in the comments!
 

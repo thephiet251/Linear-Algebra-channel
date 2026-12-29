@@ -2,22 +2,19 @@
 
 ## Title
 
-Inverse of a 3×3 matrix by row operations | Linear Algebra 2.5
+Linear systems 3: none, one, or infinitely many solutions | Linear Algebra 2.5
 
 ## Description
 
-Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why the method works, and check the answer in seconds. Then find an inverse from an equation such as A² − 3A + 2I = 0.
+Discuss the number of solutions of a 3×3 system according to m. Write the solutions when there are infinitely many, and see what changes when every right side is zero. Only elimination is needed.
 
 0:00 The problem
-0:10 Set up [A | I]
-0:32 Up: clear above the diagonal
-0:45 Why it works
-1:02 A quick check
-1:15 Faster for 2×2
-1:44 Rules for inverses
-1:56 Remember
+0:18 Eliminate
+0:47 Write the solutions
+1:09 Homogeneous systems
+1:23 Remember
 
-Practice: Find the inverse of [2 1; 5 3]. Leave your answer in the comments!
+Practice: Discuss the system x + 2y = 3, 2x + my = 6. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -25,8 +22,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, inverse matrix, row operations, gauss jordan, worked example, math animation, manim
+linear algebra, system of linear equations, parameter, number of solutions, free variable, homogeneous system, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: [3 −1; −5 2]: swap the diagonal, flip the other two signs, and divide by the determinant, which is 1.
+Practice answer: Row two minus twice row one gives (m − 4)y = 0. One solution when m ≠ 4. When m = 4 the row vanishes, so there are infinitely many.

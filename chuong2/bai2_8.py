@@ -5,50 +5,48 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.8", ten="Determinants: area first, then a fast 3×3",
-    bia=("Determinant", "of a 3×3", "one smart pivot", r"\begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"),
-    mo_ta="What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.",
-    luyen="Compute the determinant of [2 1 4; 3 2 5; 1 3 2].", dap_an="det = 2(4 − 15) − 1(6 − 5) + 4(9 − 2) = −22 − 1 + 28 = 5.",
-    the="determinant, cofactor expansion, row operations, area")
+    ma="2.8", ten="Linear systems 6: traffic flow around a block",
+    bia=("Traffic", "flow", "cars in = cars out", r"400 + x_4 = x_1"),
+    mo_ta="Four one-way streets around a block, and some of the counts are missing. Write one equation per intersection, see why one street stays free, and find everything from a single camera.",
+    luyen="Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. A camera counts x₄ = 100. Find how many leave at D, and x₁, x₂, x₃.", dap_an="500 + 100 − 200 = 400 cars leave at D. x₁ = 600, x₂ = 400, x₃ = 500.",
+    the="traffic flow, network flow, system of linear equations, free variable, application")
 
 
 class Bai2_8(Bai):
     def construct(self):
-        self.mo("Compute the determinant", [r"D = \begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"], "Before computing this determinant, let's see what a determinant measures.", 90)
-        P = Phang(goc=(2.6, -1.6), u=1.0, x=(-0.6, 4), y=(-0.6, 4))
-        u, v = P.vec(3, 0, XANH, "u"), P.vec(0, 2, DO, "v")
-        S = P.hinh_binh_hanh((3, 0), (0, 2))
-        self.canh("^Take two rows as arrows. The determinant is the area between them, with a sign. ^Here, three times two is six.",
-                  [P.hinh, S, u, v], [r"\begin{vmatrix}3&0\\0&2\end{vmatrix} = 6"], td="It measures area")
-        v2, S2 = P.vec(1.5, 2, DO, "v"), P.hinh_binh_hanh((3, 0), (1.5, 2))
-        self.canh("^Now add half of u to v. The shape leans over, but the base and height stay the same. ^So the area is still six. Adding a multiple of one row to another never changes the determinant.",
-                  [Transform(v, v2), Transform(S, S2)], (r"\begin{vmatrix}3&0\\1.5&2\end{vmatrix} = 6", LUC), lau=1.6)
-        self.canh("^Swapping two rows flips the sign. ^And multiplying one row by k multiplies the area by k.", "#Swap two rows: change the sign", r"\text{Row} \times k:\;\; \det \times k", nghi=0.7)
-        self.het_hinh()
-        self.bang(x=-6.3, rong=6.6, y=2.3)
-        D = MaTran([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [3.9, 0.7, 0], cot=1.15, hang=1.1, vach=0)
-        self.canh("Now our determinant. ^The direct way: expand along the first row. ^Each entry times the smaller determinant you get by crossing out its row and column, ^with signs plus, minus, plus.",
-                  [D, r"D ="], r"3\begin{vmatrix}4&3\\7&2\end{vmatrix} - 2\begin{vmatrix}5&3\\2&2\end{vmatrix} + 1\begin{vmatrix}5&4\\2&7\end{vmatrix}", [D.tru(0, 0), D.tru(0, 1), D.tru(0, 2)], td="Way 1: expand along a row")
-        self.canh("^Three times negative thirteen, minus two times four, plus twenty seven. ^That is negative twenty.", r"= 3(-13) - 2(4) + 1(27)", (r"= -39 - 8 + 27 = -20", LUC))
-        E = MaTran([[3, 2, 1], [5, 4, 3], [2, 7, 2]], [3.2, 0.7, 0], cot=1.15, hang=1.1, vach=0)
-        self.canh("The faster way: first make zeros, using the easiest pivot, wherever it is. ^There is a one in the corner.",
-                  [*[FadeOut(m) for m in self.mobjects if m.z_index > -10 and m is not self.td and m not in self.dong], *self.xoa(), E, E.tru(0, 2)], td="Way 2: make zeros first")
-        self.canh("^Row two minus three times row one. ^Row three minus twice row one. ^The determinant has not changed, and column three is almost all zeros.",
-                  self.khu(E, 1, "R_2-3R_1", "-4 -2 0"), self.khu(E, 2, "R_3-2R_1", "-4 3 0"), "#Same determinant, more zeros")
-        self.canh("^Expand along column three. Only one term survives. ^The corner sign is plus. ^Negative twelve minus eight is negative twenty.",
-                  r"D = +1\cdot\begin{vmatrix}-4&-2\\-4&3\end{vmatrix}", FadeIn(MathTex(r"\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}", font_size=40, color=NHAT).move_to([3.2, -2.5, 0])),
-                  (r"= -12 - 8 = -20", LUC), nghi=0.9)
-        self.het_hinh()
-        G = MaTran([r.split() for r in "1 2 0 1;2 5 1 1;3 7 2 4;1 1 1 2".split(";")], [-3.6, 0.2, 0], cot=1.1, hang=1.0, vach=0)
-        self.canh("For a four by four, making zeros first is the only sensible way. ^Use the one in the corner. ^Row two minus twice row one. ^Row three minus three times row one. ^Row four minus row one.",
-                  [G, G.tru(0, 0)], self.khu(G, 1, "R_2-2R_1", "0 1 1 -1"), self.khu(G, 2, "R_3-3R_1", "0 1 2 1"), self.khu(G, 3, "R_4-R_1", "0 -1 1 1"), td="A 4×4 determinant")
-        self.bang(x=1.3, rong=5.2, y=1.7)
-        self.canh("Again, with the next one. ^Row three minus row two, ^and row four plus row two. ^Only a two by two is left: zero minus four. ^The determinant is negative four.",
-                  self.khu(G, 2, "R_3-R_2", "0 0 1 2"), self.khu(G, 3, "R_4+R_2", "0 0 2 0"), lambda: [FadeOut(G.nhan), Create(SurroundingRectangle(VGroup(G.o[2][2], G.o[2][3], G.o[3][2], G.o[3][3]), color=LUC, buff=0.18, stroke_width=4)), r"\det = 1\cdot1\cdot\begin{vmatrix}1&2\\2&0\end{vmatrix}"], (r"= 0 - 4 = -4", LUC), nghi=0.8)
-        self.het_hinh()
-        self.bang_rong()
-        self.canh("Last type: find m, when the determinant is given. ^Expand along the row that contains m. Then m appears only once. ^m times negative three, ^minus one times negative five, ^plus two times one. ^That must be one, so m is two.",
-                  r"\begin{vmatrix}m&1&2\\1&0&3\\2&1&1\end{vmatrix} = 1", (r"m(-3)", XANH), (r"-\,1\,(-5)", DO), lambda: [*[FadeOut(d) for d in self.dong[-2:]], self.dong.pop() and self.dong.pop() and None, r"-3m + 5 + 2 = 1"], (r"m = 2", LUC), td="Find m", nghi=0.9)
-        self.nho([r"\text{Row} + k\cdot\text{another row}: \det \text{ unchanged}", r"\text{Make zeros first, with the easiest pivot}", r"\text{Expand along the line with the most zeros}"],
-                 "To recap. ^Adding a multiple of another row changes nothing. ^So make zeros first, with the easiest pivot. ^Then expand along the line with the most zeros.")
-        self.luyen([r"\begin{vmatrix}2&1&4\\3&2&5\\1&3&2\end{vmatrix}"], "Which pivot makes it easy?", "Your turn. Compute this determinant. Which pivot makes it easy?", 90)
+        x0, x1, y0, y1 = 2.3, 5.0, -1.9, 0.8
+        goc = dict(A=(x0, y1), B=(x1, y1), C=(x1, y0), D=(x0, y0))
+        mt_ = lambda a, b, m, day=7: Arrow([*a, 0], [*b, 0], buff=0.3, color=m, stroke_width=day, tip_length=0.24, max_stroke_width_to_length_ratio=99)
+        nut = VGroup(*[VGroup(Circle(0.3, color=MUC, stroke_width=4, fill_color=GIAY, fill_opacity=1), MathTex(k, font_size=34)).move_to([*v, 0]) for k, v in goc.items()])
+        pho = VGroup(mt_(goc["A"], goc["B"], XANH), mt_(goc["B"], goc["C"], XANH), mt_(goc["C"], goc["D"], XANH), mt_(goc["D"], goc["A"], CAM))
+        cho_ten = ([3.65, 1.15, 0], [5.4, -0.55, 0], [3.65, -2.25, 0], [1.9, -0.55, 0])
+        ten = VGroup(*[MathTex(f"x_{k + 1}", font_size=40, color=CAM if k == 3 else XANH).move_to(cho_ten[k]) for k in range(4)])
+        ngoai = VGroup(mt_((x0, 2.4), goc["A"], LUC), mt_(goc["B"], (x1, 2.4), DO), mt_((6.7, y0), goc["C"], LUC), mt_(goc["D"], (0.6, y0), DO),
+                       MathTex("400", font_size=36, color=LUC).move_to([x0 - 0.5, 1.75, 0]), MathTex("300", font_size=36, color=DO).move_to([x1 + 0.5, 1.75, 0]),
+                       MathTex("200", font_size=36, color=LUC).move_to([6.0, y0 + 0.35, 0]), MathTex("300", font_size=36, color=DO).move_to([1.3, y0 + 0.35, 0]))
+        hinh = VGroup(pho, nut, ten, ngoai)
+        self.moc.append((0, "The problem"))
+        self.canh("^Four one way streets around a block. The numbers are cars per hour going in and out. How many cars are on each side of the block?", [hinh, "#Cars per hour", "#Find x₁, x₂, x₃, x₄."], td="Find the traffic on every street")
+        self.canh("Check one thing first. ^Everything that enters must leave. Four hundred plus two hundred is six hundred. Three hundred plus three hundred is six hundred. Good. ^If these two were different, there would be no solution at all.",
+                  [(r"~\text{in:}\;\; 400 + 200 = 600", LUC), (r"\text{out:}\;\; 300 + 300 = 600\ \checkmark", DO)], None, td="Total in = total out")
+        o = lambda k: Circle(0.42, color=VANG, stroke_width=8).move_to([*goc[k], 0])
+        vong = [o(k) for k in "ABCD"]
+        self.canh("Now one equation for each intersection: cars in equals cars out. ^At A, four hundred and {x₄|x four} come in, and {x₁|x one} goes out. ^At B, {x₁|x one} comes in. Three hundred and {x₂|x two} go out. ^At C, {x₂|x two} and two hundred come in, and {x₃|x three} goes out. ^At D, {x₃|x three} comes in. Three hundred and {x₄|x four} go out.",
+                  [(r"~\text{A:}\;\; 400 + x_4 = x_1"), Create(vong[0])], [r"\text{B:}\;\; x_1 = 300 + x_2", ReplacementTransform(vong[0], vong[1])], [r"\text{C:}\;\; x_2 + 200 = x_3", ReplacementTransform(vong[1], vong[2])],
+                  [r"\text{D:}\;\; x_3 = 300 + x_4", ReplacementTransform(vong[2], vong[3])], td="One equation per intersection", nghi=0.7)
+        self.canh("^Four equations and four unknowns. But they are not independent: the last one follows from the other three, because the totals agree. ^So one street stays free. Choose {x₄|x four}, and call it t.",
+                  FadeOut(vong[3]), (r"x_4 = t", CAM), td="One street stays free")
+        self.canh("No matrix needed. Just drive around the block. ^{x₁|x one} is t plus four hundred. ^Three hundred leave at B, so {x₂|x two} is t plus one hundred. ^Two hundred join at C, so {x₃|x three} is t plus three hundred. ^At D, three hundred leave, and we are back to t. It fits.",
+                  (r"~x_1 = t + 400", XANH), (r"x_2 = t + 100", XANH), (r"x_3 = t + 300", XANH), (r"x_4 = t\ \checkmark", CAM), td="Drive around the block")
+        nhan = list(ten)
+
+        def doi(k, v, m):
+            cu, nhan[k] = nhan[k], MathTex(v, font_size=40, color=m).move_to(cho_ten[k])
+            return ReplacementTransform(cu, nhan[k])
+        self.canh("So one camera is enough. ^Suppose it counts one hundred fifty cars on {x₄|x four}. ^Then all the others follow: five hundred fifty, two hundred fifty, and four hundred fifty.",
+                  [r"t = 150:", doi(3, "150", CAM)], [(r"x = (550,\,250,\,450,\,150)", LUC), doi(0, "550", LUC), doi(1, "250", LUC), doi(2, "450", LUC)], td="One camera is enough", nghi=0.8)
+        self.canh("And the streets are one way, so no number may be negative. ^The smallest possible t is zero. ^That is what happens when the street from D to A is closed: four hundred, one hundred, three hundred.",
+                  r"~\text{One way:}\;\; t \ge 0", lambda: [(r"t = 0:\;\; x = (400,\,100,\,300,\,0)", LUC), doi(0, "400", LUC), doi(1, "100", LUC), doi(2, "300", LUC), doi(3, "0", NHAT), pho[3].animate.set_opacity(0.2)], td="Close one street", nghi=0.9)
+        self.nho([r"\text{Total in} = \text{total out, or no solution}", r"\text{Each intersection: cars in} = \text{cars out}", r"\text{A closed block leaves one street free}"],
+                 "To recap. ^First, compare the total in and the total out. ^Then write one equation for each intersection. ^And around a closed block, one street stays free, so you need one more count.")
+        self.luyen([r"\text{A: } +500 \quad \text{B: } -200 \quad \text{C: } +100 \quad \text{D: } -\,?", r"x_4 = 100"], "How many cars leave at D? Find the other three streets.", "Your turn. Same block, new numbers, and the camera counts one hundred. How many cars leave at D? And find the other three streets.", 64)

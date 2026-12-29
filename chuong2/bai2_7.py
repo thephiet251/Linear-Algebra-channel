@@ -5,44 +5,44 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.7", ten="Leslie matrix: predict a population",
-    bia=("Leslie", "matrix", "three years ahead", r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0")),
-    mo_ta="Read a Leslie matrix, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.",
-    luyen="With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years.", dap_an="x₁ = (80, 5), x₂ = (20, 40), so the total is 60.",
-    the="leslie matrix, population model, application")
+    ma="2.7", ten="Linear systems 5: currents in a two-loop circuit",
+    bia=("Circuit", "currents", "three equations", r"I_1 = I_2 + I_3"),
+    mo_ta="Use Kirchhoff's laws to turn a two-loop circuit into a linear system, solve it, and check the answer with equivalent resistance.",
+    luyen="Same circuit, but with a 20 V battery. What are the currents?", dap_an="Everything doubles: I₁ = 6, I₂ = 4, I₃ = 2 amps.",
+    the="kirchhoff laws, electric circuit, system of linear equations, application")
 
 
 class Bai2_7(Bai):
     def construct(self):
-        self.mo("How many females after 3 years?", [r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0") + r",\quad x_0 = " + cot(100, 60, 40)],
-                "A population has three age groups. This matrix says how it changes each year. How many females are there after three years?", 76)
-        M = MaTran([["0", "2", "3"], ["0.5", "0", "0"], ["0", "0.4", "0"]], [-3.9, 0.7, 0], cot=1.25, hang=1.1, vach=0, mau=(MUC, MUC, MUC))
-        self.bang(y=-1.4)
-        hinh = RoundedRectangle(corner_radius=0.15, width=3.7, height=0.95, stroke_width=0, fill_color="#BFD3F7", fill_opacity=1).move_to(M.cho(0, 1)).set_z_index(-1)
-        self.canh("^Read it by rows. ^The top row is births: each female in group two has two daughters a year, and each in group three has three. ^Below the diagonal is survival: half of group one reaches group two, ^and forty percent of group two reaches group three.",
-                  M, [hinh, "#Top row: births"], [M.tru(1, 0), "#Below the diagonal: survival"], M.tru(2, 1), td="Read the matrix")
-        nam = [(100, 60, 40), (240, 50, 24), (172, 120, 20), (300, 86, 48)]
-        t = ValueTracker(0)
-        gt = lambda k: np.interp(t.get_value(), range(4), [n[k] for n in nam])
-        day, cao, xs, mau = -2.6, 0.0145, (2.2, 4.0, 5.8), (XANH, DO, CAM)
-        hv = [always_redraw(lambda k=k: Rectangle(width=1.15, height=gt(k) * cao, stroke_width=0, fill_color=mau[k], fill_opacity=0.85).move_to([xs[k], day, 0], aligned_edge=DOWN)) for k in range(3)]
-        so = [always_redraw(lambda k=k: MathTex(f"{gt(k):.0f}", font_size=40, color=mau[k]).move_to([xs[k], day + gt(k) * cao + 0.28, 0])) for k in range(3)]
-        ten = VGroup(Line([1.4, day, 0], [6.6, day, 0], color=NHAT, stroke_width=3), *[chu(f"Group {k + 1}", 26, mau[k]).move_to([xs[k], day - 0.33, 0]) for k in range(3)])
-        nh = [chu(f"Year {k}", 32, NHAT).move_to([4, 2.9, 0]) for k in range(4)]
-        self.canh("^Start with one hundred, sixty, and forty.", [*[FadeIn(x) for x in hv + so], ten, nh[0], *self.xoa()], td="Year by year")
-        B = lambda k: [t.animate.set_value(k), FadeOut(nh[k - 1]), FadeIn(nh[k])]
-        self.canh("Year one. ^Births: two times sixty, plus three times forty, is two hundred forty. ^Half of one hundred is fifty. ^Forty percent of sixty is twenty four.",
-                  [r"2\cdot60 + 3\cdot40 = 240", *B(1)], r"0.5\cdot100 = 50", r"0.4\cdot60 = 24")
-        self.canh("Year two, the same way. ^One hundred seventy two, one hundred twenty, and twenty.",
-                  [r"~2\cdot50 + 3\cdot24 = 172", r"0.5\cdot240 = 120", r"0.4\cdot50 = 20", *B(2)])
-        self.canh("Year three. ^Three hundred, eighty six, and forty eight. ^The total is four hundred thirty four.",
-                  [r"~2\cdot120 + 3\cdot20 = 300", r"0.5\cdot172 = 86", r"0.4\cdot120 = 48", *B(3)], (r"300 + 86 + 48 = 434", LUC))
-        self.canh("One tip. The answer is L cubed times {x₀|x zero}. ^But don't compute L cubed. ^Multiply the vector three times: that is twenty seven products, instead of sixty three.",
-                  r"~x_3 = L^3x_0", (r"x_3 = L\,(L\,(L\,x_0))", LUC), td="Faster: keep it a vector", nghi=0.9)
-        self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 58, 0.32)
-        self.canh("One more question: go back a year. ^Suppose this is the population now. What was it last year? ^You don't need the inverse of L. Start with the survival rows. ^Half of group one is fifty, so group one had one hundred. ^Forty percent of group two is twenty four, so group two had sixty. ^Then the births give group three: forty.",
-                  r"L\,x = " + cot(240, 50, 24) + r",\qquad x = " + cot("a", "b", "c") + r"= \;?", None, (r"0.5a = 50 \;\Rightarrow\; a = 100", XANH), (r"0.4b = 24 \;\Rightarrow\; b = 60", DO), (r"2\cdot60 + 3c = 240 \;\Rightarrow\; c = 40", CAM), td="Go back one year", nghi=0.9)
-        self.nho([r"\text{First row: daughters per female}", r"\text{Below the diagonal: survival rates}", r"\text{Multiply the vector, not the matrix}", r"\text{Going back: start with the survival rows}"],
-                 "To recap. ^The first row holds the births. ^Below the diagonal are the survival rates. ^Multiply the vector, not the matrix. ^And to go back, start with the survival rows.")
-        self.luyen([r"L = " + mt("0 4; 0.5 0") + r",\quad x_0 = " + cot(10, 20)], "What is the total after 2 years?", "Your turn. What is the total population after two years?", 80)
+        x0, x1, x2, y0, y1 = 0.9, 3.6, 6.1, -1.9, 1.6
+        L = lambda a, b: Line([*a, 0], [*b, 0], color=MUC, stroke_width=5)
+        day = VGroup(L((x0, y0), (x2, y0)), L((x0, y1), (x2, y1)), L((x0, y0), (x0, y1)), L((x1, y0), (x1, y1)), L((x2, y0), (x2, y1)))
+
+        def dt(x, y, t, ngang=True, m=MUC):
+            r = Rectangle(width=1.0 if ngang else 0.42, height=0.42 if ngang else 1.0, color=m, stroke_width=4, fill_color=GIAY, fill_opacity=1).move_to([x, y, 0])
+            n = MathTex(t, font_size=34, color=m)
+            return VGroup(r, n.next_to(r, UP if ngang else RIGHT, 0.14))
+        pin = VGroup(Rectangle(width=0.7, height=0.26, stroke_width=0, fill_color=GIAY, fill_opacity=1).move_to([x0, -0.15, 0]), L((x0 - 0.42, -0.02), (x0 + 0.42, -0.02)), L((x0 - 0.22, -0.28), (x0 + 0.22, -0.28)),
+                     MathTex(r"10\text{ V}", font_size=34).move_to([x0 + 0.72, 0.28, 0]))
+        mach = VGroup(day, pin, dt(2.2, y1, r"2\,\Omega", m=XANH), dt(x2, -0.15, r"2\,\Omega", False, DO), dt(x1, -0.15, r"4\,\Omega", False, CAM))
+        self.play(FadeIn(mach.copy().shift(LEFT * 3.5 + DOWN * 0.3), run_time=0.01))
+        giua = self.mobjects[-1]
+        self.moc.append((0, "The problem"))
+        self.canh("One battery, three resistors. What is the current through each resistor? Kirchhoff's laws turn the picture into a linear system.", td="Find the three currents")
+        mui = lambda a, b, t, m, h: VGroup(Arrow([*a, 0], [*b, 0], buff=0, color=m, stroke_width=7, tip_length=0.2), MathTex(t, font_size=36, color=m).move_to([*h, 0]))
+        i1, i2, i3 = mui((2.85, y1), (3.4, y1), "I_1", XANH, (3.15, y1 + 0.38)), mui((4.5, y1), (5.05, y1), "I_2", DO, (4.8, y1 + 0.38)), mui((x1, 1.35), (x1, 0.8), "I_3", CAM, (x1 - 0.42, 1.05))
+        self.canh("^Name the currents and choose a direction for each. If a guess is wrong, the answer simply comes out negative.", [FadeOut(giua), mach, i1, i2, i3], td="Name the currents")
+        self.canh("^First law: at a node, what flows in must flow out. ^So {I₁|I one} equals {I₂|I two} plus {I₃|I three}.",
+                  FadeIn(Dot([x1, y1, 0], radius=0.13, color=LUC)), r"I_1 = I_2 + I_3", td="Kirchhoff's two laws")
+        v1 = Arc(0.55, PI * 0.9, -1.6 * PI, arc_center=[2.35, -0.7, 0], color=XANH, stroke_width=5).add_tip(tip_length=0.2, tip_width=0.2)
+        v2 = Arc(0.4, PI * 0.9, -1.6 * PI, arc_center=[4.95, -1.0, 0], color=DO, stroke_width=5).add_tip(tip_length=0.2, tip_width=0.2)
+        self.canh("Second law: around a loop, the voltages balance. ^Left loop: {2I₁|two I one} plus {4I₃|four I three} equals ten. ^Right loop: {2I₂|two I two} minus {4I₃|four I three} is zero, because we go through the middle resistor backwards.",
+                  [Create(v1), (r"2I_1 + 4I_3 = 10", XANH)], [Create(v2), (r"2I_2 - 4I_3 = 0", DO)])
+        self.canh("^Now solve, and take the easy one first. ^The last equation says {I₂|I two} is twice {I₃|I three}. ^So {I₁|I one} is three times {I₃|I three}. ^Then six {I₃|I three}, plus four {I₃|I three}, is ten.",
+                  None, r"I_2 = 2I_3", r"I_1 = 3I_3", r"6I_3 + 4I_3 = 10", td="Solve, easiest first")
+        self.canh("^{I₃|I three} is one, {I₂|I two} is two, and {I₁|I one} is three amps.", (r"I_3 = 1,\;\; I_2 = 2,\;\; I_1 = 3", LUC), nghi=0.8)
+        self.canh("With a single battery you can check it fast. ^Two and four ohms in parallel make four thirds. ^Add two in series: ten thirds. ^Ten volts over ten thirds is three amps. It matches.",
+                  r"~\frac{2\cdot4}{2+4} = \tfrac43\ \Omega", r"2 + \tfrac43 = \tfrac{10}{3}\ \Omega", (r"I_1 = 10 : \tfrac{10}{3} = 3 \text{ A}\ \checkmark", LUC), td="Check: equivalent resistance", nghi=0.8)
+        self.nho([r"\text{Node: current in} = \text{current out}", r"\text{Loop: sum of } RI = \text{battery voltage}", r"\text{Against your direction: minus sign}"],
+                 "To recap. ^At a node, current in equals current out. ^Around a loop, the voltage drops add up to the battery. ^And going against a current gives a minus sign.")
+        self.luyen([r"10 \text{ V} \;\longrightarrow\; 20 \text{ V}"], "What are the three currents now?", "Your turn. Change the battery to twenty volts. What are the currents now? You can answer without solving again.", 90)

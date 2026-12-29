@@ -2,27 +2,31 @@
 
 ## Title
 
-Rank of a matrix, with and without a parameter | Linear Algebra 2.4
+Linear systems 2: a 3×3 system without fractions | Linear Algebra 2.4
 
 ## Description
 
-Find the rank by row reduction, then find every m that makes the rank equal to 2, and discuss a matrix with m in several places.
+One 3×3 system, solved twice. Way 1 follows the textbook order and writes nine fractions. Way 2 picks the easiest pivot and needs none.
 
-0:00 The problem
-0:22 With a parameter
-0:46 m in every row
-1:19 Remember
+0:00 One system, solved twice
+0:14 Way 1: by increasing index
+1:10 Way 2: pick the easiest pivot
+2:10 How to choose a pivot
 
-Practice: Find m so that [1 2; 3 m] has rank 1. Leave your answer in the comments!
+Practice:
+2x₁ + 5x₂ + 3x₃ = 9
+3x₁ + x₂ + 2x₃ = 3
+5x₁ + 2x₂ + 4x₃ = 5
+Which pivot would you pick first? Tell me in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
-#linearalgebra #math
+#linearalgebra #gaussianelimination #math
 
 ## Tags
 
-linear algebra, rank of a matrix, row reduction, echelon form, parameter, worked example, math animation, manim
+linear algebra, gaussian elimination, pivot, 3x3 system, augmented matrix, row operations, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Row two must be three times row one, so m = 6.
+Practice answer: x₁ = 1, x₂ = 2, x₃ = −1. The easiest pivot is the 1 in row two, under x₂. Row three minus twice row two gives −x₁ = −1 right away.

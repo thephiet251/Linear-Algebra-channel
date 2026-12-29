@@ -5,36 +5,48 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.12", ten="Systems with a parameter: none, one, or infinitely many?",
-    bia=("Systems with", "a parameter", "none, one, infinitely many", r"0 = m - 2 \;?"),
-    mo_ta="Discuss the number of solutions of a 3×3 system according to m. Write the solutions when there are infinitely many, and use a determinant when the question is only about a unique or a nonzero solution.",
-    luyen="Discuss the system x + 2y = 3, 2x + my = 6.", dap_an="det = m − 4. One solution when m ≠ 4. When m = 4 the equations are the same, so there are infinitely many.",
-    the="system of linear equations, parameter, number of solutions, Rouché–Capelli theorem")
+    ma="2.12", ten="Markov chains: where do the customers end up?",
+    bia=("Markov", "steady state", "inflow = outflow", r"M = " + mt("0.8 0.1; 0.2 0.9")),
+    mo_ta="Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.",
+    luyen="Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state?", dap_an="0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.",
+    the="markov chain, transition matrix, steady state, application")
 
 
 class Bai2_12(Bai):
     def construct(self):
-        self.mo("How many solutions, depending on m?", [r"\left\{\begin{aligned} x + y + z &= 2\\ x + 2y + 3z &= 5\\ 2x + 3y + m^2z &= m + 5\end{aligned}\right."],
-                "How many solutions does this system have? It depends on m. Let's find every case.", 76)
-        hp = lambda x, ds, t: VGroup(Square(2.7, color=NHAT, stroke_width=2), *[Line(*[np.array([*q, 0]) for q in d], color=c, stroke_width=6) for d, c in ds], chu(t, 28).move_to([0, -1.75, 0])).shift([x, 0.3, 0])
-        h = [hp(-4.4, (([(-1.2, -0.9), (1.2, 0.9)], XANH), ([(-1.2, 0.8), (1.2, -0.8)], DO)), "One solution"), hp(0, (([(-1.2, -0.9), (1.2, 0.3)], XANH), ([(-1.2, -0.1), (1.2, 1.1)], DO)), "No solution"),
-             hp(4.4, (([(-1.2, -0.6), (1.2, 0.6)], XANH), ([(-1.2, -0.63), (1.2, 0.57)], DO)), "Infinitely many")]
-        self.canh("Only three things can happen. In two dimensions, you can see them. ^Lines that cross: one solution. ^Parallel lines: none. ^The same line twice: infinitely many.", *h, td="Three possibilities")
-        M = MaTran([r.split() for r in "1 1 1 2;1 2 3 5;2 3 m^2 m+5".split(";")], [-3.3, 0.6, 0], cot=1.6, hang=1.05, co=54)
-        self.canh("^Now eliminate. ^Row two minus row one, ^and row three minus twice row one.", [*self.ra_hinh(*h), M], self.khu(M, 1, "R_2-R_1", "0 1 2 3"), self.khu(M, 2, "R_3-2R_1", "0 1 m^2-2 m+1"), td="Eliminate")
-        self.canh("^Then row three minus row two. Everything depends on the last row.", self.khu(M, 2, "R_3-R_2", "0 0 m^2-4 m-2"))
-        self.bang(x=1.7, rong=4.9, y=1.75, co=46)
-        self.canh("^If {m²|m squared} is not four, there is a pivot in every column, so exactly one solution. ^If m is two, the last row says zero equals zero: infinitely many. ^If m is negative two, it says zero equals negative four. Impossible.",
-                  lambda: [FadeOut(M.nhan), r"m \neq \pm2:\;\text{ one solution}"], (r"m = 2:\; 0 = 0,\text{ infinitely many}", LUC), (r"m = -2:\; 0 = -4,\text{ none}", DO))
+        self.mo("Two coffee shops, 12,000 customers", [r"\text{Each month } 20\% \text{ of A's customers move to B,}", r"\text{and } 10\% \text{ of B's customers move to A.}"],
+                "Two coffee shops share twelve thousand customers. Every month, twenty percent of A's customers switch to B, and ten percent of B's switch to A. Where does this settle?", 58)
+        day, cao = -2.6, 0.42
+        a = ValueTracker(9)
+        cot_ = lambda x, v, m: Rectangle(width=1.5, height=max(v * cao, 0.02), stroke_width=0, fill_color=m, fill_opacity=0.85).move_to([x, day, 0], aligned_edge=DOWN)
+        so = lambda x, v, m: MathTex(f"{v:.2f}", font_size=40, color=m).move_to([x, day + v * cao + 0.3, 0])
+        A, B = always_redraw(lambda: cot_(2.6, a.get_value(), XANH)), always_redraw(lambda: cot_(5.2, 12 - a.get_value(), DO))
+        sA, sB = always_redraw(lambda: so(2.6, a.get_value(), XANH)), always_redraw(lambda: so(5.2, 12 - a.get_value(), DO))
+        ten = VGroup(chu("Shop A", 28, XANH).move_to([2.6, day - 0.35, 0]), chu("Shop B", 28, DO).move_to([5.2, day - 0.35, 0]), Line([1.5, day, 0], [6.3, day, 0], color=NHAT, stroke_width=3))
+        thang = [chu(f"Month {k}", 30, NHAT).move_to([3.9, 2.75, 0]) for k in range(5)]
+        self.canh("^Say A starts with nine thousand, and B with three. ^A keeps eighty percent, and gains ten percent of B. ^In matrix form, each column says where one shop's customers go.",
+                  [FadeIn(A), FadeIn(B), FadeIn(sA), FadeIn(sB), ten, thang[0]], [r"a' = 0.8a + 0.1b", r"b' = 0.2a + 0.9b"], (r"M = " + mt("0.8 0.1; 0.2 0.9"), XANH), td="The Markov matrix")
+        gt = [9]
+        for _ in range(4):
+            gt.append(0.8 * gt[-1] + 0.1 * (12 - gt[-1]))
+        buoc = [lambda k=k: [a.animate.set_value(gt[k]), FadeOut(thang[k - 1]), FadeIn(thang[k])] for k in range(1, 5)]
+        self.canh("Multiply by M once for each month. ^A drops to seven and a half. ^Then further. ^And further. ^But each step is smaller. The numbers are settling.", *buoc, td="Month by month")
+        self.canh("At the steady state, one more month changes nothing. ^So M x equals x. ^Move everything to one side, and solve.",
+                  r"~Mx = x", [r"(M - I)x = 0", r"\left\{\begin{aligned}-0.2a + 0.1b &= 0\\ 0.2a - 0.1b &= 0\end{aligned}\right.", ], td="Way 1: solve Mx = x")
+        self.canh("^Both rows say the same thing: b is twice a. ^Together with the total of twelve, A has four thousand customers, and B has eight.",
+                  r"b = 2a,\quad a + b = 12", [(r"a = 4,\quad b = 8", LUC), a.animate.set_value(4), FadeOut(thang[4])])
+        m1 = Arrow([3.45, 0.55, 0], [4.35, 0.55, 0], buff=0, color=XANH, stroke_width=7)
+        m2 = Arrow([4.35, -0.35, 0], [3.45, -0.35, 0], buff=0, color=DO, stroke_width=7)
+        self.canh("The faster way uses no matrix at all. ^When nothing changes, the flow from A to B ^must balance the flow from B to A. ^One equation, and b is twice a.",
+                  [*self.xoa(), m1, MathTex("0.2a", font_size=34, color=XANH).next_to(m1, UP, 0.08)], [m2, MathTex("0.1b", font_size=34, color=DO).next_to(m2, DOWN, 0.08), r"\text{out of A} = \text{into A}"],
+                  [r"0.2a = 0.1b", (r"b = 2a \;\Rightarrow\; a = 4,\; b = 8", LUC)], td="Way 2: balance the flow")
+        self.canh("^And notice: the starting numbers did not matter. Only the total did.", "#Any starting split settles here.", nghi=0.9)
         self.het_hinh()
-        self.bang(x=-6.3, rong=12.4, y=2.2)
-        self.canh("When there are infinitely many, write them down. ^For m equal to two, these two rows are left. ^z has no pivot, so it is free. Call it t. ^Row two gives y: three minus {2t|two t}. ^Row one gives x: two minus y minus z, which is t minus one.",
-                  r"m = 2:\quad x + y + z = 2,\qquad y + 2z = 3", (r"z = t", CAM), r"y = 3 - 2t", (r"x = 2 - (3 - 2t) - t = t - 1", XANH), td="Write the solutions")
-        self.canh("^So here is every solution, one for each t.", (r"(x,y,z) = (t-1,\; 3-2t,\; t)", LUC), nghi=0.9)
-        self.canh("Many questions ask only for a unique solution. ^Then one determinant is enough. It must not be zero, whatever is on the right. ^Here it is {m²|m squared} minus four, so m is neither two nor negative two.",
-                  r"~\text{Unique solution} \iff \det \neq 0", [r"\begin{vmatrix}1&1&1\\1&2&3\\2&3&m^2\end{vmatrix} = m^2 - 4", (r"m \neq \pm2", LUC)], td="Only asked for a unique solution?", nghi=0.8)
-        self.canh("And if every right side is zero? ^Then all zeros is always a solution. ^There are others exactly when the determinant is zero. ^Here, when m is two or negative two.",
-                  r"~\text{Right side } 0:\;\; x = y = z = 0 \text{ always works}", (r"\text{Nonzero solutions} \iff \det = 0", CAM), (r"m = \pm2", LUC), td="Homogeneous systems", nghi=0.8)
-        self.nho([r"r(A) < r(A|b):\; \text{no solution}", r"r(A) = r(A|b) = n:\; \text{one solution}", r"r(A) = r(A|b) < n:\; \text{infinitely many}"],
-                 "To recap, in terms of rank. ^If the extra column raises the rank, there is no solution. ^If the ranks agree and equal the number of unknowns, there is one. ^If they agree but are smaller, there are infinitely many.")
-        self.luyen([r"\left\{\begin{aligned} x + 2y &= 3\\ 2x + my &= 6\end{aligned}\right."], "Discuss the number of solutions.", "Your turn. Discuss the number of solutions, depending on m.", 90)
+        self.bang(-6.3, 12.4, 2.3, 50, 0.24)
+        self.canh("With three shops, the same idea works. ^Here is the matrix, for the same twelve thousand customers. ^Look at C. It loses half of c, and gains ten percent of {a|eigh} and of b. ^But a plus b is twelve minus c. So c is two.",
+                  r"M = " + mt("0.7 0.1 0.3; 0.2 0.8 0.2; 0.1 0.1 0.5") + r",\qquad a + b + c = 12", (r"\text{C:}\;\; 0.5c = 0.1a + 0.1b", CAM), (r"0.5c = 0.1(12 - c) \;\Rightarrow\; c = 2", CAM), td="Three shops")
+        self.canh("^Now A. It loses thirty percent, and gains ten percent of b and thirty percent of c. ^Replace b by ten minus a, and a is four. ^So b is six.",
+                  (r"\text{A:}\;\; 0.3a = 0.1b + 0.3c", XANH), (r"0.3a = 0.1(10 - a) + 0.6 \;\Rightarrow\; a = 4", XANH), (r"(a,b,c) = (4,\,6,\,2)", LUC), nghi=0.9)
+        self.nho([r"\text{Each column of } M \text{ adds up to } 1", r"\text{After } n \text{ steps: } M^n x_0", r"\text{Steady state: } Mx = x, \text{ or inflow} = \text{outflow}"],
+                 "To recap. ^Each column of a Markov matrix adds up to one. ^After n steps, multiply by M to the n. ^And at the steady state, inflow equals outflow.")
+        self.luyen([r"\text{A} \to \text{B}: 30\% \qquad \text{B} \to \text{A}: 10\%", r"\text{Total: } 800"], "Find the steady state.", "Your turn. Thirty percent move from A to B, ten percent from B to A, and there are eight hundred customers. Find the steady state.", 64)

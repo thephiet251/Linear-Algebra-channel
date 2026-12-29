@@ -2,22 +2,18 @@
 
 ## Title
 
-Markov chains: where do the customers end up? | Linear Algebra 2.6
+Linear systems 4: two receipts, three unknown prices | Linear Algebra 2.6
 
 ## Description
 
-Two coffee shops trade customers every month. Build the Markov matrix, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.
+Two receipts and three unknown prices. The prices cannot be found, but the total of a third order can. Here is why, and how to test it.
 
 0:00 The problem
-0:11 The Markov matrix
-0:24 Month by month
-0:34 Way 1: solve Mx = x
-0:52 Way 2: balance the flow
-1:10 Three shops
-1:39 Remember
-1:52 Your turn
+0:27 Combine the receipts
+0:59 When does it work?
+1:15 Remember
 
-Practice: Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state? Leave your answer in the comments!
+Practice: With the same receipts, how much are 5 coffees, 3 teas and 4 cakes? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -25,8 +21,8 @@ Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
 ## Tags
 
-linear algebra, markov chain, transition matrix, steady state, application, worked example, math animation, manim
+linear algebra, system of linear equations, linear combination, word problem, application, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.
+Practice answer: That is receipt 1 plus receipt 2: 19 + 17 = 36 dollars.

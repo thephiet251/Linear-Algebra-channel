@@ -83,7 +83,7 @@ class Bai2_2(Bai):
         self.canh("Column three. ^In the last row there is a zero. So there is no pivot here. That is allowed: just move on to the next column. ^In column four, the last pivot is two.",
                   lambda: [FadeOut(A.nhan), FadeOut(khung), "~#No pivot in column 3: skip it"], FadeIn(p3), td="Column 3: skip")
         bac = VMobject().set_points_as_corners([A.cho(0, 0) + [-0.5, -0.52, 0], A.cho(0, 0) + [0.55, -0.52, 0], A.cho(1, 0) + [0.55, -0.52, 0], A.cho(1, 2) + [0.55, -0.52, 0], A.cho(2, 2) + [0.55, -0.52, 0], A.cho(2, 3) + [0.5, -0.52, 0]]).set_stroke(LUC, 6)
-        self.canh("^Follow the staircase. Each pivot is to the right of the one above. ^This is row echelon form. If the question asks only for echelon form, or for the rank, you can stop here.",
+        self.canh("^Follow the staircase. Each pivot is to the right of the one above. ^This is row echelon form. If the question asks only for echelon form, you can stop here.",
                   Create(bac), ("#Row echelon form (REF)", LUC), td="REF reached", nghi=0.9)
 
         # ----- Đi lên: RREF -----

@@ -5,44 +5,42 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.15", ten="Find the currents in a two-loop circuit",
-    bia=("Circuit", "currents", "three equations", r"I_1 = I_2 + I_3"),
-    mo_ta="Use Kirchhoff's laws to turn a two-loop circuit into a linear system, solve it, and check the answer with equivalent resistance.",
-    luyen="Same circuit, but with a 20 V battery. What are the currents?", dap_an="Everything doubles: I₁ = 6, I₂ = 4, I₃ = 2 amps.",
-    the="kirchhoff laws, electric circuit, system of linear equations, application")
+    ma="2.15", ten="Determinant rules, and when a matrix is invertible",
+    bia=("Determinant", "rules", "watch out for det(3A)", r"\det(3A^2B^T) = \;?"),
+    mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.",
+    luyen="A is 3×3 with det A = 4. Find det(2A⁻¹).", dap_an="2³ · 1/4 = 2.",
+    the="determinant properties, inverse, invertible matrix, parameter")
 
 
 class Bai2_15(Bai):
     def construct(self):
-        x0, x1, x2, y0, y1 = 0.9, 3.6, 6.1, -1.9, 1.6
-        L = lambda a, b: Line([*a, 0], [*b, 0], color=MUC, stroke_width=5)
-        day = VGroup(L((x0, y0), (x2, y0)), L((x0, y1), (x2, y1)), L((x0, y0), (x0, y1)), L((x1, y0), (x1, y1)), L((x2, y0), (x2, y1)))
-
-        def dt(x, y, t, ngang=True, m=MUC):
-            r = Rectangle(width=1.0 if ngang else 0.42, height=0.42 if ngang else 1.0, color=m, stroke_width=4, fill_color=GIAY, fill_opacity=1).move_to([x, y, 0])
-            n = MathTex(t, font_size=34, color=m)
-            return VGroup(r, n.next_to(r, UP if ngang else RIGHT, 0.14))
-        pin = VGroup(Rectangle(width=0.7, height=0.26, stroke_width=0, fill_color=GIAY, fill_opacity=1).move_to([x0, -0.15, 0]), L((x0 - 0.42, -0.02), (x0 + 0.42, -0.02)), L((x0 - 0.22, -0.28), (x0 + 0.22, -0.28)),
-                     MathTex(r"10\text{ V}", font_size=34).move_to([x0 + 0.72, 0.28, 0]))
-        mach = VGroup(day, pin, dt(2.2, y1, r"2\,\Omega", m=XANH), dt(x2, -0.15, r"2\,\Omega", False, DO), dt(x1, -0.15, r"4\,\Omega", False, CAM))
-        self.play(FadeIn(mach.copy().shift(LEFT * 3.5 + DOWN * 0.3), run_time=0.01))
-        giua = self.mobjects[-1]
-        self.moc.append((0, "The problem"))
-        self.canh("One battery, three resistors. What is the current through each resistor? Kirchhoff's laws turn the picture into a linear system.", td="Find the three currents")
-        mui = lambda a, b, t, m, h: VGroup(Arrow([*a, 0], [*b, 0], buff=0, color=m, stroke_width=7, tip_length=0.2), MathTex(t, font_size=36, color=m).move_to([*h, 0]))
-        i1, i2, i3 = mui((2.85, y1), (3.4, y1), "I_1", XANH, (3.15, y1 + 0.38)), mui((4.5, y1), (5.05, y1), "I_2", DO, (4.8, y1 + 0.38)), mui((x1, 1.35), (x1, 0.8), "I_3", CAM, (x1 - 0.42, 1.05))
-        self.canh("^Name the currents and choose a direction for each. If a guess is wrong, the answer simply comes out negative.", [FadeOut(giua), mach, i1, i2, i3], td="Name the currents")
-        self.canh("^First law: at a node, what flows in must flow out. ^So {I₁|I one} equals {I₂|I two} plus {I₃|I three}.",
-                  FadeIn(Dot([x1, y1, 0], radius=0.13, color=LUC)), r"I_1 = I_2 + I_3", td="Kirchhoff's two laws")
-        v1 = Arc(0.55, PI * 0.9, -1.6 * PI, arc_center=[2.35, -0.7, 0], color=XANH, stroke_width=5).add_tip(tip_length=0.2, tip_width=0.2)
-        v2 = Arc(0.4, PI * 0.9, -1.6 * PI, arc_center=[4.95, -1.0, 0], color=DO, stroke_width=5).add_tip(tip_length=0.2, tip_width=0.2)
-        self.canh("Second law: around a loop, the voltages balance. ^Left loop: {2I₁|two I one} plus {4I₃|four I three} equals ten. ^Right loop: {2I₂|two I two} minus {4I₃|four I three} is zero, because we go through the middle resistor backwards.",
-                  [Create(v1), (r"2I_1 + 4I_3 = 10", XANH)], [Create(v2), (r"2I_2 - 4I_3 = 0", DO)])
-        self.canh("^Now solve, and take the easy one first. ^The last equation says {I₂|I two} is twice {I₃|I three}. ^So {I₁|I one} is three times {I₃|I three}. ^Then six {I₃|I three}, plus four {I₃|I three}, is ten.",
-                  None, r"I_2 = 2I_3", r"I_1 = 3I_3", r"6I_3 + 4I_3 = 10", td="Solve, easiest first")
-        self.canh("^{I₃|I three} is one, {I₂|I two} is two, and {I₁|I one} is three amps.", (r"I_3 = 1,\;\; I_2 = 2,\;\; I_1 = 3", LUC), nghi=0.8)
-        self.canh("With a single battery you can check it fast. ^Two and four ohms in parallel make four thirds. ^Add two in series: ten thirds. ^Ten volts over ten thirds is three amps. It matches.",
-                  r"~\frac{2\cdot4}{2+4} = \tfrac43\ \Omega", r"2 + \tfrac43 = \tfrac{10}{3}\ \Omega", (r"I_1 = 10 : \tfrac{10}{3} = 3 \text{ A}\ \checkmark", LUC), td="Check: equivalent resistance", nghi=0.8)
-        self.nho([r"\text{Node: current in} = \text{current out}", r"\text{Loop: sum of } RI = \text{battery voltage}", r"\text{Against your direction: minus sign}"],
-                 "To recap. ^At a node, current in equals current out. ^Around a loop, the voltage drops add up to the battery. ^And going against a current gives a minus sign.")
-        self.luyen([r"10 \text{ V} \;\longrightarrow\; 20 \text{ V}"], "What are the three currents now?", "Your turn. Change the battery to twenty volts. What are the currents now? You can answer without solving again.", 90)
+        self.mo("Find both determinants", [r"A, B \text{ are } 3\times3,\quad \det A = 2,\quad \det B = -5", r"\det(3A^2B^T),\qquad \det\big((2A)^{-1}B\big)"],
+                "You are not told what A and B are. Only their determinants. That is enough.", 64)
+        self.bang(x=-6.3, rong=6.6)
+        MAT = (([(0, 0), (1, 0), (1, 1), (0, 1)], XANH), ([(0, 1), (1, 1), (1.4, 1.3), (0.4, 1.3)], VANG), ([(1, 0), (1.4, 0.3), (1.4, 1.3), (1, 1)], CAM))
+        hop = lambda s: VGroup(*[Polygon(*[np.array([3.0 + s * x, -1.8 + s * y, 0]) for x, y in f], stroke_color=MUC, stroke_width=3,
+                                         fill_color=c, fill_opacity=0.6) for f, c in MAT])
+        k = hop(0.8)
+        self.canh("The determinant of a product is the product of the determinants. ^So the square of A gives two squared. ^And a transpose changes nothing.",
+                  r"\det(A^2) = (\det A)^2 = 4", r"\det(B^T) = \det B = -5", td="Products and transposes")
+        nhan = MathTex(r"\det \times 1", font_size=40).move_to([4.6, 2.5, 0])
+        nhan2 = MathTex(r"\det \times 3^3 = 27", font_size=40, color=DO).move_to([4.6, 2.5, 0])
+        self.canh("Here is the famous trap. ^In three dimensions, the determinant is a volume. ^Multiply the matrix by three, and all three directions stretch. ^The volume grows by three cubed: twenty seven, not three.",
+                  [k, nhan], [Transform(k, hop(2.4)), FadeOut(nhan)], [nhan2, (r"\det(3A) = 3^3\det A", DO)], td="The trap: det(3A)", lau=1.4)
+        self.canh("^So the first answer is twenty seven, times four, times negative five: ^negative five hundred forty.",
+                  r"\det(3A^2B^T) = 27\cdot 4\cdot(-5)", (r"= -540", LUC))
+        self.canh("Now the second. ^The determinant of an inverse is one over the determinant. ^Two A has determinant eight times two, sixteen. ^So the answer is negative five sixteenths.",
+                  r"~\det(M^{-1}) = \frac{1}{\det M}", r"\det(2A) = 2^3\cdot 2 = 16", (r"\det\big((2A)^{-1}B\big) = \frac{-5}{16}", LUC), td="Inverses")
+        M = MaTran([r.split() for r in "1 2 1;0 1 1;2 m 1".split(";")], [3.4, 0.6, 0], cot=1.3, hang=1.05, vach=0)
+        self.canh("One more use. ^For which m is this matrix invertible? ^Exactly when its determinant is not zero.",
+                  [FadeOut(k), FadeOut(nhan2), *self.xoa(), M], r"\text{Invertible} \iff \det \neq 0", td="Is it invertible?")
+        self.canh("^Row three minus twice row one. ^Expand along the first column: ^negative one, minus m minus four. That is three minus m.",
+                  self.khu(M, 2, "R_3-2R_1", "0 m-4 -1"), r"\det = 1\cdot\begin{vmatrix}1&1\\m-4&-1\end{vmatrix}", r"= -1 - (m-4) = 3 - m")
+        self.canh("^So the matrix is invertible for every m, except three.", (r"m \neq 3", LUC), nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 56, 0.3)
+        self.canh("One more type. You know one determinant, and the rows are changed. ^The rows are a, b, c, and the determinant is five. ^What if the first row is doubled, and three times a is added to c? ^Doubling a row doubles the determinant. ^Adding a multiple of another row changes nothing. ^So the answer is ten.",
+                  r"\det\begin{bmatrix}a\\b\\c\end{bmatrix} = 5", r"\det\begin{bmatrix}2a\\b\\c+3a\end{bmatrix} = \;?", None, None, (r"= 2\cdot5 = 10", LUC), td="When the rows change", nghi=0.9)
+        self.nho([r"\det(AB) = \det A\cdot\det B,\quad \det A^T = \det A", r"\det(kA) = k^n\det A \;\text{ for an } n\times n \text{ matrix}", r"\det A^{-1} = \tfrac{1}{\det A},\quad \text{invertible} \iff \det A \neq 0"],
+                 "To recap. ^Products multiply, and transposes change nothing. ^A number k comes out as k to the n. ^And a matrix is invertible exactly when its determinant is not zero.")
+        self.luyen([r"A \text{ is } 3\times3,\quad \det A = 4", r"\det(2A^{-1}) = \;?"], "Mind the trap.", "Your turn. Mind the trap.", 76)

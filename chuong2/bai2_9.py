@@ -5,42 +5,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.9", ten="Determinant rules, and when a matrix is invertible",
-    bia=("Determinant", "rules", "watch out for det(3A)", r"\det(3A^2B^T) = \;?"),
-    mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.",
-    luyen="A is 3×3 with det A = 4. Find det(2A⁻¹).", dap_an="2³ · 1/4 = 2.",
-    the="determinant properties, inverse, invertible matrix, parameter")
+    ma="2.9", ten="Matrix multiplication and matrix polynomials",
+    bia=("Polynomial", "of a matrix", "factor it first", r"f(A) = A^2 - 3A + 2I"),
+    mo_ta="Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a shortcut for the trace of ABᵀ, and a high power found from its pattern.",
+    luyen="Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3].", dap_an="f(A) = (A − I)(A + I) = [0 2; 0 2]·[2 2; 0 4] = [0 8; 0 8].",
+    the="matrix multiplication, matrix polynomial, trace, transpose")
 
 
 class Bai2_9(Bai):
     def construct(self):
-        self.mo("Find both determinants", [r"A, B \text{ are } 3\times3,\quad \det A = 2,\quad \det B = -5", r"\det(3A^2B^T),\qquad \det\big((2A)^{-1}B\big)"],
-                "You are not told what A and B are. Only their determinants. That is enough.", 64)
-        self.bang(x=-6.3, rong=6.6)
-        MAT = (([(0, 0), (1, 0), (1, 1), (0, 1)], XANH), ([(0, 1), (1, 1), (1.4, 1.3), (0.4, 1.3)], VANG), ([(1, 0), (1.4, 0.3), (1.4, 1.3), (1, 1)], CAM))
-        hop = lambda s: VGroup(*[Polygon(*[np.array([3.0 + s * x, -1.8 + s * y, 0]) for x, y in f], stroke_color=MUC, stroke_width=3,
-                                         fill_color=c, fill_opacity=0.6) for f, c in MAT])
-        k = hop(0.8)
-        self.canh("The determinant of a product is the product of the determinants. ^So the square of A gives two squared. ^And a transpose changes nothing.",
-                  r"\det(A^2) = (\det A)^2 = 4", r"\det(B^T) = \det B = -5", td="Products and transposes")
-        nhan = MathTex(r"\det \times 1", font_size=40).move_to([4.6, 2.5, 0])
-        nhan2 = MathTex(r"\det \times 3^3 = 27", font_size=40, color=DO).move_to([4.6, 2.5, 0])
-        self.canh("Here is the famous trap. ^In three dimensions, the determinant is a volume. ^Multiply the matrix by three, and all three directions stretch. ^The volume grows by three cubed: twenty seven, not three.",
-                  [k, nhan], [Transform(k, hop(2.4)), FadeOut(nhan)], [nhan2, (r"\det(3A) = 3^3\det A", DO)], td="The trap: det(3A)", lau=1.4)
-        self.canh("^So the first answer is twenty seven, times four, times negative five: ^negative five hundred forty.",
-                  r"\det(3A^2B^T) = 27\cdot 4\cdot(-5)", (r"= -540", LUC))
-        self.canh("Now the second. ^The determinant of an inverse is one over the determinant. ^Two A has determinant eight times two, sixteen. ^So the answer is negative five sixteenths.",
-                  r"~\det(M^{-1}) = \frac{1}{\det M}", r"\det(2A) = 2^3\cdot 2 = 16", (r"\det\big((2A)^{-1}B\big) = \frac{-5}{16}", LUC), td="Inverses")
-        M = MaTran([r.split() for r in "1 2 1;0 1 1;2 m 1".split(";")], [3.4, 0.6, 0], cot=1.3, hang=1.05, vach=0)
-        self.canh("One more use. ^For which m is this matrix invertible? ^Exactly when its determinant is not zero.",
-                  [FadeOut(k), FadeOut(nhan2), *self.xoa(), M], r"\text{Invertible} \iff \det \neq 0", td="Is it invertible?")
-        self.canh("^Row three minus twice row one. ^Expand along the first column: ^negative one, minus m minus four. That is three minus m.",
-                  self.khu(M, 2, "R_3-2R_1", "0 m-4 -1"), r"\det = 1\cdot\begin{vmatrix}1&1\\m-4&-1\end{vmatrix}", r"= -1 - (m-4) = 3 - m")
-        self.canh("^So the matrix is invertible for every m, except three.", (r"m \neq 3", LUC), nghi=0.9)
-        self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 56, 0.3)
-        self.canh("One more type. You know one determinant, and the rows are changed. ^The rows are a, b, c, and the determinant is five. ^What if the first row is doubled, and three times a is added to c? ^Doubling a row doubles the determinant. ^Adding a multiple of another row changes nothing. ^So the answer is ten.",
-                  r"\det\begin{bmatrix}a\\b\\c\end{bmatrix} = 5", r"\det\begin{bmatrix}2a\\b\\c+3a\end{bmatrix} = \;?", None, None, (r"= 2\cdot5 = 10", LUC), td="When the rows change", nghi=0.9)
-        self.nho([r"\det(AB) = \det A\cdot\det B,\quad \det A^T = \det A", r"\det(kA) = k^n\det A \;\text{ for an } n\times n \text{ matrix}", r"\det A^{-1} = \tfrac{1}{\det A},\quad \text{invertible} \iff \det A \neq 0"],
-                 "To recap. ^Products multiply, and transposes change nothing. ^A number k comes out as k to the n. ^And a matrix is invertible exactly when its determinant is not zero.")
-        self.luyen([r"A \text{ is } 3\times3,\quad \det A = 4", r"\det(2A^{-1}) = \;?"], "Mind the trap.", "Your turn. Mind the trap.", 76)
+        self.mo("Put a matrix into a polynomial", [r"f(x) = x^2 - 3x + 2,\qquad A = " + mt("1 2; 3 0"), r"f(A) = \;?"],
+                "Here is a polynomial, and here is a matrix. What does it mean to plug the matrix in?", 70)
+        A, B = MaTran([[1, 2], [3, 0]], [-4.4, 0.6, 0], vach=0), MaTran([[1, 2], [3, 0]], [-1.3, 0.6, 0], vach=0)
+        C = MaTran([[r"\cdot"] * 2] * 2, [2.6, 0.6, 0], vach=0)
+        for M in (A, B, C):
+            VGroup(*M.o[0], *M.o[1]).set_color(MUC)
+        C.mau = (LUC, LUC)
+        bang = MathTex("=", font_size=60).move_to([0.6, 0.6, 0])
+        h = lambda i: RoundedRectangle(corner_radius=0.15, width=2.2, height=0.85, stroke_width=0, fill_color="#BFD3F7", fill_opacity=1).move_to((A.cho(i, 0) + A.cho(i, 1)) / 2).set_z_index(-1)
+        c = lambda j: RoundedRectangle(corner_radius=0.15, width=0.95, height=1.8, stroke_width=0, fill_color="#F6C9C5", fill_opacity=1).move_to((B.cho(0, j) + B.cho(1, j)) / 2).set_z_index(-1)
+        hh, cc = h(0), c(0)
+        t = [None]
+
+        def o(i, j, tex, v):
+            def chay():
+                moi = MathTex(tex, font_size=54, color=LUC).move_to([0, -1.6, 0])
+                ra = [Transform(hh, h(i)), Transform(cc, c(j)), FadeIn(moi), C.doi(i, j, v)] + ([FadeOut(t[0])] if t[0] else [])
+                t[0] = moi
+                return ra
+            return chay
+        self.canh("First, A squared. ^Take a row from the left, and a column from the right. ^One times one, plus two times three, is seven. ^One times two, plus two times zero, is two. ^Next row: three. ^And six.",
+                  [A, B, C, bang, hh, cc], o(0, 0, r"1\cdot1 + 2\cdot3 = 7", 7), o(0, 1, r"1\cdot2 + 2\cdot0 = 2", 2), o(1, 0, r"3\cdot1 + 0\cdot3 = 3", 3), o(1, 1, r"3\cdot2 + 0\cdot0 = 6", 6), td="Row times column")
+        self.bang_rong()
+        self.canh("^Now the polynomial. A constant becomes that constant times the identity matrix. ^Add entry by entry, ^and we get the answer.",
+                  [*[FadeOut(m) for m in (A, B, C, bang, hh, cc, t[0]) if m], *[FadeOut(m) for m in self.mobjects if isinstance(m, MathTex)], r"f(A) = A^2 - 3A + 2I"],
+                  r"= " + mt("7 2; 3 6") + "-" + mt("3 6; 9 0") + "+" + mt("2 0; 0 2"), (r"f(A) = " + mt("6 -4; -6 8"), LUC), td="Way 1: term by term")
+        self.canh("Here is a faster way. ^Factor the polynomial first. ^The same factoring works for A, because powers of A commute with each other.",
+                  r"~x^2 - 3x + 2 = (x-1)(x-2)", (r"f(A) = (A - I)(A - 2I)", XANH), td="Way 2: factor first")
+        self.canh("^Just subtract on the diagonals, ^and do a single multiplication. Same answer.",
+                  r"= " + mt("0 2; 3 -1") + mt("-1 2; 3 -2"), (r"f(A) = " + mt("6 -4; -6 8"), LUC), nghi=0.9)
+        self.canh("Before you multiply, look at the sizes. ^Here are two matrices, both two by three. ^A times B does not exist: three columns do not match two rows. ^A times B transpose works, and it is two by two.",
+                  r"~A = " + mt("2 1 0; 1 -1 3") + r",\;\; B = " + mt("1 4 2; 0 2 1"), (r"AB:\;\; (2\times3)(2\times3) \quad \times", DO), (r"AB^T:\;\; (2\times3)(3\times2) \to 2\times2\ \checkmark", LUC), td="Check the sizes")
+        self.canh("One more shortcut. ^Suppose you only need the trace of A times B transpose. ^You don't need the product at all. ^Multiply matching entries, and add everything up.",
+                  [r"~A = " + mt("2 1 0; 1 -1 3") + r",\;\; B = " + mt("1 4 2; 0 2 1")], r"\mathrm{tr}(AB^T) = \sum a_{ij}\,b_{ij}",
+                  [r"= (2 + 4 + 0) + (0 - 2 + 3)", (r"= 7", LUC)], td="Bonus: a trace shortcut", nghi=0.9)
+        self.bang(-6.3, 12.4, 2.3, 54, 0.3)
+        self.canh("Last type: a high power. ^Compute the first few, and watch what changes. ^Every multiplication by A adds two in the corner. ^So after n steps, the corner is {2n|two n}. ^With n equal to two thousand twenty seven, there is nothing left to compute.",
+                  [r"~A = " + mt("1 2; 0 1") + r",\quad A^2 = " + mt("1 4; 0 1")], r"A^3 = " + mt("1 6; 0 1"), (r"A^n = " + mt("1 2n; 0 1"), LUC), (r"n = 2027:\;\; 2n = 4054", CAM), td="High powers: find the pattern", nghi=0.9)
+        self.nho([r"(AB)_{ij} = \text{row } i \text{ of } A \cdot \text{column } j \text{ of } B", r"\text{In } f(A), \text{ the constant } c \text{ becomes } cI", r"\text{Factor } f \text{ first when you can}", r"\text{High power: compute } A^2,\, A^3 \text{ and find the pattern}"],
+                 "To recap. ^Row times column. ^A constant becomes a multiple of the identity. ^Factor the polynomial first, when you can. ^And for a high power, look for the pattern.")
+        self.luyen([r"f(x) = x^2 - 1,\quad A = " + mt("1 2; 0 3")], "Compute f(A).", "Your turn. Compute f of A, with just one multiplication.", 76)

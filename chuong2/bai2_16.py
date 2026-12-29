@@ -5,48 +5,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="2.16", ten="Traffic flow: find the cars on every street",
-    bia=("Traffic", "flow", "cars in = cars out", r"400 + x_4 = x_1"),
-    mo_ta="Four one-way streets around a block, and some of the counts are missing. Write one equation per intersection, see why one street stays free, and find everything from a single camera.",
-    luyen="Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. A camera counts x₄ = 100. Find how many leave at D, and x₁, x₂, x₃.", dap_an="500 + 100 − 200 = 400 cars leave at D. x₁ = 600, x₂ = 400, x₃ = 500.",
-    the="traffic flow, network flow, system of linear equations, free variable, application")
+    ma="2.16", ten="Linear systems 7: with the inverse, determinant and rank",
+    bia=("Linear systems", "revisited", "inverse, determinant, rank", r"x = A^{-1}b"),
+    mo_ta="Back to linear systems, now with more tools. Solve with the inverse when the right side changes, use the determinant to test for a unique solution, find a single unknown with Cramer's rule, and count solutions with the rank.",
+    luyen="For which m does mx + y = 1, 4x + my = 2 have exactly one solution? What happens for the other values of m?", dap_an="det = m² − 4, so one solution when m ≠ ±2. When m = 2 there are infinitely many, and when m = −2 there is none.",
+    the="system of linear equations, inverse matrix, determinant, cramer's rule, rank, Rouché–Capelli theorem, homogeneous system")
 
 
 class Bai2_16(Bai):
     def construct(self):
-        x0, x1, y0, y1 = 2.3, 5.0, -1.9, 0.8
-        goc = dict(A=(x0, y1), B=(x1, y1), C=(x1, y0), D=(x0, y0))
-        mt_ = lambda a, b, m, day=7: Arrow([*a, 0], [*b, 0], buff=0.3, color=m, stroke_width=day, tip_length=0.24, max_stroke_width_to_length_ratio=99)
-        nut = VGroup(*[VGroup(Circle(0.3, color=MUC, stroke_width=4, fill_color=GIAY, fill_opacity=1), MathTex(k, font_size=34)).move_to([*v, 0]) for k, v in goc.items()])
-        pho = VGroup(mt_(goc["A"], goc["B"], XANH), mt_(goc["B"], goc["C"], XANH), mt_(goc["C"], goc["D"], XANH), mt_(goc["D"], goc["A"], CAM))
-        cho_ten = ([3.65, 1.15, 0], [5.4, -0.55, 0], [3.65, -2.25, 0], [1.9, -0.55, 0])
-        ten = VGroup(*[MathTex(f"x_{k + 1}", font_size=40, color=CAM if k == 3 else XANH).move_to(cho_ten[k]) for k in range(4)])
-        ngoai = VGroup(mt_((x0, 2.4), goc["A"], LUC), mt_(goc["B"], (x1, 2.4), DO), mt_((6.7, y0), goc["C"], LUC), mt_(goc["D"], (0.6, y0), DO),
-                       MathTex("400", font_size=36, color=LUC).move_to([x0 - 0.5, 1.75, 0]), MathTex("300", font_size=36, color=DO).move_to([x1 + 0.5, 1.75, 0]),
-                       MathTex("200", font_size=36, color=LUC).move_to([6.0, y0 + 0.35, 0]), MathTex("300", font_size=36, color=DO).move_to([1.3, y0 + 0.35, 0]))
-        hinh = VGroup(pho, nut, ten, ngoai)
-        self.moc.append((0, "The problem"))
-        self.canh("^Four one way streets around a block. The numbers are cars per hour going in and out. How many cars are on each side of the block?", [hinh, "#Cars per hour", "#Find x₁, x₂, x₃, x₄."], td="Find the traffic on every street")
-        self.canh("Check one thing first. ^Everything that enters must leave. Four hundred plus two hundred is six hundred. Three hundred plus three hundred is six hundred. Good. ^If these two were different, there would be no solution at all.",
-                  [(r"~\text{in:}\;\; 400 + 200 = 600", LUC), (r"\text{out:}\;\; 300 + 300 = 600\ \checkmark", DO)], None, td="Total in = total out")
-        o = lambda k: Circle(0.42, color=VANG, stroke_width=8).move_to([*goc[k], 0])
-        vong = [o(k) for k in "ABCD"]
-        self.canh("Now one equation for each intersection: cars in equals cars out. ^At A, four hundred and {x₄|x four} come in, and {x₁|x one} goes out. ^At B, {x₁|x one} comes in. Three hundred and {x₂|x two} go out. ^At C, {x₂|x two} and two hundred come in, and {x₃|x three} goes out. ^At D, {x₃|x three} comes in. Three hundred and {x₄|x four} go out.",
-                  [(r"~\text{A:}\;\; 400 + x_4 = x_1"), Create(vong[0])], [r"\text{B:}\;\; x_1 = 300 + x_2", ReplacementTransform(vong[0], vong[1])], [r"\text{C:}\;\; x_2 + 200 = x_3", ReplacementTransform(vong[1], vong[2])],
-                  [r"\text{D:}\;\; x_3 = 300 + x_4", ReplacementTransform(vong[2], vong[3])], td="One equation per intersection", nghi=0.7)
-        self.canh("^Four equations and four unknowns. But they are not independent: the last one follows from the other three, because the totals agree. ^So one street stays free. Choose {x₄|x four}, and call it t.",
-                  FadeOut(vong[3]), (r"x_4 = t", CAM), td="One street stays free")
-        self.canh("No matrix needed. Just drive around the block. ^{x₁|x one} is t plus four hundred. ^Three hundred leave at B, so {x₂|x two} is t plus one hundred. ^Two hundred join at C, so {x₃|x three} is t plus three hundred. ^At D, three hundred leave, and we are back to t. It fits.",
-                  (r"~x_1 = t + 400", XANH), (r"x_2 = t + 100", XANH), (r"x_3 = t + 300", XANH), (r"x_4 = t\ \checkmark", CAM), td="Drive around the block")
-        nhan = list(ten)
-
-        def doi(k, v, m):
-            cu, nhan[k] = nhan[k], MathTex(v, font_size=40, color=m).move_to(cho_ten[k])
-            return ReplacementTransform(cu, nhan[k])
-        self.canh("So one camera is enough. ^Suppose it counts one hundred fifty cars on {x₄|x four}. ^Then all the others follow: five hundred fifty, two hundred fifty, and four hundred fifty.",
-                  [r"t = 150:", doi(3, "150", CAM)], [(r"x = (550,\,250,\,450,\,150)", LUC), doi(0, "550", LUC), doi(1, "250", LUC), doi(2, "450", LUC)], td="One camera is enough", nghi=0.8)
-        self.canh("And the streets are one way, so no number may be negative. ^The smallest possible t is zero. ^That is what happens when the street from D to A is closed: four hundred, one hundred, three hundred.",
-                  r"~\text{One way:}\;\; t \ge 0", lambda: [(r"t = 0:\;\; x = (400,\,100,\,300,\,0)", LUC), doi(0, "400", LUC), doi(1, "100", LUC), doi(2, "300", LUC), doi(3, "0", NHAT), pho[3].animate.set_opacity(0.2)], td="Close one street", nghi=0.9)
-        self.nho([r"\text{Total in} = \text{total out, or no solution}", r"\text{Each intersection: cars in} = \text{cars out}", r"\text{A closed block leaves one street free}"],
-                 "To recap. ^First, compare the total in and the total out. ^Then write one equation for each intersection. ^And around a closed block, one street stays free, so you need one more count.")
-        self.luyen([r"\text{A: } +500 \quad \text{B: } -200 \quad \text{C: } +100 \quad \text{D: } -\,?", r"x_4 = 100"], "How many cars leave at D? Find the other three streets.", "Your turn. Same block, new numbers, and the camera counts one hundred. How many cars leave at D? And find the other three streets.", 64)
+        self.mo("Linear systems, with new tools", [r"Ax = b", r"A^{-1},\qquad \det A,\qquad r(A)"],
+                "You can already solve linear systems by elimination. Now you also know inverses, determinants, and the rank. When does each one save you time?", 84)
+        self.bang(-6.3, 12.4, 2.3, 54, 0.3)
+        self.canh("First, the inverse. ^A system is one matrix equation: A x equals b. ^Multiply by the inverse on the left, and x is A inverse b. ^For this matrix, we found the inverse in an earlier lesson.",
+                  r"Ax = b", (r"x = A^{-1}b", LUC), r"A = " + mt("1 2 1; 2 5 3; 1 3 3") + r",\qquad A^{-1} = " + mt("6 -3 1; -3 2 -1; 1 -1 1"), td="Tool 1: the inverse")
+        self.canh("^Take b equal to four, nine, eight. One multiplication gives five, negative two, three. ^Now change the right side to one, zero, two. ^You don't start again. Just multiply: eight, negative five, three.",
+                  r"~A^{-1}" + cot(4, 9, 8) + "=" + cot("24-27+8", "-12+18-8", "4-9+8") + "=" + cot(5, -2, 3), None, (r"A^{-1}" + cot(1, 0, 2) + "=" + cot("6-0+2", "-3+0-2", "1-0+2") + "=" + cot(8, -5, 3), LUC), nghi=0.8)
+        self.canh("So when is it worth it? ^For one system, elimination is faster. ^Use the inverse when A stays the same, and b keeps changing.",
+                  r"~\text{One system: eliminate}", (r"\text{Same } A, \text{ many } b: \text{ use } A^{-1}", LUC), nghi=0.8)
+        self.het_hinh()
+        self.canh("Second, the determinant. ^If it is not zero, the inverse exists, so there is exactly one solution, whatever b is. ^Remember this system with m? Its determinant is {m²|m squared} minus four. ^So there is one solution exactly when m is neither two nor negative two. No elimination.",
+                  r"\det A \neq 0 \iff \text{exactly one solution}", [r"\left\{\begin{aligned} x + y + z &= 2\\ x + 2y + 3z &= 5\\ 2x + 3y + m^2z &= m + 5\end{aligned}\right.\qquad \begin{vmatrix}1&1&1\\1&2&3\\2&3&m^2\end{vmatrix} = m^2 - 4"], (r"\text{One solution} \iff m \neq \pm2", LUC), td="Tool 2: the determinant", nghi=0.8)
+        self.canh("But if the determinant is zero, be careful. ^It only says: not exactly one. There may be none, or infinitely many. ^To decide, go back to elimination. ^There is one exception: when every right side is zero. Then all zeros always works, so a zero determinant means infinitely many.",
+                  (r"~\det A = 0:\; \text{none, or infinitely many}", DO), r"\text{To decide: eliminate}", (r"Ax = 0,\; \det A = 0:\; \text{infinitely many}", CAM), td="When the determinant is zero", nghi=0.9)
+        self.het_hinh()
+        self.canh("Sometimes you need only one unknown. ^Here, find only y. ^Cramer's rule: divide two determinants. Below, the determinant of A. ^On top, the same one, but the y column is replaced by the right side. Four minus three is one. Fourteen minus fifteen is negative one. ^So y is negative one, and we never touched x.",
+                  r"\left\{\begin{aligned} 2x + 5y &= 1\\ 3x + 7y &= 2\end{aligned}\right.\qquad y = \;?", None, (r"y = \frac{\begin{vmatrix}2&\mathbf{1}\\3&\mathbf{2}\end{vmatrix}}{\begin{vmatrix}2&5\\3&7\end{vmatrix}} = \frac{4 - 3}{14 - 15}", XANH), (r"y = -1", LUC), td="Only one unknown? Cramer's rule", nghi=0.9)
+        self.het_hinh()
+        self.canh("Third, the rank. It counts the solutions. ^Compare the rank of A with the rank of A next to b. ^If b raises the rank, a row says zero equals something else. No solution. ^If the ranks are equal, there is a solution. ^And the number of free unknowns is n minus the rank.",
+                  r"\text{Compare } r(A) \text{ with } r(A|b)", (r"r(A) < r(A|b):\; \text{no solution}", DO), (r"r(A) = r(A|b):\; \text{solutions exist}", LUC), (r"\text{free unknowns} = n - r(A)", XANH), td="Tool 3: the rank", nghi=0.8)
+        self.canh("Back to our system with m, after elimination. ^For m equal to two, the last row is zero. Both ranks are two, with three unknowns, so one is free: infinitely many. ^For m equal to negative two, b raises the rank to three. There is no solution.",
+                  [r"~\left[\begin{array}{ccc|c}1&1&1&2\\0&1&2&3\\0&0&m^2-4&m-2\end{array}\right]", (r"m = 2:\;\; r(A) = r(A|b) = 2,\;\; 3 - 2 = 1 \text{ free unknown}", LUC)], (r"m = -2:\;\; r(A) = 2,\;\; r(A|b) = 3,\;\; \text{no solution}", DO), nghi=0.9)
+        self.nho([r"\text{Solve one system: eliminate}", r"\text{Same } A, \text{ new } b:\; x = A^{-1}b", r"\text{Exactly one solution?}\; \det A \neq 0", r"\text{How many solutions? Compare ranks}"],
+                 "To recap, choose the tool by the question. ^To solve one system, eliminate. ^If only the right side changes, use the inverse. ^If you are asked about a unique solution, use the determinant. ^And to count the solutions, compare the ranks.")
+        self.luyen([r"\left\{\begin{aligned} mx + y &= 1\\ 4x + my &= 2\end{aligned}\right."], "One solution for which m? And the other values?", "Your turn. For which m is there exactly one solution? And what happens for the other values of m?", 90)

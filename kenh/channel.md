@@ -56,20 +56,21 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 1. Matrix basics: size, sum, transpose and trace | Linear Algebra 2.0
 2. Row echelon form and reduced row echelon form | Linear Algebra 2.1
 3. Row operations: from any matrix to REF and RREF | Linear Algebra 2.2
-4. Matrix multiplication and matrix polynomials | Linear Algebra 2.3
-5. Rank of a matrix, with and without a parameter | Linear Algebra 2.4
-6. Inverse of a 3×3 matrix by row operations | Linear Algebra 2.5
-7. Markov chains: where do the customers end up? | Linear Algebra 2.6
-8. Leslie matrix: predict a population | Linear Algebra 2.7
-9. Determinants: area first, then a fast 3×3 | Linear Algebra 2.8
-10. Determinant rules, and when a matrix is invertible | Linear Algebra 2.9
-11. Gaussian Elimination You Can See: Solving a 2×2 System | Linear Algebra 2.10
-12. Gaussian Elimination Without Fractions: Pick a Smart Pivot | Linear Algebra 2.11
-13. Systems with a parameter: none, one, or infinitely many? | Linear Algebra 2.12
-14. Matrix equations: solve AX = 2X + B | Linear Algebra 2.13
-15. Two receipts, three prices: do you need to know them all? | Linear Algebra 2.14
-16. Find the currents in a two-loop circuit | Linear Algebra 2.15
-17. Traffic flow: find the cars on every street | Linear Algebra 2.16
+4. Linear systems 1: Gaussian elimination on a 2×2 system | Linear Algebra 2.3
+5. Linear systems 2: a 3×3 system without fractions | Linear Algebra 2.4
+6. Linear systems 3: none, one, or infinitely many solutions | Linear Algebra 2.5
+7. Linear systems 4: two receipts, three unknown prices | Linear Algebra 2.6
+8. Linear systems 5: currents in a two-loop circuit | Linear Algebra 2.7
+9. Linear systems 6: traffic flow around a block | Linear Algebra 2.8
+10. Matrix multiplication and matrix polynomials | Linear Algebra 2.9
+11. Rank of a matrix, with and without a parameter | Linear Algebra 2.10
+12. Inverse of a 3×3 matrix by row operations | Linear Algebra 2.11
+13. Markov chains: where do the customers end up? | Linear Algebra 2.12
+14. Leslie matrix: predict a population | Linear Algebra 2.13
+15. Determinants: area first, then a fast 3×3 | Linear Algebra 2.14
+16. Determinant rules, and when a matrix is invertible | Linear Algebra 2.15
+17. Linear systems 7: with the inverse, determinant and rank | Linear Algebra 2.16
+18. Matrix equations: solve AX = 2X + B | Linear Algebra 2.17
 
 ### 3. Vector Spaces
 

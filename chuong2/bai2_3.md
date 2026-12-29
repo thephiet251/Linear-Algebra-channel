@@ -2,29 +2,29 @@
 
 ## Title
 
-Matrix multiplication and matrix polynomials | Linear Algebra 2.3
+Linear systems 1: Gaussian elimination on a 2×2 system | Linear Algebra 2.3
 
 ## Description
 
-Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a shortcut for the trace of ABᵀ, and a high power found from its pattern.
+Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch each row operation turn a line around the solution. At the end: a faster way, once you are comfortable.
 
-0:00 The problem
-0:20 Way 1: term by term
-0:46 Check the sizes
-1:01 Bonus: a trace shortcut
-1:13 High powers: find the pattern
-1:32 Remember
+0:00 Where do the two lines cross?
+0:24 Step 1: clear x from row 2
+0:50 Step 2: simplify row 2
+1:00 Step 3: clear y from row 1
+1:28 Faster, once you are comfortable
+2:02 Remember, and your turn
 
-Practice: Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3]. Leave your answer in the comments!
+Practice: 2x + y = 7, x − 3y = 0. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
-#linearalgebra #math
+#linearalgebra #gaussianelimination #math
 
 ## Tags
 
-linear algebra, matrix multiplication, matrix polynomial, trace, transpose, worked example, math animation, manim
+linear algebra, gaussian elimination, system of linear equations, augmented matrix, row operations, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: f(A) = (A − I)(A + I) = [0 2; 0 2]·[2 2; 0 4] = [0 8; 0 8].
+Practice answer: x = 3, y = 1. In row one, y has coefficient 1, so clearing y first is quickest: row two plus three times row one gives 7x = 21.
