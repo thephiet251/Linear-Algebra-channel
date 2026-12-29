@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="1.4", ten="Complex quadratic equations and n-th roots",
     bia=("Complex", "quadratics", "and n-th roots", r"z^2 - (3+i)z + 4 + 3i = 0"),
     mo_ta="Solve z² − (3 + i)z + 4 + 3i = 0. The hard part is the square root of a complex discriminant, and one extra equation makes it easy. Then we find n-th roots with the exponential form: z³ = 8i and z⁴ = −4.",
-    luyen="Solve (a) z² − 3z + 3 + i = 0, (b) z³ = −8.", dap_an="(a) Δ = −3 − 4i = (1 − 2i)², so z = 2 − i or z = 1 + i. (b) Modulus 2, arguments π/3, π, 5π/3, so z = 1 + i√3, −2, 1 − i√3.",
+    luyen="Solve (a) z² − (3 − 2i)z + 5 − 5i = 0, (b) z⁴ = −8 + 8√3 i.", dap_an="(a) Δ = −15 + 8i = (1 + 4i)², so z = 2 + i or z = 1 − 3i. (b) Modulus 16, argument 2π/3, so z has modulus 2 and arguments π/6 + kπ/2: z = √3 + i, −1 + √3 i, −√3 − i, 1 − √3 i.",
     the="complex numbers, quadratic equation, discriminant, square root of a complex number, nth roots, roots of complex numbers, exponential form")
 
 
@@ -65,4 +65,4 @@ class Bai1_4(Bai):
                   [(r"z_1 = i z_0 = -1 + i", LUC), F.vec(-1, 1, LUC, "z_1")], [(r"z_2 = i z_1 = -1 - i", LUC), F.vec(-1, -1, LUC, "z_2")], [(r"z_3 = i z_2 = 1 - i", LUC), F.vec(1, -1, LUC, "z_3")], td="Fourth roots of −4", nghi=0.8)
         self.nho([r"z = \frac{-b \pm \sqrt\Delta}{2a}\;\text{ still works}", r"\sqrt\Delta:\;\; a^2-b^2,\;\; a^2+b^2 = |\Delta|,\;\; \text{sign of } ab", r"\text{Check with the sum and the product of the roots}", r"n\text{-th roots: } \sqrt[n]{\rho},\;\; \text{start at } \tfrac{\varphi}{n},\;\; \text{step } \tfrac{2\pi}{n}"],
                  "To recap. ^The quadratic formula still works. ^For the square root, add the modulus equation, and use the sign of a b. ^Then check the sum and the product. ^For nth roots, take the root of the modulus, divide the argument by n, and turn in equal steps.")
-        self.luyen([r"z^2 - 3z + 3 + i = 0", r"z^3 = -8"], "Find all the roots.", "Your turn. Find all the roots of these two equations.", 84)
+        self.luyen([r"z^2 - (3-2i)z + 5 - 5i = 0", r"z^4 = -8 + 8\sqrt3\,i"], "Find all the roots.", "Your turn. Find all the roots of these two equations. There are six in total.", 84)

@@ -240,11 +240,11 @@ class Bai02(BaiGiai):
             self.wait(0.8)
             self.play(FadeIn(luu), run_time=0.8)
 
-        with self.giang("Your turn. Solve this system, and tell me: which pivot would you pick first?",
+        with self.giang("Your turn, with four unknowns. Solve this system, and tell me: which pivot would you pick first?",
                         "Đến lượt bạn. Hãy giải hệ này, và cho mình biết: bạn sẽ chọn trụ nào trước?", nghi=3):
             self.play(FadeOut(VGroup(quy, luu, self.td)), run_time=0.6)
             tt = VGroup(chu(tr("Đến lượt bạn", "Your turn"), 58, dam=True),
-                        MathTex(r"\begin{cases} 2x_1 + 5x_2 + 3x_3 = 9 \\ 3x_1 + x_2 + 2x_3 = 3 \\ 5x_1 + 2x_2 + 4x_3 = 5 \end{cases}", font_size=76),
+                        MathTex(r"\begin{cases} 2x_1 + 3x_2 + x_3 + 2x_4 = 9 \\ x_1 + 2x_2 - x_3 + x_4 = 7 \\ 3x_1 + x_2 + 2x_3 - x_4 = 2 \\ x_1 + x_2 + x_3 + 3x_4 = 5 \end{cases}", font_size=72),
                         chu(tr("Bạn sẽ chọn trụ nào trước?", "Which pivot would you pick first?"), 34, NHAT)).arrange(DOWN, buff=0.55)
             self.play(FadeIn(tt[0], shift=UP * 0.2), run_time=0.6)
             self.play(Write(tt[1]), run_time=2)

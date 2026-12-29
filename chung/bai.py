@@ -184,6 +184,8 @@ class Bai(BaiGiai):
                    ).arrange(DOWN, buff=0.55)
         if g.width > 12.6:
             g.scale(12.6 / g.width)
+        if g.height > 7:
+            g.scale(7 / g.height)
         self.canh("^" + loi, FadeIn(g, shift=UP * 0.2), nghi=2.5)
 
     # ----- Ma trận động -----

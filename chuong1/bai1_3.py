@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="1.3", ten="High powers of complex numbers without expanding",
     bia=("High powers", "of complex numbers", "no expanding", r"\left(\frac{1+i\sqrt3}{1-i}\right)^{10}"),
     mo_ta="Compute ((1 + i√3)/(1 − i))¹⁰, (1 + i)²⁰²⁷ and (1 + i√3)¹⁰ + (1 − i√3)¹⁰ without expanding. Then use the same idea to find cos 3θ.",
-    luyen="Compute (√3 + i)⁶ / (1 + i)⁸.", dap_an="Numerator: modulus 2⁶ = 64, argument 6 · π/6 = π, so −64. Denominator: (2i)⁴ = 16. The answer is −4.",
+    luyen="Compute ((√3 − i) / (−1 + i))¹⁴.", dap_an="Modulus: (2/√2)¹⁴ = 2⁷ = 128. Argument: −π/6 − 3π/4 = −11π/12, and 14 times that is −77π/6, the same as −5π/6. So the answer is −64√3 − 64i.",
     the="complex numbers, powers of complex numbers, trigonometric form, argument, De Moivre, conjugate, triple angle formula")
 
 
@@ -51,4 +51,4 @@ class Bai1_3(Bai):
         self.bang()
         self.nho([r"\text{Powers first, then divide: } \arg(z^n) = n\arg z", r"(1+i)^2 = 2i,\qquad (1-i)^2 = -2i", r"z^n + \bar z^{\,n} = 2\,\mathrm{Re}(z^n)", r"\cos n\theta = \mathrm{Re}\,(\cos\theta + i\sin\theta)^n"],
                  "To recap. ^Take the powers first, then divide. ^For one plus {i|eye} and one minus {i|eye}, square first. ^For a sum of conjugates, take twice the real part. ^And the real part of a power gives formulas for the cosine.")
-        self.luyen([r"\frac{(\sqrt3+i)^6}{(1+i)^8}"], "Powers first, then divide.", "Your turn. Compute this quotient without expanding.", 96)
+        self.luyen([r"\left(\frac{\sqrt3-i}{-1+i}\right)^{14}"], "Be careful with the two arguments.", "Your turn. Compute this power without expanding. Be careful with the two arguments.", 96)

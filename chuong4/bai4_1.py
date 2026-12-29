@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="4.1", ten="Length, distance and angle with any inner product",
     bia=("A different", "dot product", "new lengths, new angles", r"(x,y) = 2x_1y_1 - x_1y_2 - x_2y_1 + 3x_2y_2"),
     mo_ta="Change the inner product, and lengths and angles change with it. Compute them term by term, then faster with one symmetric matrix. Then the same in three dimensions, where three products give everything.",
-    luyen="With the same inner product, find the cosine of the angle between (1, 0) and (0, 1).", dap_an="(x, y) = −1, the lengths are √2 and √3, so cos = −1/√6.",
+    luyen="With (x, y) = 2x₁y₁ − x₁y₂ − x₂y₁ + 3x₂y₂ + x₃y₃, find the distance and the cosine of the angle between x = (1, 0, 1) and y = (1, 1, 0).", dap_an="(x, y) = 1, and both lengths are √3, so cos = 1/3. The difference is (0, −1, 1), so the distance is √4 = 2.",
     the="inner product, euclidean space, norm, distance, angle, gram matrix")
 
 
@@ -43,4 +43,4 @@ class Bai4_1(Bai):
                   [r"~(u,u) = 5,\quad (u,v) = -3,\quad (v,v) = 7", (r"\cos\theta = \frac{-3}{\sqrt5\,\sqrt7} = -\frac{3}{\sqrt{35}}", LUC)], (r"d^2 = 5 + 7 - 2(-3) = 18,\quad d = 3\sqrt2", LUC), nghi=1)
         self.nho([r"|x| = \sqrt{(x,x)},\qquad d(x,y) = |x-y|", r"\cos\theta = \frac{(x,y)}{|x|\,|y|}", r"(x,y) = x^TGy:\;\; \text{compute } Gy \text{ once}", r"d(x,y)^2 = (x,x) + (y,y) - 2(x,y)"],
                  "To recap. ^Length and distance come from the inner product. ^So does the angle. ^And with the matrix G, compute G y once, and reuse it. ^And the distance needs no new product.")
-        self.luyen([r"(x,y) = 2x_1y_1 - x_1y_2 - x_2y_1 + 3x_2y_2", r"x = (1,0),\quad y = (0,1)"], "Find the cosine of the angle between x and y.", "Your turn. Same inner product. Find the cosine of the angle between these two.", 64)
+        self.luyen([r"(x,y) = 2x_1y_1 - x_1y_2 - x_2y_1 + 3x_2y_2 + x_3y_3", r"x = (1,0,1),\quad y = (1,1,0)"], "Find the distance, and the cosine of the angle.", "Your turn, in three dimensions. Find the distance between these two vectors, and the cosine of the angle.", 64)

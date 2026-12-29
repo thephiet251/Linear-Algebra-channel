@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.3", ten="Linear systems 1: Gaussian elimination on a 2×2 system",
     bia=("Gaussian", "elimination", "one row = one equation = one line", r"\left[\begin{array}{rr|r}1&2&4\\3&-1&5\end{array}\right]"),
     mo_ta="Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch the matrix, the equations and the two lines side by side. Every row operation changes all three, but never the solution. At the end: a faster way, once you are comfortable.",
-    luyen="Solve 2x + y = 7, x − 3y = 0.", dap_an="x = 3, y = 1. In row one, y has coefficient 1, so clearing y first is quickest: row two plus three times row one gives 7x = 21.",
+    luyen="Solve x + y + z = 6, x + 2y − z = 2, 2x + y + z = 7.", dap_an="R2 − R1 and R3 − 2R1 give y − 2z = −4 and −y − z = −5. Add them: −3z = −9, so z = 3, y = 2, x = 1.",
     the="gaussian elimination, system of linear equations, augmented matrix, row operations")
 
 X1, X2, Y = -4.75, 0.45, 0.95  # tâm cột ma trận, chỗ dấu bằng của cột hệ, tâm theo chiều dọc
@@ -117,4 +117,4 @@ class Bai2_3(Bai):
                   lambda: [*self.bo_tinh(), the], [td_.copy(), Flash(nghiem, color=LUC, flash_radius=0.4)], nghi=0.8)
         self.nho([r"\text{One row} = \text{one equation} = \text{one line}", r"\text{Row operations change the lines, not the solution}", r"\text{So the order is up to you: pick easy numbers}"],
                  "To recap. ^One row is one equation, and one line. ^Row operations change the lines, but never the solution. ^So the order is up to you. And from the next lesson on, we will work with the matrix alone.")
-        self.luyen([r"\left\{\begin{aligned} 2x + y &= 7\\ x - 3y &= 0\end{aligned}\right."], "Which variable would you clear first?", "Your turn. Two x plus y equals seven, and x minus three y equals zero. Which variable would you clear first?", 90)
+        self.luyen([r"\left\{\begin{aligned} x + y + z &= 6 \\ x + 2y - z &= 2 \\ 2x + y + z &= 7\end{aligned}\right."], "Same idea, one more row.", "Your turn, with one more unknown. The idea is the same: clear x from the rows below, and then clear y.", 90)

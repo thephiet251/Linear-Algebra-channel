@@ -14,12 +14,12 @@ Four one-way streets around a block, and some of the counts are missing. Write o
 1:05 Eliminate
 1:38 Which street is free?
 1:53 Solve for the pivot variables
-2:09 General solution
+2:10 General solution
 2:31 Close one street
 2:46 Remember
 3:04 Your turn
 
-Practice: Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. A camera counts x₄ = 100. Find how many leave at D, and x₁, x₂, x₃. Leave your answer in the comments!
+Practice: Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. There is no camera, but each street carries at most 800 cars. Find how many leave at D, the general solution, and the possible values of x₄. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -31,4 +31,4 @@ linear algebra, traffic flow, network flow, system of linear equations, free var
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 500 + 100 − 200 = 400 cars leave at D. x₁ = 600, x₂ = 400, x₃ = 500.
+Practice answer: 500 + 100 − 200 = 400 cars leave at D. With x₄ = t: x₁ = t + 500, x₂ = t + 300, x₃ = t + 400. Every flow is between 0 and 800, so 0 ≤ t ≤ 300.

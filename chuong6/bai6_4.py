@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="6.4", ten="Diagonalize a matrix and compute its powers",
     bia=("Compute", "A to the n", "diagonalize first", r"A^n = P\,D^n\,P^{-1}"),
     mo_ta="Diagonalize a matrix, compute any power of it, and learn to tell when a matrix cannot be diagonalized. With a shortcut that skips the inverse of P. Then a 3×3 matrix, and a square root of a matrix.",
-    luyen="Compute Aⁿ for A = [1 2; 2 1].", dap_an="λ = 3 and −1. Aⁿ = ½[3ⁿ + (−1)ⁿ, 3ⁿ − (−1)ⁿ; 3ⁿ − (−1)ⁿ, 3ⁿ + (−1)ⁿ].",
+    luyen="Compute Aⁿ for A = [4 1 −1; 2 5 −2; 1 1 2].", dap_an="λ = 3, 3, 5, and A is diagonalizable. So Aⁿ = aA + bI with 5ⁿ = 5a + b and 3ⁿ = 3a + b: a = (5ⁿ − 3ⁿ)/2 and b = (5 · 3ⁿ − 3 · 5ⁿ)/2.",
     the="diagonalization, matrix power, eigenvalues, geometric multiplicity")
 
 
@@ -44,4 +44,4 @@ class Bai6_4(Bai):
                   r"~B^2 = C:\quad B = aC + bI", r"4a + b = 2,\quad a + b = 1 \;\Rightarrow\; a = \tfrac13,\; b = \tfrac23", (r"B = \tfrac13(C + 2I) = \tfrac13" + mt("4 1 1; 1 4 1; 1 1 4"), LUC), (r"\tfrac{16+1+1}9 = 2\ \checkmark", LUC), td="A square root of a matrix", nghi=1)
         self.nho([r"A = PDP^{-1} \;\Rightarrow\; A^n = PD^nP^{-1}", r"\text{All eigenvalues different} \;\Rightarrow\; \text{diagonalizable}", r"\text{Otherwise: geometric multiplicity} = \text{algebraic multiplicity}"],
                  "To recap. ^Only D gets the power. ^If all eigenvalues are different, you can always diagonalize. ^Otherwise, each geometric multiplicity must equal the algebraic multiplicity.")
-        self.luyen([r"A = " + mt("1 2; 2 1") + r",\qquad A^n = \;?"], "Test your answer with n = 1.", "Your turn. Find A to the n. And test your answer with n equals one.", 90)
+        self.luyen([r"A = " + mt("4 1 -1; 2 5 -2; 1 1 2") + r",\qquad A^n = \;?"], "Test your answer with n = 1.", "Your turn, with a three by three. Find {A|eigh} to the n. And test your answer with n equals one.", 90)

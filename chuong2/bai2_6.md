@@ -13,7 +13,7 @@ Two receipts and three unknown prices. The prices cannot be found, but the total
 0:59 When does it work?
 1:15 Remember
 
-Practice: With the same receipts, how much are 5 coffees, 3 teas and 4 cakes? Leave your answer in the comments!
+Practice: With the same receipts, how much are 4 coffees, 1 tea and 13 cakes? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -25,4 +25,4 @@ linear algebra, system of linear equations, linear combination, word problem, ap
 
 ## Pinned comment (post after a few days)
 
-Practice answer: That is receipt 1 plus receipt 2: 19 + 17 = 36 dollars.
+Practice answer: a(2, 1, 3) + b(3, 2, 1) = (4, 1, 13) gives a = 5 and b = −2, and the cakes match: 15 − 2 = 13. The total is 5 · 19 − 2 · 17 = 61 dollars.

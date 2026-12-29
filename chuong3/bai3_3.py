@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="3.3", ten="Coordinates of a vector in another basis",
     bia=("Coordinates in", "a new basis", "same arrow, new numbers", r"[v]_E = \begin{bmatrix}2\\3\end{bmatrix}"),
     mo_ta="The same vector has different coordinates in a different basis. Find them in the plane, then for a polynomial, by matching the easiest coefficient first. And go back from coordinates to the vector.",
-    luyen="E = {(1, 1), (1, −1)}. Find the coordinates of v = (5, 1).", dap_an="[v]_E = (3, 2), because 3(1, 1) + 2(1, −1) = (5, 1).",
+    luyen="E = {(1, 1, 0), (0, 1, 1), (1, 0, 1)}. Find the coordinates of v = (3, 4, 5).", dap_an="a + c = 3, a + b = 4, b + c = 5. Add all three: a + b + c = 6, so [v]_E = (1, 3, 2).",
     the="coordinates, basis, vector space, polynomials")
 
 
@@ -46,4 +46,4 @@ class Bai3_3(Bai):
                   r"~[g]_E = (1,\,-2,\,4)^T,\qquad g = \;?", r"g = 1(x^2+1) - 2(x+1) + 4\cdot1", (r"g = x^2 - 2x + 3", LUC), td="From coordinates to the vector", nghi=0.8)
         self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{The order of the basis vectors matters}", r"\text{Match the easiest coefficient first}"],
                  "To recap. ^Coordinates are the weights of the basis vectors. ^Their order matters. ^And match the easiest coefficient first.")
-        self.luyen([r"E = \{(1,1),\,(1,-1)\},\quad v = (5,1)"], "Find the coordinates of v in E.", "Your turn. Find the coordinates of v in this basis.", 84)
+        self.luyen([r"E = \{(1,1,0),\,(0,1,1),\,(1,0,1)\}", r"v = (3,4,5)"], "Find the coordinates of v in E.", "Your turn, in space. Find the coordinates of v in this basis.", 84)

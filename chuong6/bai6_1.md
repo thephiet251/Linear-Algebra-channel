@@ -15,8 +15,9 @@ See what an eigenvector is, find eigenvalues with the characteristic equation, t
 1:13 With a parameter
 1:31 Given the eigenvalue
 1:51 Remember
+2:07 Your turn
 
-Practice: Find the eigenvalues and eigenvectors of [1 2; 2 1]. Leave your answer in the comments!
+Practice: Find the eigenvalues and eigenvectors of [2 1 4; 0 3 1; 0 0 5]. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -28,4 +29,4 @@ linear algebra, eigenvalue, eigenvector, characteristic polynomial, trace, deter
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Trace 2, determinant −3: λ = 3 with (1, 1), and λ = −1 with (1, −1).
+Practice answer: det(A − λI) = (2 − λ)(3 − λ)(5 − λ), so λ = 2 with (1, 0, 0), λ = 3 with (1, 1, 0), and λ = 5 with (3, 1, 2).

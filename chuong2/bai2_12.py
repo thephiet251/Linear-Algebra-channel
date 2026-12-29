@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.12", ten="Markov chains: where do the customers end up?",
     bia=("Markov", "steady state", "inflow = outflow", r"M = " + mt("0.8 0.1; 0.2 0.9")),
     mo_ta="Two coffee shops trade customers every month. Build the Markov matrix, learn to write it straight from the arrows, watch the numbers settle, and find the steady state two ways. Then do the same for three shops.",
-    luyen="Each month 30% of A's customers move to B, and 10% of B's move to A. There are 800 in total. What is the steady state?", dap_an="0.3a = 0.1b and a + b = 800, so a = 200 and b = 600.",
+    luyen="Three shops, 1500 customers. Each month 20% of A move to B, 10% of B move to A, 10% of B move to C, 10% of C move to A, and 30% of C move to B. Write M and find the steady state.", dap_an="M = [0.8 0.1 0.1; 0.2 0.8 0.3; 0 0.1 0.6]. Balance C: 0.4c = 0.1b, so b = 4c. Balance A: 0.2a = 0.1b + 0.1c, so a = 2.5c. The total is 1500, so (a, b, c) = (500, 800, 200).",
     the="markov chain, transition matrix, steady state, application")
 
 
@@ -89,4 +89,4 @@ class Bai2_12(Bai):
                   (r"\text{A:}\;\; 0.3a = 0.1b + 0.3c", XANH), (r"0.3a = 0.1(10 - a) + 0.6 \;\Rightarrow\; a = 4", XANH), (r"(a,b,c) = (4,\,6,\,2)", LUC), nghi=0.9)
         self.nho([r"\text{Entry of } M: \text{ column = from, row = to}", r"\text{Each column of } M \text{ adds up to } 1", r"\text{After } n \text{ steps: } M^n x_0", r"\text{Steady state: } Mx = x, \text{ or inflow} = \text{outflow}"],
                  "To recap. ^Column is from, row is to. ^Each column of a Markov matrix adds up to one. ^After n steps, multiply by M to the n. ^And at the steady state, inflow equals outflow.")
-        self.luyen([r"\text{A} \to \text{B}: 30\% \qquad \text{B} \to \text{A}: 10\%", r"\text{Total: } 800"], "Find the steady state.", "Your turn. Thirty percent move from A to B, ten percent from B to A, and there are eight hundred customers. Find the steady state.", 64)
+        self.luyen([r"\text{A} \to \text{B}: 20\% \qquad \text{B} \to \text{A}: 10\% \qquad \text{B} \to \text{C}: 10\%", r"\text{C} \to \text{A}: 10\% \qquad \text{C} \to \text{B}: 30\%", r"\text{Total: } 1500"], "Write M from the arrows, then find the steady state.", "Your turn, with three shops. Write the matrix from the arrows, and then find the steady state for fifteen hundred customers.", 64)

@@ -19,7 +19,7 @@ Solve z² − (3 + i)z + 4 + 3i = 0. The hard part is the square root of a compl
 2:50 Fourth roots of −4
 3:23 Remember
 
-Practice: Solve (a) z² − 3z + 3 + i = 0, (b) z³ = −8. Leave your answer in the comments!
+Practice: Solve (a) z² − (3 − 2i)z + 5 − 5i = 0, (b) z⁴ = −8 + 8√3 i. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -31,4 +31,4 @@ linear algebra, complex numbers, quadratic equation, discriminant, square root o
 
 ## Pinned comment (post after a few days)
 
-Practice answer: (a) Δ = −3 − 4i = (1 − 2i)², so z = 2 − i or z = 1 + i. (b) Modulus 2, arguments π/3, π, 5π/3, so z = 1 + i√3, −2, 1 − i√3.
+Practice answer: (a) Δ = −15 + 8i = (1 + 4i)², so z = 2 + i or z = 1 − 3i. (b) Modulus 16, argument 2π/3, so z has modulus 2 and arguments π/6 + kπ/2: z = √3 + i, −1 + √3 i, −√3 − i, 1 − √3 i.

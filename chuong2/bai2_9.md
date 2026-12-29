@@ -18,7 +18,7 @@ Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomia
 2:25 High powers: find the pattern
 2:44 Remember
 
-Practice: Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3]. Leave your answer in the comments!
+Practice: Compute f(A) for f(x) = x² − x − 2 and A = [1 2 0; 0 1 1; 1 0 2]. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -30,4 +30,4 @@ linear algebra, matrix multiplication, matrix polynomial, trace, transpose, work
 
 ## Pinned comment (post after a few days)
 
-Practice answer: f(A) = (A − I)(A + I) = [0 2; 0 2]·[2 2; 0 4] = [0 8; 0 8].
+Practice answer: f(A) = (A − 2I)(A + I) = [−1 2 0; 0 −1 1; 1 0 0]·[2 2 0; 0 2 1; 1 0 3] = [−2 2 2; 1 −2 2; 2 2 0].

@@ -19,7 +19,7 @@ The three row operations, and how to use them to bring any matrix to row echelon
 3:00 Column 3: skip
 3:12 REF reached
 3:24 Part 2: make the last pivot 1
-3:36 Clear above the last pivot
+3:37 Clear above the last pivot
 4:00 Clear above the second pivot
 4:16 RREF reached
 4:33 No 1? Make one
@@ -27,7 +27,7 @@ The three row operations, and how to use them to bring any matrix to row echelon
 5:29 Remember
 5:52 Your turn
 
-Practice: Bring [1 2 1 4; 2 5 1 9; 1 3 1 6] to REF, then to RREF. Leave your answer in the comments!
+Practice: Bring [2 4 1 1 1; 1 2 1 0 2; 3 6 1 2 4] to REF, then to RREF. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -39,4 +39,4 @@ linear algebra, row operations, elementary row operations, gaussian elimination,
 
 ## Pinned comment (post after a few days)
 
-Practice answer: REF: [1 2 1 4; 0 1 −1 1; 0 0 1 1]. RREF: [1 0 0 −1; 0 1 0 2; 0 0 1 1]. Your REF may look different, but the RREF must be the same.
+Practice answer: Swap the first two rows, then clear: REF [1 2 1 0 2; 0 0 −1 1 −3; 0 0 0 0 4]. RREF: [1 2 0 1 0; 0 0 1 −1 0; 0 0 0 0 1]. Your REF may look different, but the RREF must be the same.

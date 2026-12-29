@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="6.2", ten="Eigenvalues of a 3 by 3 matrix, long way and shortcut",
     bia=("3×3 eigenvalues", "without the cubic", "look at A − I", r"\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}"),
     mo_ta="Find the eigenvalues and eigenspaces of a 3 by 3 matrix. First with a determinant that factors nicely, then with a shortcut that never writes a cubic. Plus matrices with zeros in a column, and triangular ones.",
-    luyen="Find the eigenvalues of [5 2 2; 2 5 2; 2 2 5].", dap_an="A − 3I has rank 1, so 3 counts twice. The trace is 15, so the last one is 9.",
+    luyen="Find the eigenvalues and eigenspaces of [4 1 −1; 2 5 −2; 1 1 2].", dap_an="A − 3I has rank 1, so 3 counts twice, and its eigenspace is the plane x + y − z = 0. The trace is 11, so the last one is 5, with eigenvector (1, 2, 1).",
     the="eigenvalue, eigenspace, characteristic polynomial, 3x3 matrix, trace")
 
 
@@ -40,4 +40,4 @@ class Bai6_2(Bai):
         self.canh("^And if a matrix is triangular, the eigenvalues are simply the diagonal entries.", "~" + mt("2 7 1; 0 5 4; 0 0 3") + r":\;\; \lambda = 2,\, 5,\, 3", nghi=0.8)
         self.nho([r"\text{Factor before you expand}", r"\lambda_1 + \lambda_2 + \lambda_3 = \mathrm{tr}\,A,\quad \lambda_1\lambda_2\lambda_3 = \det A", r"\text{All rows add up to } s \;\Rightarrow\; s \text{ is an eigenvalue, with } (1,1,1)", r"\text{Zeros below a corner: that entry, plus a } 2\times2 \text{ block}"],
                  "To recap. ^Factor before you expand. ^The trace gives the last eigenvalue for free. ^If every row has the same sum, that sum is an eigenvalue. ^And zeros in a column leave only a two by two block.")
-        self.luyen([mt("5 2 2; 2 5 2; 2 2 5")], "Find the three eigenvalues.", "Your turn. Find the three eigenvalues, without a cubic.", 84)
+        self.luyen([mt("4 1 -1; 2 5 -2; 1 1 2")], "Find the eigenvalues and the eigenspaces.", "Your turn. This one is not symmetric. Find the eigenvalues without a cubic, and then the eigenspaces.", 84)

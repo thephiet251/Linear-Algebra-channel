@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.15", ten="Determinant rules, and when a matrix is invertible",
     bia=("Determinant", "rules", "watch out for det(3A)", r"\det(3A^2B^T) = \;?"),
     mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.",
-    luyen="A is 3×3 with det A = 4. Find det(2A⁻¹).", dap_an="2³ · 1/4 = 2.",
+    luyen="A and B are 4×4 with det A = 2 and det B = −4. Find det(−2AᵀB⁻¹A²).", dap_an="(−2)⁴ · 2 · (−1/4) · 2² = 16 · (−2) = −32. The size is 4, so the factor −2 comes out four times.",
     the="determinant properties, inverse, invertible matrix, parameter")
 
 
@@ -43,4 +43,4 @@ class Bai2_15(Bai):
                   r"\det\begin{bmatrix}a\\b\\c\end{bmatrix} = 5", r"\det\begin{bmatrix}2a\\b\\c+3a\end{bmatrix} = \;?", None, None, (r"= 2\cdot5 = 10", LUC), td="When the rows change", nghi=0.9)
         self.nho([r"\det(AB) = \det A\cdot\det B,\quad \det A^T = \det A", r"\det(kA) = k^n\det A \;\text{ for an } n\times n \text{ matrix}", r"\det A^{-1} = \tfrac{1}{\det A},\quad \text{invertible} \iff \det A \neq 0"],
                  "To recap. ^Products multiply, and transposes change nothing. ^A number k comes out as k to the n. ^And a matrix is invertible exactly when its determinant is not zero.")
-        self.luyen([r"A \text{ is } 3\times3,\quad \det A = 4", r"\det(2A^{-1}) = \;?"], "Mind the trap.", "Your turn. Mind the trap.", 76)
+        self.luyen([r"A, B \text{ are } 4\times4,\quad \det A = 2,\quad \det B = -4", r"\det(-2A^TB^{-1}A^2) = \;?"], "Mind the size, and the sign.", "Your turn. Mind the size of the matrices, and mind the sign.", 76)

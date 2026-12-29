@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.16", ten="Linear systems 7: with the inverse, determinant and rank",
     bia=("Linear systems", "revisited", "inverse, determinant, rank", r"x = A^{-1}b"),
     mo_ta="Back to linear systems, now with more tools. Solve with the inverse when the right side changes, use the determinant to test for a unique solution, find a single unknown with Cramer's rule, and count solutions with the rank.",
-    luyen="For which m does mx + y = 1, 4x + my = 2 have exactly one solution? What happens for the other values of m?", dap_an="det = m² − 4, so one solution when m ≠ ±2. When m = 2 there are infinitely many, and when m = −2 there is none.",
+    luyen="For which m does mx + y + z = 1, x + my + z = 1, x + y + mz = −2 have exactly one solution? What happens for the other values of m?", dap_an="det = (m − 1)²(m + 2), so one solution when m ≠ 1 and m ≠ −2. When m = 1, the rows say 1 = −2: no solution. When m = −2, both ranks are 2, so there are infinitely many: (t, t, 1 + t).",
     the="system of linear equations, inverse matrix, determinant, cramer's rule, rank, Rouché–Capelli theorem, homogeneous system")
 
 
@@ -38,4 +38,4 @@ class Bai2_16(Bai):
                   [r"~\left[\begin{array}{ccc|c}1&1&1&2\\0&1&2&3\\0&0&m^2-4&m-2\end{array}\right]", (r"m = 2:\;\; r(A) = r(A|b) = 2,\;\; 3 - 2 = 1 \text{ free unknown}", LUC)], (r"m = -2:\;\; r(A) = 2,\;\; r(A|b) = 3,\;\; \text{no solution}", DO), nghi=0.9)
         self.nho([r"\text{Solve one system: eliminate}", r"\text{Same } A, \text{ new } b:\; x = A^{-1}b", r"\text{Exactly one solution?}\; \det A \neq 0", r"\text{How many solutions? Compare ranks}"],
                  "To recap, choose the tool by the question. ^To solve one system, eliminate. ^If only the right side changes, use the inverse. ^If you are asked about a unique solution, use the determinant. ^And to count the solutions, compare the ranks.")
-        self.luyen([r"\left\{\begin{aligned} mx + y &= 1\\ 4x + my &= 2\end{aligned}\right."], "One solution for which m? And the other values?", "Your turn. For which m is there exactly one solution? And what happens for the other values of m?", 90)
+        self.luyen([r"\left\{\begin{aligned} mx + y + z &= 1 \\ x + my + z &= 1 \\ x + y + mz &= -2\end{aligned}\right."], "One solution for which m? And the other values?", "Your turn, with m in every equation. For which m is there exactly one solution? And what happens for the other values of m?", 90)

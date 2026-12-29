@@ -16,8 +16,9 @@ Find the matrix that turns F-coordinates into E-coordinates, first from the defi
 1:13 Three bases
 1:33 Find the basis E
 1:52 Remember
+2:09 Your turn
 
-Practice: P(E←F) = [2 0; 0 3] and P(F←G) = [1 1; 0 1]. Find P(E←G). Leave your answer in the comments!
+Practice: P(E←F) = [1 1 0; 0 1 1; 0 0 1] and P(G←F) = [1 0 0; 1 1 0; 0 0 1]. Find P(E←G). Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -29,4 +30,4 @@ linear algebra, change of basis, transition matrix, coordinates, worked example,
 
 ## Pinned comment (post after a few days)
 
-Practice answer: P(E←G) = P(E←F) P(F←G) = [2 2; 0 3].
+Practice answer: P(F←G) is the inverse of P(G←F): [1 0 0; −1 1 0; 0 0 1]. So P(E←G) = P(E←F) P(F←G) = [0 1 0; −1 1 1; 0 0 1].

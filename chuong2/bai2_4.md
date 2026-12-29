@@ -16,9 +16,10 @@ One 3×3 system, solved three ways. Way 1 follows the textbook order and writes 
 3:25 Your turn
 
 Practice:
-2x₁ + 5x₂ + 3x₃ = 9
-3x₁ + x₂ + 2x₃ = 3
-5x₁ + 2x₂ + 4x₃ = 5
+2x₁ + 3x₂ + x₃ + 2x₄ = 9
+x₁ + 2x₂ − x₃ + x₄ = 7
+3x₁ + x₂ + 2x₃ − x₄ = 2
+x₁ + x₂ + x₃ + 3x₄ = 5
 Which pivot would you pick first? Tell me in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
@@ -31,4 +32,4 @@ linear algebra, gaussian elimination, pivot, 3x3 system, augmented matrix, row o
 
 ## Pinned comment (post after a few days)
 
-Practice answer: x₁ = 1, x₂ = 2, x₃ = −1. The easiest pivot is the 1 in row two, under x₂. Row three minus twice row two gives −x₁ = −1 right away.
+Practice answer: x₁ = 1, x₂ = 2, x₃ = −1, x₄ = 1. An easy first pivot is the 1 under x₁ in row two, or the 1 under x₃ in row one. No fractions either way.

@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="3.5", ten="Basis and dimension of a subspace",
     bia=("Basis of a", "subspace", "span and null space", r"\dim F = n - r"),
     mo_ta="Two kinds of subspaces: a span and the solutions of a homogeneous system. Find a basis and the dimension of each, and test whether a vector belongs. Then a null space in four dimensions, and how to tell that a set is a subspace.",
-    luyen="In R⁴, what is the dimension of the solutions of x₁ + x₂ = 0, x₃ − x₄ = 0?", dap_an="4 − 2 = 2. A basis is (1, −1, 0, 0), (0, 0, 1, 1).",
+    luyen="In R⁵, find a basis of the solutions of x₁ + x₂ + x₅ = 0, x₃ − x₄ + x₅ = 0, x₁ + x₂ + x₃ − x₄ + 2x₅ = 0.", dap_an="The third equation is the sum of the first two, so the rank is 2 and the dimension is 5 − 2 = 3. A basis is (−1, 1, 0, 0, 0), (0, 0, 1, 1, 0), (−1, 0, −1, 0, 1).",
     the="subspace, span, null space, basis, dimension")
 
 
@@ -49,4 +49,4 @@ class Bai3_5(Bai):
                   r"0 \in F", r"x, y \in F \;\Rightarrow\; x + y \in F", r"x \in F \;\Rightarrow\; kx \in F", (r"x_1 + 2x_2 - x_3 = 0 \quad \checkmark", LUC), (r"x_1 + 2x_2 - x_3 = 1 \quad \times", DO), td="Is it a subspace?", nghi=0.9)
         self.nho([r"\text{Span: row reduce, keep the nonzero rows}", r"AX = 0:\; \text{one basis vector per free variable}", r"\dim \mathrm{Null}(A) = n - r(A)"],
                  "To recap. ^For a span, row reduce, and keep the nonzero rows. ^For a homogeneous system, you get one basis vector per free variable. ^The dimension is n minus the rank.")
-        self.luyen([r"\{x \in \mathbb{R}^4 : x_1 + x_2 = 0,\;\; x_3 - x_4 = 0\}"], "What is the dimension? Give a basis.", "Your turn. What is the dimension of this subspace? And can you give a basis?", 72)
+        self.luyen([r"\left\{\begin{aligned} x_1 + x_2 + x_5 &= 0 \\ x_3 - x_4 + x_5 &= 0 \\ x_1 + x_2 + x_3 - x_4 + 2x_5 &= 0\end{aligned}\right.", r"x \in \mathbb{R}^5"], "What is the dimension? Give a basis.", "Your turn, in five dimensions. What is the dimension of this subspace? Be careful, count the pivots, not the equations. And can you give a basis?", 72)

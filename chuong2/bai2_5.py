@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.5", ten="Linear systems 3: none, one, or infinitely many solutions",
     bia=("How many", "solutions?", "none, one, infinitely many", r"0 = 4 \;?\qquad 0 = 0 \;?"),
     mo_ta="See why a system has no solution, one solution, or infinitely many, on the lines and in the matrix. Then the key skill: choose the free variables and write the general solution, step by step. At the end, a system with a parameter m.",
-    luyen="Discuss the system x + 2y = 3, 2x + my = 6. When there are infinitely many solutions, write the general solution.", dap_an="Row two minus twice row one gives (m − 4)y = 0. If m ≠ 4, there is one solution: x = 3, y = 0. If m = 4, the row vanishes, y = t is free, and the general solution is (3 − 2t, t).",
+    luyen="Discuss the system x + y − z = 1, 2x + 3y + mz = 3, x + my + 3z = 2. When there are infinitely many solutions, write the general solution.", dap_an="Elimination gives (m + 3)(m − 2)z = m − 2 in the last row. If m ≠ 2 and m ≠ −3, there is one solution. If m = −3, it says 0 = −5: no solution. If m = 2, z = t is free, and the general solution is (5t, 1 − 4t, t).",
     the="system of linear equations, number of solutions, free variable, general solution, parameter, homogeneous system")
 
 HE = r"\left\{\begin{aligned} %s \\ %s \end{aligned}\right."
@@ -118,4 +118,4 @@ class Bai2_5(Bai):
                   r"\text{Right side } 0:\;\; x = y = z = 0 \text{ always works}", (r"\text{Other solutions} \iff \text{a free variable}", CAM), (r"m = \pm2", LUC), td="Homogeneous systems", nghi=0.8)
         self.nho([r"0 = \text{nonzero}:\; \text{no solution}", r"\text{No pivot in the column: free variable}", r"\text{Name the free variables } s, t \text{, solve for the others}", r"\text{free variables} = \text{unknowns} - \text{pivots}"],
                  "To recap. ^A row that says zero equals something else means no solution. ^A column without a pivot means a free variable. ^Name the free variables, solve for the pivot variables, and write everything together. ^And count: unknowns minus pivots. Later, with inverses and determinants, we will come back to linear systems.")
-        self.luyen([HE % ("x + 2y &= 3", "2x + my &= 6")], "How many solutions? Write the general solution.", "Your turn. How many solutions are there, depending on m? And when there are infinitely many, write the general solution.", 90)
+        self.luyen([r"\left\{\begin{aligned} x + y - z &= 1 \\ 2x + 3y + mz &= 3 \\ x + my + 3z &= 2\end{aligned}\right."], "How many solutions? Write the general solution.", "Your turn. Now m appears twice. How many solutions are there, depending on m? And when there are infinitely many, write the general solution.", 90)

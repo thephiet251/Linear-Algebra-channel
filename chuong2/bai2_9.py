@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.9", ten="Matrix multiplication and matrix polynomials",
     bia=("Polynomial", "of a matrix", "factor it first", r"f(A) = A^2 - 3A + 2I"),
     mo_ta="Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a picture of why AB and BA differ, a shortcut for the trace of ABᵀ, and a high power found from its pattern.",
-    luyen="Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3].", dap_an="f(A) = (A − I)(A + I) = [0 2; 0 2]·[2 2; 0 4] = [0 8; 0 8].",
+    luyen="Compute f(A) for f(x) = x² − x − 2 and A = [1 2 0; 0 1 1; 1 0 2].", dap_an="f(A) = (A − 2I)(A + I) = [−1 2 0; 0 −1 1; 1 0 0]·[2 2 0; 0 2 1; 1 0 3] = [−2 2 2; 1 −2 2; 2 2 0].",
     the="matrix multiplication, matrix polynomial, trace, transpose")
 
 
@@ -80,4 +80,4 @@ class Bai2_9(Bai):
                   [r"~A = " + mt("1 2; 0 1") + r",\quad A^2 = " + mt("1 4; 0 1")], r"A^3 = " + mt("1 6; 0 1"), (r"A^n = " + mt("1 2n; 0 1"), LUC), (r"n = 2027:\;\; 2n = 4054", CAM), td="High powers: find the pattern", nghi=0.9)
         self.nho([r"(AB)_{ij} = \text{row } i \text{ of } A \cdot \text{column } j \text{ of } B", r"\text{Order matters: } AB \ne BA \text{ in general}", r"\text{In } f(A), \; c \text{ becomes } cI. \text{ Factor } f \text{ first when you can}", r"\text{High power: compute } A^2,\, A^3 \text{ and find the pattern}"],
                  "To recap. ^Row times column. ^Order matters. ^In a polynomial, a constant becomes a multiple of the identity, and factoring first saves work. ^And for a high power, look for the pattern.")
-        self.luyen([r"f(x) = x^2 - 1,\quad A = " + mt("1 2; 0 3")], "Compute f(A).", "Your turn. Compute f of A, with just one multiplication.", 76)
+        self.luyen([r"f(x) = x^2 - x - 2,\quad A = " + mt("1 2 0; 0 1 1; 1 0 2")], "Compute f(A).", "Your turn, with a three by three matrix. Compute f of A, with just one multiplication.", 76)

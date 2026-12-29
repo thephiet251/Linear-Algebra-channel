@@ -13,8 +13,9 @@ Find the orthogonal projection of a vector onto a plane and the distance to it. 
 0:36 Way 2: remove the normal component
 1:08 With weights
 1:40 Remember
+1:52 Your turn
 
-Practice: Project (3, 3, 0) onto the plane x₁ + x₂ + x₃ = 0. Leave your answer in the comments!
+Practice: Project x = (1, 4, 1, 0) onto F = span{(1, 1, 0, 0), (0, 1, 1, 1)} in R⁴, and find the distance from x to F. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -26,4 +27,4 @@ linear algebra, orthogonal projection, distance to a plane, normal vector, eucli
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (1, 1, −2).
+Practice answer: 2a + b = 5 and a + 3b = 5 give a = 2, b = 1. The projection is (2, 3, 1, 1), and the distance is |(−1, 1, 0, −1)| = √3.

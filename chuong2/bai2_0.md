@@ -17,7 +17,7 @@ Everything you need before working with matrices: read the size and the entries,
 2:22 Symmetric matrices
 2:39 Remember
 
-Practice: A = [1 2; 3 4] and B = [0 1; 5 2]. Find 3A − Bᵀ and its trace. Leave your answer in the comments!
+Practice: A = [1 2 0; 3 1 4; 0 5 2] and B = [2 1 3; 0 1 1; 4 2 1]. Find 3A − 2Bᵀ and its trace. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -29,4 +29,4 @@ linear algebra, matrix, matrix addition, scalar multiplication, transpose, trace
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 3A − Bᵀ = [3 6; 9 12] − [0 5; 1 2] = [3 1; 8 10]. The trace is 3 · 5 − 2 = 13.
+Practice answer: 3A − 2Bᵀ = [−1 6 −8; 7 1 8; −6 13 4]. The trace is 3 · 4 − 2 · 4 = 4, and you can find it before the matrix.

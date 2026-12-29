@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.8", ten="Linear systems 6: currents in a two-loop circuit",
     bia=("Circuit", "currents", "three equations", r"I_1 = I_2 + I_3"),
     mo_ta="Use Kirchhoff's laws to turn a two-loop circuit into a linear system. Walk around each loop, stop at every element, and see whether the voltage rises or drops. Then solve it by elimination, and check the answer with equivalent resistance.",
-    luyen="Same circuit, but with a 20 V battery. What are the currents?", dap_an="Everything doubles: I₁ = 6, I₂ = 4, I₃ = 2 amps.",
+    luyen="Same circuit, but the right branch also has a 10 V battery in series with the 2 Ω resistor, plus side on top. What are the currents?", dap_an="The node gives I₁ = I₂ + I₃. Left loop: 10 − 2I₁ − 4I₃ = 0. Right loop: −2I₂ − 10 + 4I₃ = 0. So I₁ = 1, I₂ = −1, I₃ = 2 amps. The minus sign means that I₂ really flows the other way.",
     the="kirchhoff laws, electric circuit, system of linear equations, application")
 
 
@@ -148,4 +148,4 @@ class Bai2_8(Bai):
                   lambda: [*[FadeOut(m) for m in self.mobjects if m.z_index > -10 and m is not self.td and m.get_center()[0] < 0 and m not in self.dong], *self.xoa(), self.bang(), r"\frac{2\cdot4}{2+4} = \tfrac43\ \Omega"], r"2 + \tfrac43 = \tfrac{10}{3}\ \Omega", (r"I_1 = 10 : \tfrac{10}{3} = 3 \text{ A}\ \checkmark", LUC), td="Check: equivalent resistance", nghi=0.8)
         self.nho([r"\text{Node: current in} = \text{current out}", r"\text{Loop: all voltage changes add up to } 0", r"\text{Battery from } - \text{ to } +:\; +V", r"\text{Resistor: } -RI \text{ with the current, } +RI \text{ against it}"],
                  "To recap. ^At a node, current in equals current out. ^Around a loop, all the voltage changes add up to zero. ^A battery, from minus to plus, is a rise. ^A resistor is a drop when you walk with the current, and a rise when you walk against it.")
-        self.luyen([r"10 \text{ V} \;\longrightarrow\; 20 \text{ V}"], "What are the three currents now?", "Your turn. Change the battery to twenty volts. What are the currents now? You can answer without solving again.", 90)
+        self.luyen([r"\text{Right branch: add a } 10 \text{ V battery, } + \text{ on top}", r"I_1,\quad I_2,\quad I_3 = \;?"], "Walk around the right loop again: rise or drop?", "Your turn. Put a second ten volt battery in the right branch, with the plus side on top. Walk around the right loop again. Is the new battery a rise, or a drop? Then find the three currents.", 64)

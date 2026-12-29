@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="5.1", ten="Kernel and image of a linear map",
     bia=("Kernel and", "image", "what vanishes, what remains", r"\dim\ker f + \dim\mathrm{im}\,f = n"),
     mo_ta="What does a linear map send to zero, and what can it reach? See the kernel and the image, test vectors with a parameter, and get both dimensions from one rank. Then an image question in three dimensions: solve two equations, test the third.",
-    luyen="f(x₁, x₂) = (x₁ − 3x₂, 2x₁ − 6x₂). Find the dimensions of the kernel and the image.", dap_an="The rank is 1, so dim im f = 1 and dim ker f = 2 − 1 = 1. The kernel is spanned by (3, 1).",
+    luyen="f(x) = (x₁ + 2x₂ + x₄, 2x₁ + 4x₂ + x₃ + x₄, 3x₁ + 6x₂ + x₃ + 2x₄). Find the dimensions of the kernel and the image, and m so that (1, 1, m) is in the image.", dap_an="Row three is row one plus row two, so the rank is 2: dim im f = 2 and dim ker f = 4 − 2 = 2. The kernel is spanned by (−2, 1, 0, 0) and (−1, 0, 1, 1). And m = 1 + 1 = 2.",
     the="linear transformation, kernel, image, rank nullity theorem")
 
 
@@ -45,4 +45,4 @@ class Bai5_1(Bai):
                   r"f(x_1,x_2) = (x_1 + x_2,\;\; x_1 + 2x_2,\;\; 2x_1 - x_2)", r"(3,4,m) \in \mathrm{im}\,f \,?", (r"x_1 + x_2 = 3,\quad x_1 + 2x_2 = 4 \;\Rightarrow\; x_2 = 1,\; x_1 = 2", XANH), (r"m = 2\cdot2 - 1 = 3", LUC), td="Solve two, test the third", nghi=0.9)
         self.nho([r"x \in \ker f:\; \text{plug in and get } 0", r"y \in \mathrm{im}\,f:\; \text{the system } f(x) = y \text{ has a solution}", r"\dim\ker f + \dim\mathrm{im}\,f = n,\quad \dim\mathrm{im}\,f = r(A)"],
                  "To recap. ^For the kernel, plug in and get zero. ^For the image, a system must have a solution. ^And find only the rank. The other dimension is a subtraction.")
-        self.luyen([r"f(x_1,x_2) = (x_1 - 3x_2,\; 2x_1 - 6x_2)"], "Find the dimensions of the kernel and the image.", "Your turn. What are the dimensions of the kernel and the image?", 72)
+        self.luyen([r"A = " + mt("1 2 0 1; 2 4 1 1; 3 6 1 2") + r",\qquad f(x) = Ax", r"(1,1,m) \in \mathrm{im}\,f \,?"], "Find both dimensions, and m.", "Your turn, from four dimensions to three. What are the dimensions of the kernel and the image? And for which m is this vector in the image?", 72)

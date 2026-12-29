@@ -13,7 +13,7 @@ Project onto a plane and reflect across it, using nothing but the normal vector.
 1:18 High powers for free
 1:41 Remember
 
-Practice: Project (1, 2, 3) onto the plane x₁ + x₂ + x₃ = 0. Leave your answer in the comments!
+Practice: Plane x₁ − 2x₂ + 2x₃ = 0, v = (5, 1, 3). Find Pv, Sv, and P²⁰²⁶v + S²⁰²⁷v. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -25,4 +25,4 @@ linear algebra, orthogonal projection matrix, reflection matrix, plane, linear t
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (−1, 0, 1).
+Practice answer: v · n = 9 and n · n = 9, so Pv = v − n = (4, 3, 1) and Sv = v − 2n = (3, 5, −1). P²⁰²⁶ = P and S²⁰²⁷ = S, so the sum is (7, 8, 0).

@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="5.5", ten="Projection and reflection across a plane in 3D",
     bia=("Reflect across", "a plane", "using only its normal", r"P = I - \frac{nn^T}{n\cdot n}"),
     mo_ta="Project onto a plane and reflect across it, using nothing but the normal vector. Then turn both into matrices, with quick checks that catch mistakes, and high powers for free.",
-    luyen="Project (1, 2, 3) onto the plane x₁ + x₂ + x₃ = 0.", dap_an="Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (−1, 0, 1).",
+    luyen="Plane x₁ − 2x₂ + 2x₃ = 0, v = (5, 1, 3). Find Pv, Sv, and P²⁰²⁶v + S²⁰²⁷v.", dap_an="v · n = 9 and n · n = 9, so Pv = v − n = (4, 3, 1) and Sv = v − 2n = (3, 5, −1). P²⁰²⁶ = P and S²⁰²⁷ = S, so the sum is (7, 8, 0).",
     the="orthogonal projection matrix, reflection matrix, plane, linear transformation")
 
 
@@ -40,4 +40,4 @@ class Bai5_5(Bai):
                   (r"P^2 = P", LUC), (r"S^2 = I", DO), (r"P^{100} = P", LUC), (r"S^{100} = I,\qquad S^{101} = S", DO), td="High powers for free", nghi=0.9)
         self.nho([r"\text{Projection}:\; v - \frac{v\cdot n}{n\cdot n}\,n,\qquad P = I - \frac{nn^T}{n\cdot n}", r"\text{Reflection}:\; v - 2\,\frac{v\cdot n}{n\cdot n}\,n,\qquad S = 2P - I", r"\text{Check}:\; \mathrm{tr}\,P = 2,\;\; \mathrm{tr}\,S = 1"],
                  "To recap. ^Remove the normal component once to project. ^Remove it twice to reflect. ^And check the trace.")
-        self.luyen([r"x_1 + x_2 + x_3 = 0,\qquad v = (1,2,3)"], "Find the projection of v onto the plane.", "Your turn. Find the projection of v onto this plane.", 80)
+        self.luyen([r"x_1 - 2x_2 + 2x_3 = 0,\qquad v = (5,1,3)", r"Pv,\qquad Sv,\qquad P^{2026}v + S^{2027}v"], "P projects onto the plane, S reflects across it.", "Your turn. Find the projection of v, its reflection, and then this sum with two huge powers.", 80)

@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="5.4", ten="Rotation and reflection matrices in the plane",
     bia=("Rotate, then", "reflect", "one matrix for both", r"SR = \frac15\begin{bmatrix}4&-3\\-3&-4\end{bmatrix}"),
     mo_ta="Build the matrix of a rotation and of a reflection by asking where e₁ and e₂ go, then combine them into one matrix. Plus a one-line formula for any reflection, and rotations with complex numbers.",
-    luyen="Find the matrix of the orthogonal projection onto the line y = x.", dap_an="uuᵀ/(u·u) with u = (1, 1) gives ½[1 1; 1 1].",
+    luyen="Reflect across y = x, then across y = 2x. Find the matrix. What single move is it?", dap_an="S₁ = [0 1; 1 0] and S₂ = ⅕[−3 4; 4 3]. S₂S₁ = ⅕[4 −3; 3 4]. That is a rotation, by the angle θ with cos θ = 4/5 and sin θ = 3/5.",
     the="rotation matrix, reflection matrix, linear transformation, composition")
 
 
@@ -42,4 +42,4 @@ class Bai5_4(Bai):
                   r"\tfrac12" + mt(r"1 -\sqrt3; \sqrt3 1") + r"\begin{bmatrix}\sqrt3\\1\end{bmatrix} = \begin{bmatrix}0\\2\end{bmatrix}\ \checkmark", nghi=0.9)
         self.nho([r"\text{Columns} = \text{images of } e_1, e_2", r"\text{Projection onto } u:\; \frac{uu^T}{u\cdot u},\qquad \text{reflection}:\; 2\,\frac{uu^T}{u\cdot u} - I", r"\text{First move on the right:}\;\; SR", r"\text{Rotation by } \theta:\; \text{multiply by } e^{i\theta}"],
                  "To recap. ^The columns are the images of {e₁|e one} and {e₂|e two}. ^Projection and reflection each have a one line formula. ^The first move goes on the right. ^And a rotation is multiplication by a complex number.")
-        self.luyen([r"\text{Projection onto the line } y = x"], "Find its matrix.", "Your turn. Find the matrix of the orthogonal projection onto the line y equals x.", 72)
+        self.luyen([r"\text{Reflect across } y = x \text{, then across } y = 2x"], "Find one matrix. What single move is it?", "Your turn, with two reflections in a row. Find one matrix for both. And what single move is it?", 72)

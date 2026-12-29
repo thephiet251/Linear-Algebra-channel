@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.10", ten="Rank of a matrix, with and without a parameter",
     bia=("Rank of a", "matrix", "count what is left", mt("1 2 0 1; 2 5 1 1; 3 8 2 1")),
     mo_ta="Find the rank by row reduction, then find every m that makes the rank equal to 2, and discuss a matrix with m in several places.",
-    luyen="Find m so that [1 2; 3 m] has rank 1.", dap_an="Row two must be three times row one, so m = 6.",
+    luyen="Find the rank of [m 1 1 1; 1 m 1 1; 1 1 m 1; 1 1 1 m] for every m.", dap_an="The rank is 1 when m = 1, 3 when m = −3, and 4 for every other m. The determinant is (m − 1)³(m + 3).",
     the="rank of a matrix, row reduction, echelon form, parameter")
 
 
@@ -37,4 +37,4 @@ class Bai2_10(Bai):
                   lambda: [FadeOut(D.nhan), r"2-m-m^2 = (1-m)(m+2)"], (r"m = 1:\;\; r = 1", DO), (r"m = -2:\;\; r = 2", CAM), (r"\text{otherwise: } r = 3", LUC), nghi=0.9)
         self.nho([r"\text{Rank} = \text{number of nonzero rows in echelon form}", r"\text{Row operations never change the rank}", r"\text{A row built from the others adds nothing}"],
                  "To recap. ^The rank is the number of nonzero rows in echelon form. ^Row operations never change it. ^And a row built from the others adds nothing.")
-        self.luyen([mt("1 2; 3 m")], "For which m is the rank equal to 1?", "Your turn. For which m does this matrix have rank one?", 96)
+        self.luyen([mt("m 1 1 1; 1 m 1 1; 1 1 m 1; 1 1 1 m")], "Find the rank for every value of m.", "Your turn, one size bigger. Find the rank of this matrix, for every value of m.", 96)

@@ -23,8 +23,9 @@ Use Kirchhoff's laws to turn a two-loop circuit into a linear system. Walk aroun
 3:14 Check: walk with the numbers
 3:32 Check: equivalent resistance
 3:47 Remember
+4:05 Your turn
 
-Practice: Same circuit, but with a 20 V battery. What are the currents? Leave your answer in the comments!
+Practice: Same circuit, but the right branch also has a 10 V battery in series with the 2 Ω resistor, plus side on top. What are the currents? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -36,4 +37,4 @@ linear algebra, kirchhoff laws, electric circuit, system of linear equations, ap
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Everything doubles: I₁ = 6, I₂ = 4, I₃ = 2 amps.
+Practice answer: The node gives I₁ = I₂ + I₃. Left loop: 10 − 2I₁ − 4I₃ = 0. Right loop: −2I₂ − 10 + 4I₃ = 0. So I₁ = 1, I₂ = −1, I₃ = 2 amps. The minus sign means that I₂ really flows the other way.

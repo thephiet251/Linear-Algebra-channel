@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="6.1", ten="Eigenvalues and eigenvectors of a 2 by 2 matrix",
     bia=("Eigenvalues", "in 10 seconds", "trace and determinant", r"\lambda^2 - 7\lambda + 10 = 0"),
     mo_ta="See what an eigenvector is, find eigenvalues with the characteristic equation, then get them almost instantly from the trace and determinant. Then find a parameter from a given eigenvector or eigenvalue.",
-    luyen="Find the eigenvalues and eigenvectors of [1 2; 2 1].", dap_an="Trace 2, determinant −3: λ = 3 with (1, 1), and λ = −1 with (1, −1).",
+    luyen="Find the eigenvalues and eigenvectors of [2 1 4; 0 3 1; 0 0 5].", dap_an="det(A − λI) = (2 − λ)(3 − λ)(5 − λ), so λ = 2 with (1, 0, 0), λ = 3 with (1, 1, 0), and λ = 5 with (3, 1, 2).",
     the="eigenvalue, eigenvector, characteristic polynomial, trace, determinant")
 
 
@@ -37,4 +37,4 @@ class Bai6_1(Bai):
                   r"~C = " + mt("2 m; 3 4") + r",\quad \lambda = 1", r"\det(C - I) = \begin{vmatrix}1&m\\3&3\end{vmatrix} = 0", (r"3 - 3m = 0 \;\Rightarrow\; m = 1", LUC), (r"\lambda_2 = \mathrm{tr}\,C - 1 = 6 - 1 = 5", XANH), td="Given the eigenvalue", nghi=0.9)
         self.nho([r"Ax = \lambda x,\quad x \neq 0", r"2\times2:\quad \lambda^2 - (\mathrm{tr}\,A)\lambda + \det A = 0", r"\text{Given an eigenvector? Just compute } Ax", r"\text{Given an eigenvalue? } \det(A - \lambda I) = 0"],
                  "To recap. ^An eigenvector keeps its direction. ^For two by two, use the trace and the determinant. ^If you already have the vector, just multiply. ^And if you already have the eigenvalue, set the determinant to zero.")
-        self.luyen([mt("1 2; 2 1")], "Find the eigenvalues and eigenvectors.", "Your turn. Find the eigenvalues, and the eigenvectors.", 96)
+        self.luyen([mt("2 1 4; 0 3 1; 0 0 5")], "Use the zeros below the diagonal.", "Your turn, with a three by three. Use the zeros below the diagonal. Find the eigenvalues, and the eigenvectors.", 96)

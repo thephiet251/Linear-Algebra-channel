@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="3.2", ten="Spanning sets, bases and rank",
     bia=("Does it span?", "Is it a basis?", "count first", r"r(M) = 3"),
     mo_ta="Four vectors in three dimensions: find the rank, decide whether they span the space, and pull out a basis. Counting answers half of it before any computation. Then the same question with a parameter.",
-    luyen="For which m is {(1, 2), (3, m)} a basis of R²?", dap_an="For every m except 6.",
+    luyen="For which m is {(1, 1, m), (1, m, 1), (m, 1, 1)} a basis of R³?", dap_an="The determinant is −(m − 1)²(m + 2), so it is a basis for every m except 1 and −2.",
     the="spanning set, basis, dimension, rank, vector space")
 
 
@@ -43,4 +43,4 @@ class Bai3_2(Bai):
                   lambda: [FadeOut(A.nhan), (r"m \neq 5:\;\; r = 3,\; \text{a basis}", LUC)], (r"m = 5:\;\; r = 2,\; \text{a plane}", DO), nghi=0.9)
         self.nho([r"\text{Fewer than } n \text{ vectors never span } \mathbb{R}^n", r"\text{More than } n \text{ vectors are always dependent}", r"\text{Exactly } n:\; \text{basis} \iff \text{rank } n \iff \det \neq 0"],
                  "To recap, for {Rⁿ|R n}. ^Fewer than n vectors never span. ^More than n are always dependent. ^With exactly n, one check is enough: the determinant is not zero.")
-        self.luyen([r"\{(1,2),\,(3,m)\}"], "For which m is it a basis of the plane?", "Your turn. For which m is this a basis of the plane?", 96)
+        self.luyen([r"\{(1,1,m),\;(1,m,1),\;(m,1,1)\}"], "For which m is it a basis of R³?", "Your turn, in space. For which m do these three vectors form a basis?", 96)

@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.13", ten="Leslie matrix: predict a population",
     bia=("Leslie", "matrix", "three years ahead", r"L = " + mt("0 2 3; 0.5 0 0; 0 0.4 0")),
     mo_ta="Write a Leslie matrix straight from the arrows between age groups, then predict the size of a population after three years, one multiplication at a time. Then go back one year without inverting the matrix.",
-    luyen="With L = [0 4; 0.5 0] and x₀ = (10, 20), find the population after two years.", dap_an="x₁ = (80, 5), x₂ = (20, 40), so the total is 60.",
+    luyen="Four age groups. Births: 2, 4 and 1 daughters for each female in groups 2, 3 and 4. Survival: 50%, 50% and 40%. Start with (80, 40, 20, 10). Write L, and find the population after two years.", dap_an="L = [0 2 4 1; 0.5 0 0 0; 0 0.5 0 0; 0 0 0.4 0]. x₁ = (170, 40, 20, 8), x₂ = (168, 85, 20, 8), so the total is 281.",
     the="leslie matrix, population model, application")
 
 
@@ -87,4 +87,4 @@ class Bai2_13(Bai):
                   r"L\,x = " + cot(240, 50, 24) + r",\qquad x = " + cot("a", "b", "c") + r"= \;?", None, (r"0.5a = 50 \;\Rightarrow\; a = 100", XANH), (r"0.4b = 24 \;\Rightarrow\; b = 60", DO), (r"2\cdot60 + 3c = 240 \;\Rightarrow\; c = 40", CAM), td="Go back one year", nghi=0.9)
         self.nho([r"\text{Entry of } L: \text{ column = from, row = to}", r"\text{First row: births. Below the diagonal: survival}", r"\text{Multiply the vector, not the matrix}", r"\text{Going back: start with the survival rows}"],
                  "To recap. ^Column is from, row is to. ^So births fill the first row, and survival rates sit below the diagonal. ^Multiply the vector, not the matrix. ^And to go back, start with the survival rows.")
-        self.luyen([r"L = " + mt("0 4; 0.5 0") + r",\quad x_0 = " + cot(10, 20)], "What is the total after 2 years?", "Your turn. What is the total population after two years?", 80)
+        self.luyen([r"\text{Births from groups 2, 3, 4: } 2,\; 4,\; 1", r"\text{Survival from groups 1, 2, 3: } 0.5,\; 0.5,\; 0.4", r"x_0 = (80,\; 40,\; 20,\; 10)"], "Write L. What is the total after 2 years?", "Your turn, with four age groups. Draw the arrows, write the matrix, and find the total population after two years.", 64)

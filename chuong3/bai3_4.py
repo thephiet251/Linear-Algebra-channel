@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="3.4", ten="Change of basis matrix without the confusion",
     bia=("Change of", "basis", "which way does it go?", r"[x]_E = P_{E\leftarrow F}\,[x]_F"),
     mo_ta="Find the matrix that turns F-coordinates into E-coordinates, first from the definition, then in two row operations. And a simple way to remember its direction. Then chain three bases, and recover an unknown basis.",
-    luyen="P(E←F) = [2 0; 0 3] and P(F←G) = [1 1; 0 1]. Find P(E←G).", dap_an="P(E←G) = P(E←F) P(F←G) = [2 2; 0 3].",
+    luyen="P(E←F) = [1 1 0; 0 1 1; 0 0 1] and P(G←F) = [1 0 0; 1 1 0; 0 0 1]. Find P(E←G).", dap_an="P(F←G) is the inverse of P(G←F): [1 0 0; −1 1 0; 0 0 1]. So P(E←G) = P(E←F) P(F←G) = [0 1 0; −1 1 1; 0 0 1].",
     the="change of basis, transition matrix, coordinates")
 
 
@@ -47,4 +47,4 @@ class Bai3_4(Bai):
                   (r"e_1 = (1,1),\quad e_2 = (1,2)", LUC), td="Find the basis E", nghi=0.9)
         self.nho([r"P_{E\leftarrow F} \text{ eats } F\text{-coordinates, returns } E\text{-coordinates}", r"[\,E \mid F\,] \to [\,I \mid P_{E\leftarrow F}\,]", r"P_{E\leftarrow F}\,P_{F\leftarrow G} = P_{E\leftarrow G}", r"F = E\,P_{E\leftarrow F} \text{, with the vectors as columns}"],
                  "To recap. ^Read the arrow: coordinates in F go in, coordinates in E come out. ^Reduce E next to F. ^To chain two changes, multiply: the inner letters cancel. ^And as matrices of columns, F equals E times P.")
-        self.luyen([r"P_{E\leftarrow F} = " + mt("2 0; 0 3") + r",\quad P_{F\leftarrow G} = " + mt("1 1; 0 1")], "Find the matrix from G to E.", "Your turn. Find the matrix that goes from G to E.", 72)
+        self.luyen([r"P_{E\leftarrow F} = " + mt("1 1 0; 0 1 1; 0 0 1") + r",\quad P_{G\leftarrow F} = " + mt("1 0 0; 1 1 0; 0 0 1")], "Find the matrix from G to E. Check the arrows first.", "Your turn, with three by three matrices. Find the matrix that goes from G to E. Check the arrows first: one of them points the wrong way.", 72)

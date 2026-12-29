@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.6", ten="Linear systems 4: two receipts, three unknown prices",
     bia=("Two receipts,", "one bill", "no prices needed", r"(12,7,11) = 3u + 2v"),
     mo_ta="Two receipts and three unknown prices. The prices cannot be found, but the total of a third order can. Here is why, and how to test it.",
-    luyen="With the same receipts, how much are 5 coffees, 3 teas and 4 cakes?", dap_an="That is receipt 1 plus receipt 2: 19 + 17 = 36 dollars.",
+    luyen="With the same receipts, how much are 4 coffees, 1 tea and 13 cakes?", dap_an="a(2, 1, 3) + b(3, 2, 1) = (4, 1, 13) gives a = 5 and b = −2, and the cakes match: 15 − 2 = 13. The total is 5 · 19 − 2 · 17 = 61 dollars.",
     the="system of linear equations, linear combination, word problem, application")
 
 
@@ -33,4 +33,4 @@ class Bai2_6(Bai):
                   "~#If cakes do not match, the total cannot be found.", r"\text{Answerable} \iff \text{the new row is a combination of the old ones}", (mt("2 1 3; 3 2 1; 12 7 11") + r"\;\longrightarrow\;" + mt("2 1 3; -1 0 -5; 0 0 0"), LUC), td="When does it work?", nghi=0.8)
         self.nho([r"\text{Fewer equations than unknowns: do not give up}", r"\text{Try new order} = a\cdot\text{first} + b\cdot\text{second}", r"\text{Check every product, not just two}"],
                  "To recap. ^Too few equations? Don't give up yet. ^Try to combine the receipts. ^And check every product, not just two of them.")
-        self.luyen([r"5 \text{ coffees} + 3 \text{ teas} + 4 \text{ cakes} = \;?"], "Use the same two receipts.", "Your turn. Same receipts: how much is this order?", 72)
+        self.luyen([r"4 \text{ coffees} + 1 \text{ tea} + 13 \text{ cakes} = \;?"], "Use the same two receipts. One number may be negative.", "Your turn. Same receipts: how much is this order? One hint: a number in your combination may be negative.", 72)

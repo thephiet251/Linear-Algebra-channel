@@ -16,7 +16,7 @@ Which of these three matrices is in row echelon form? Find the pivots, follow th
 1:50 Why the reduced form?
 2:15 Remember
 
-Practice: Is [1 3 0 2; 0 0 1 5; 0 0 0 0] in row echelon form? Is it reduced? Leave your answer in the comments!
+Practice: For which a, b, c is [1 a 0 2; 0 0 b 5; 0 0 0 c] in row echelon form? For which is it reduced? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -28,4 +28,4 @@ linear algebra, matrices, row echelon form, reduced row echelon form, REF, RREF,
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Yes to both. The pivots are the ones in columns 1 and 3, and everything else in those two columns is zero. Columns 2 and 4 have no pivot.
+Practice answer: REF: if b ≠ 0, always. If b = 0, the pivot of row two is the 5, so c must be 0. RREF: b = 1 and c = 0, and a can be anything, because column 2 has no pivot.

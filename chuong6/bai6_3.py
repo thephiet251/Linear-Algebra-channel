@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="6.3", ten="Eigenvalues of A², A⁻¹ and any polynomial in A",
     bia=("Skip the", "matrix algebra", "just plug in λ", r"\lambda \;\to\; \lambda^2 - 2\lambda + \frac{10}{\lambda}"),
     mo_ta="Need the eigenvalues of A² − 2A + 10A⁻¹? Don't compute that matrix. Put each eigenvalue into the same expression, and keep the eigenvectors. Then high powers, the determinant and the trace come for free.",
-    luyen="A is 2 by 2 with eigenvalues 1 and 2. Find the eigenvalues and the determinant of A³ + I.", dap_an="1³ + 1 = 2 and 2³ + 1 = 9, so the determinant is 18.",
+    luyen="A is 3 by 3 with eigenvalues 1, 2 and −1, and B = A² + 2A⁻¹. Find det B and tr B.", dap_an="λ² + 2/λ gives 3, 5 and −1. So det B = −15 and tr B = 7.",
     the="eigenvalue properties, matrix polynomial, inverse, eigenvector")
 
 
@@ -37,4 +37,4 @@ class Bai6_3(Bai):
                   r"A^{10}(2u + 3v) = \;?", (r"= 2\cdot2^{10}u + 3\cdot5^{10}v", LUC), r"\lambda_B = 5,\; 17", (r"\det B = 5\cdot17 = 85", XANH), (r"\mathrm{tr}\,B = 5 + 17 = 22", DO), td="Powers, determinant, trace", nghi=0.9)
         self.nho([r"p(A) \text{ has eigenvalues } p(\lambda) \text{, with the same eigenvectors}", r"A^k \to \lambda^k,\qquad A^{-1} \to \tfrac1\lambda,\qquad A + cI \to \lambda + c", r"A(au + bv) = a\lambda_1u + b\lambda_2v"],
                  "To recap. ^Put lambda into the same expression, and keep the eigenvectors. ^Powers, inverses and shifts all follow this rule. ^And each eigenvector is stretched by its own number.")
-        self.luyen([r"A \text{ is } 2\times2 \text{ with } \lambda = 1,\, 2", r"\det(A^3 + I) = \;?"], "Find the eigenvalues of A³ + I first.", "Your turn. Find the eigenvalues of A cubed plus the identity, and then its determinant.", 80)
+        self.luyen([r"A \text{ is } 3\times3 \text{ with } \lambda = 1,\, 2,\, -1", r"B = A^2 + 2A^{-1},\qquad \det B,\quad \mathrm{tr}\,B"], "Find the eigenvalues of B first.", "Your turn, with three eigenvalues. Find the eigenvalues of B, and then its determinant and its trace.", 80)

@@ -15,7 +15,7 @@ See why a system has no solution, one solution, or infinitely many, on the lines
 2:18 Step 1: find the free variables
 2:56 Step 2: solve for the pivot variables
 3:20 Step 3: write the general solution
-3:53 Which variables can be free?
+3:52 Which variables can be free?
 4:13 Two questions
 4:33 A system with a parameter
 5:05 General solution for m = 2
@@ -23,7 +23,7 @@ See why a system has no solution, one solution, or infinitely many, on the lines
 5:57 Remember
 6:20 Your turn
 
-Practice: Discuss the system x + 2y = 3, 2x + my = 6. When there are infinitely many solutions, write the general solution. Leave your answer in the comments!
+Practice: Discuss the system x + y − z = 1, 2x + 3y + mz = 3, x + my + 3z = 2. When there are infinitely many solutions, write the general solution. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -35,4 +35,4 @@ linear algebra, system of linear equations, number of solutions, free variable, 
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Row two minus twice row one gives (m − 4)y = 0. If m ≠ 4, there is one solution: x = 3, y = 0. If m = 4, the row vanishes, y = t is free, and the general solution is (3 − 2t, t).
+Practice answer: Elimination gives (m + 3)(m − 2)z = m − 2 in the last row. If m ≠ 2 and m ≠ −3, there is one solution. If m = −3, it says 0 = −5: no solution. If m = 2, z = t is free, and the general solution is (5t, 1 − 4t, t).

@@ -17,7 +17,7 @@ Diagonalize a matrix, compute any power of it, and learn to tell when a matrix c
 2:09 A square root of a matrix
 2:33 Remember
 
-Practice: Compute Aⁿ for A = [1 2; 2 1]. Leave your answer in the comments!
+Practice: Compute Aⁿ for A = [4 1 −1; 2 5 −2; 1 1 2]. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -29,4 +29,4 @@ linear algebra, diagonalization, matrix power, eigenvalues, geometric multiplici
 
 ## Pinned comment (post after a few days)
 
-Practice answer: λ = 3 and −1. Aⁿ = ½[3ⁿ + (−1)ⁿ, 3ⁿ − (−1)ⁿ; 3ⁿ − (−1)ⁿ, 3ⁿ + (−1)ⁿ].
+Practice answer: λ = 3, 3, 5, and A is diagonalizable. So Aⁿ = aA + bI with 5ⁿ = 5a + b and 3ⁿ = 3a + b: a = (5ⁿ − 3ⁿ)/2 and b = (5 · 3ⁿ − 3 · 5ⁿ)/2.

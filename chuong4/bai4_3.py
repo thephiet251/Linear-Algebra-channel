@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="4.3", ten="Project a vector onto a plane",
     bia=("Orthogonal", "projection", "remove the normal component", r"p = x - \frac{x\cdot n}{n\cdot n}\,n"),
     mo_ta="Find the orthogonal projection of a vector onto a plane and the distance to it. First with a system, then in one line by removing the normal component. Then the same with a weighted inner product.",
-    luyen="Project (3, 3, 0) onto the plane x₁ + x₂ + x₃ = 0.", dap_an="Subtract 6/3 = 2 copies of (1, 1, 1): the projection is (1, 1, −2).",
+    luyen="Project x = (1, 4, 1, 0) onto F = span{(1, 1, 0, 0), (0, 1, 1, 1)} in R⁴, and find the distance from x to F.", dap_an="2a + b = 5 and a + 3b = 5 give a = 2, b = 1. The projection is (2, 3, 1, 1), and the distance is |(−1, 1, 0, −1)| = √3.",
     the="orthogonal projection, distance to a plane, normal vector, euclidean space")
 
 
@@ -36,4 +36,4 @@ class Bai4_3(Bai):
         self.canh("^The distance is twice the length of n. Its length is two, so the distance is four.", (r"d(x,F) = 2\,|n| = 2\cdot2 = 4", DO), nghi=0.9)
         self.nho([r"x - p \;\text{ is orthogonal to } F", r"p = x - \frac{(x,n)}{(n,n)}\,n", r"d(x,F) = |x - p|"],
                  "To recap. ^x minus p is orthogonal to F. ^For a plane, just remove the normal component. ^And the distance is the length of what you removed.")
-        self.luyen([r"F:\; x_1 + x_2 + x_3 = 0,\qquad x = (3,3,0)"], "Find the projection of x onto F.", "Your turn. Project x onto this plane.", 80)
+        self.luyen([r"F = \mathrm{span}\{(1,1,0,0),\,(0,1,1,1)\}", r"x = (1,4,1,0)"], "Find the projection, and the distance from x to F.", "Your turn, in four dimensions. There is no single normal vector here, so which way still works? Find the projection, and the distance.", 80)

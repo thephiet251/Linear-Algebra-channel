@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.11", ten="Inverse of a 3×3 matrix by row operations",
     bia=("Inverse of", "a 3×3", "one clean sweep", r"[\,A \mid I\,] \to [\,I \mid A^{-1}]"),
     mo_ta="Find the inverse of a 3×3 matrix by reducing [A | I] to [I | A⁻¹], see why the method works, and check the answer in seconds. Then find an inverse from an equation such as A² − 3A + 2I = 0.",
-    luyen="Find the inverse of [2 1; 5 3].", dap_an="[3 −1; −5 2]: swap the diagonal, flip the other two signs, and divide by the determinant, which is 1.",
+    luyen="Find the inverse of [2 3 1; 1 1 1; 3 4 1].", dap_an="[−3 1 2; 2 −1 −1; 1 1 −1]. Swap the first two rows first, so that the pivot is 1.",
     the="inverse matrix, row operations, gauss jordan")
 
 
@@ -40,4 +40,4 @@ class Bai2_11(Bai):
                   r"~(AB)^{-1} = B^{-1}A^{-1}", r"(A^T)^{-1} = (A^{-1})^T", r"(kA)^{-1} = \tfrac1k\,A^{-1}", td="Rules for inverses", nghi=0.8)
         self.nho([r"[\,A \mid I\,] \longrightarrow [\,I \mid A^{-1}\,]", r"\text{Go down first, then up}", r"\text{A zero row on the left means: no inverse}", r"(AB)^{-1} = B^{-1}A^{-1}"],
                  "To recap. ^Turn A into the identity, and the identity turns into the inverse. ^Go down first, then up. ^If a zero row appears on the left, there is no inverse. ^And the inverse of a product reverses the order.")
-        self.luyen([mt("2 1; 5 3") + "^{-1}"], "Find the inverse.", "Your turn. Find this inverse.", 96)
+        self.luyen([mt("2 3 1; 1 1 1; 3 4 1") + "^{-1}"], "Which row would you put first?", "Your turn. Find this inverse. Before you start: which row would you put first?", 96)

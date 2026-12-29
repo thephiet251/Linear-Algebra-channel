@@ -14,7 +14,7 @@ Four vectors in three dimensions: find the rank, decide whether they span the sp
 1:06 With a parameter
 1:30 Remember
 
-Practice: For which m is {(1, 2), (3, m)} a basis of R²? Leave your answer in the comments!
+Practice: For which m is {(1, 1, m), (1, m, 1), (m, 1, 1)} a basis of R³? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -26,4 +26,4 @@ linear algebra, spanning set, basis, dimension, rank, vector space, worked examp
 
 ## Pinned comment (post after a few days)
 
-Practice answer: For every m except 6.
+Practice answer: The determinant is −(m − 1)²(m + 2), so it is a basis for every m except 1 and −2.

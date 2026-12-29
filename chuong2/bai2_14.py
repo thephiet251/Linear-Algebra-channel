@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.14", ten="Determinants: area first, then a fast 3×3",
     bia=("Determinant", "of a 3×3", "one smart pivot", r"\begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"),
     mo_ta="What a determinant measures, why row operations leave it alone, and how to compute a 3×3 determinant by cofactors and then much faster with one smart pivot. Then a 4×4 determinant, and a determinant with a parameter.",
-    luyen="Compute the determinant of [2 1 4; 3 2 5; 1 3 2].", dap_an="det = 2(4 − 15) − 1(6 − 5) + 4(9 − 2) = −22 − 1 + 28 = 5.",
+    luyen="Compute the determinant of [1 2 1 3; 2 5 1 4; 1 3 2 2; 3 6 4 8].", dap_an="R₂ − 2R₁, R₃ − R₁ and R₄ − 3R₁ leave the 3×3 determinant of [1 −1 −2; 1 1 −1; 0 1 −1], which is −3. So det = −3.",
     the="determinant, cofactor expansion, row operations, area")
 
 
@@ -51,4 +51,4 @@ class Bai2_14(Bai):
                   r"\begin{vmatrix}m&1&2\\1&0&3\\2&1&1\end{vmatrix} = 1", (r"m(-3)", XANH), (r"-\,1\,(-5)", DO), lambda: [*[FadeOut(d) for d in self.dong[-2:]], self.dong.pop() and self.dong.pop() and None, r"-3m + 5 + 2 = 1"], (r"m = 2", LUC), td="Find m", nghi=0.9)
         self.nho([r"\text{Row} + k\cdot\text{another row}: \det \text{ unchanged}", r"\text{Make zeros first, with the easiest pivot}", r"\text{Expand along the line with the most zeros}"],
                  "To recap. ^Adding a multiple of another row changes nothing. ^So make zeros first, with the easiest pivot. ^Then expand along the line with the most zeros.")
-        self.luyen([r"\begin{vmatrix}2&1&4\\3&2&5\\1&3&2\end{vmatrix}"], "Which pivot makes it easy?", "Your turn. Compute this determinant. Which pivot makes it easy?", 90)
+        self.luyen([r"\begin{vmatrix}1&2&1&3\\2&5&1&4\\1&3&2&2\\3&6&4&8\end{vmatrix}"], "Make zeros first.", "Your turn, with a four by four, and no zeros to help you. Make the zeros first.", 90)

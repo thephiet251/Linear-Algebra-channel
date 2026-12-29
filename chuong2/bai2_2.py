@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.2", ten="Row operations: from any matrix to REF and RREF",
     bia=("Row operations", "step by step", "REF, then RREF", r"A \;\to\; \text{REF} \;\to\; \text{RREF}"),
     mo_ta="The three row operations, and how to use them to bring any matrix to row echelon form and then to reduced row echelon form. Every multiplier and every entry is explained, with the mistakes to avoid.",
-    luyen="Bring [1 2 1 4; 2 5 1 9; 1 3 1 6] to REF, then to RREF.", dap_an="REF: [1 2 1 4; 0 1 −1 1; 0 0 1 1]. RREF: [1 0 0 −1; 0 1 0 2; 0 0 1 1]. Your REF may look different, but the RREF must be the same.",
+    luyen="Bring [2 4 1 1 1; 1 2 1 0 2; 3 6 1 2 4] to REF, then to RREF.", dap_an="Swap the first two rows, then clear: REF [1 2 1 0 2; 0 0 −1 1 −3; 0 0 0 0 4]. RREF: [1 2 0 1 0; 0 0 1 −1 0; 0 0 0 0 1]. Your REF may look different, but the RREF must be the same.",
     the="row operations, elementary row operations, gaussian elimination, gauss jordan, row echelon form, reduced row echelon form, pivot")
 
 
@@ -112,4 +112,4 @@ class Bai2_2(Bai):
                   r"\text{1. Column 2: use the row of its own pivot, not } R_1", r"\text{2. One changed row at a time}", r"\text{3. Never multiply a row by } 0", r"\text{4. Change the whole row, not just one entry}", td="Mistakes to avoid", nghi=1)
         self.nho([r"\text{Down, left to right: pivot, then clear below it}", r"\text{multiplier} = \text{number to remove} : \text{pivot}", r"\text{Column with no pivot: skip it}", r"\text{Up, right to left: pivot } 1 \text{, then clear above it}"],
                  "To recap. ^To reach echelon form, go down, from left to right. Choose a pivot, and clear everything below it. ^The multiplier is the number to remove, divided by the pivot. ^If a column has no pivot, skip it. ^To reach the reduced form, go back up, from right to left. Make each pivot a one, and clear everything above it.")
-        self.luyen([mt("1 2 1 4; 2 5 1 9; 1 3 1 6")], "Find an REF, then the RREF.", "Your turn. Bring this matrix to echelon form, and then to the reduced form. Pause the video, and write every step.", 84)
+        self.luyen([mt("2 4 1 1 1; 1 2 1 0 2; 3 6 1 2 4")], "Find an REF, then the RREF.", "Your turn, with five columns, and some of them have no pivot. Bring this matrix to echelon form, and then to the reduced form. Pause the video, and write every step.", 84)

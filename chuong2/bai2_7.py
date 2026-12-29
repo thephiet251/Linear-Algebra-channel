@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.7", ten="Linear systems 5: traffic flow around a block",
     bia=("Traffic", "flow", "cars in = cars out", r"x_1 - x_4 = 400"),
     mo_ta="Four one-way streets around a block, and some of the counts are missing. Write one equation per intersection, move every unknown to the left, and eliminate: every coefficient is 1 or −1. The matrix shows which street stays free, and a single camera gives the rest.",
-    luyen="Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. A camera counts x₄ = 100. Find how many leave at D, and x₁, x₂, x₃.", dap_an="500 + 100 − 200 = 400 cars leave at D. x₁ = 600, x₂ = 400, x₃ = 500.",
+    luyen="Now 500 cars enter at A, 200 leave at B, 100 enter at C, and the rest leave at D. There is no camera, but each street carries at most 800 cars. Find how many leave at D, the general solution, and the possible values of x₄.", dap_an="500 + 100 − 200 = 400 cars leave at D. With x₄ = t: x₁ = t + 500, x₂ = t + 300, x₃ = t + 400. Every flow is between 0 and 800, so 0 ≤ t ≤ 300.",
     the="traffic flow, network flow, system of linear equations, free variable, application")
 
 
@@ -77,4 +77,4 @@ class Bai2_7(Bai):
                   r"~\text{One way:}\;\; t \ge 0", lambda: [(r"t = 0:\;\; x = (400,\,100,\,300,\,0)", LUC), doi(0, "400", LUC), doi(1, "100", LUC), doi(2, "300", LUC), doi(3, "0", NHAT), pho[3].animate.set_opacity(0.2)], td="Close one street", nghi=0.9)
         self.nho([r"\text{Each intersection: cars in} = \text{cars out}", r"\text{Unknowns on the left: coefficients } 1 \text{ and } -1", r"\text{Column without a pivot: free street}"],
                  "To recap. ^Write one equation for each intersection. ^Move the unknowns to the left. The coefficients are just one and negative one, so elimination is quick. ^The column without a pivot is the free street. One count there gives all the others.")
-        self.luyen([r"\text{A: } +500 \quad \text{B: } -200 \quad \text{C: } +100 \quad \text{D: } -\,?", r"x_4 = 100"], "How many cars leave at D? Find the other three streets.", "Your turn. Same block, new numbers, and the camera counts one hundred. How many cars leave at D? And find the other three streets.", 64)
+        self.luyen([r"\text{A: } +500 \quad \text{B: } -200 \quad \text{C: } +100 \quad \text{D: } -\,?", r"0 \le x_i \le 800"], "Find the general solution. Which values of x₄ are possible?", "Your turn. Same block, new numbers, and no camera. But each street carries at most eight hundred cars. Find the general solution. And which values of the last street are possible?", 64)

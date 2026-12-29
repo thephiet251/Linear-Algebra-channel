@@ -14,7 +14,7 @@ If you know where a basis goes, you know the whole linear map. Find one value, t
 1:17 Sums of maps
 1:34 Remember
 
-Practice: f(1, 0) = (2, 1) and f(1, 1) = (5, 5). Find f(x₁, x₂). Leave your answer in the comments!
+Practice: f: R³ → R² with f(1, 0, 0) = (1, 2), f(1, 1, 0) = (3, 1), f(1, 1, 1) = (4, 4). Find f(x₁, x₂, x₃). Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -26,4 +26,4 @@ linear algebra, linear transformation, matrix of a linear map, composition, work
 
 ## Pinned comment (post after a few days)
 
-Practice answer: f(0, 1) = (5, 5) − (2, 1) = (3, 4), so f(x₁, x₂) = (2x₁ + 3x₂, x₁ + 4x₂).
+Practice answer: f(e₂) = (3, 1) − (1, 2) = (2, −1) and f(e₃) = (4, 4) − (3, 1) = (1, 3), so f(x) = (x₁ + 2x₂ + x₃, 2x₁ − x₂ + 3x₃).

@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.1", ten="Row echelon form and reduced row echelon form",
     bia=("REF and", "RREF", "follow the staircase", mt("1 0 2 0; 0 1 -1 0; 0 0 0 1")),
     mo_ta="Which of these three matrices is in row echelon form? Find the pivots, follow the staircase, and fix the two that fail. Then reduced row echelon form: three conditions, three quick tests, and why it is worth the extra work.",
-    luyen="Is [1 3 0 2; 0 0 1 5; 0 0 0 0] in row echelon form? Is it reduced?", dap_an="Yes to both. The pivots are the ones in columns 1 and 3, and everything else in those two columns is zero. Columns 2 and 4 have no pivot.",
+    luyen="For which a, b, c is [1 a 0 2; 0 0 b 5; 0 0 0 c] in row echelon form? For which is it reduced?", dap_an="REF: if b ≠ 0, always. If b = 0, the pivot of row two is the 5, so c must be 0. RREF: b = 1 and c = 0, and a can be anything, because column 2 has no pivot.",
     the="matrices, row echelon form, reduced row echelon form, REF, RREF, pivot")
 
 
@@ -68,4 +68,4 @@ class Bai2_1(Bai):
                   [mt("1 0 0 2; 0 1 0 -1; 0 0 1 3", 3) + r"\;\Rightarrow\; x = 2,\;\; y = -1,\;\; z = 3"], (r"\text{REF: many are possible}", CAM), (r"\text{RREF: only one}", LUC), td="Why the reduced form?", nghi=0.8)
         self.nho([r"\text{Pivot: the first nonzero entry of a row}", r"\text{Echelon form: every pivot is right of the one above}", r"\text{Zero rows go to the bottom}", r"\text{Reduced: pivots are } 1 \text{, zeros above and below them}"],
                  "To recap. ^The pivot is the first nonzero entry of a row. ^Every pivot sits to the right of the one above. ^Zero rows go to the bottom. ^And in the reduced form, every pivot is one, with zeros above and below it.")
-        self.luyen([mt("1 3 0 2; 0 0 1 5; 0 0 0 0")], "Is it in REF? Is it in RREF?", "Your turn. Is this in row echelon form? And is it reduced?", 84)
+        self.luyen([mt("1 a 0 2; 0 0 b 5; 0 0 0 c")], "For which a, b, c is it in REF? And in RREF?", "Your turn, now with letters. For which values is this in row echelon form? And for which is it reduced?", 84)

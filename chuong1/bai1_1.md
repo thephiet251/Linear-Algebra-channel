@@ -20,7 +20,7 @@ Find the four usual quantities of a complex number: real part, imaginary part, m
 2:53 Quick note 5: simple arguments
 3:48 Remember
 
-Practice: Find Re w, Im w, |w| and Arg w for w = (3 − i) i²⁰²⁹ / (1 − 2i). Leave your answer in the comments!
+Practice: Find Re w, Im w, |w| and Arg w for w = ((3 − i) / (1 − 2i))³ · i²⁰²⁹. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -32,4 +32,4 @@ linear algebra, complex numbers, real part, imaginary part, modulus, argument, p
 
 ## Pinned comment (post after a few days)
 
-Practice answer: (3 − i)/(1 − 2i) = 1 + i and i²⁰²⁹ = i, so w = −1 + i: Re w = −1, Im w = 1, |w| = √2, Arg w = 3π/4.
+Practice answer: (3 − i)/(1 − 2i) = 1 + i, (1 + i)³ = −2 + 2i, and i²⁰²⁹ = i. So w = −2 − 2i: Re w = −2, Im w = −2, |w| = 2√2, Arg w = −3π/4 (third quadrant).

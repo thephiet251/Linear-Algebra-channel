@@ -16,7 +16,7 @@ Write a linear map in another basis. First from the definition, then in one row 
 1:39 Two bases
 1:59 Remember
 
-Practice: f(x₁, x₂) = (x₂, x₁) and E = {(1, 1), (1, −1)}. Find the matrix of f in E. Leave your answer in the comments!
+Practice: f(x) = (x₂ + x₃, x₁ + x₃, x₁ + x₂) and E = {(1, 1, 1), (1, −1, 0), (1, 0, −1)}. Find the matrix of f in E. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -28,4 +28,4 @@ linear algebra, matrix of a linear map, change of basis, similar matrices, worke
 
 ## Pinned comment (post after a few days)
 
-Practice answer: f(e₁) = e₁ and f(e₂) = −e₂, so the matrix is [1 0; 0 −1].
+Practice answer: f(e₁) = 2e₁, f(e₂) = −e₂ and f(e₃) = −e₃, so the matrix is [2 0 0; 0 −1 0; 0 0 −1].

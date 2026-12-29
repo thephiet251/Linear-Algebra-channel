@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.0", ten="Matrix basics: size, sum, transpose and trace",
     bia=("Matrix", "basics", "size, sum, transpose, trace", r"A^T,\quad \mathrm{tr}(A)"),
     mo_ta="Everything you need before working with matrices: read the size and the entries, add and multiply by a number, transpose, find the trace, and recognize the special square matrices.",
-    luyen="A = [1 2; 3 4] and B = [0 1; 5 2]. Find 3A − Bᵀ and its trace.", dap_an="3A − Bᵀ = [3 6; 9 12] − [0 5; 1 2] = [3 1; 8 10]. The trace is 3 · 5 − 2 = 13.",
+    luyen="A = [1 2 0; 3 1 4; 0 5 2] and B = [2 1 3; 0 1 1; 4 2 1]. Find 3A − 2Bᵀ and its trace.", dap_an="3A − 2Bᵀ = [−1 6 −8; 7 1 8; −6 13 4]. The trace is 3 · 4 − 2 · 4 = 4, and you can find it before the matrix.",
     the="matrix, matrix addition, scalar multiplication, transpose, trace, symmetric matrix, identity matrix")
 
 
@@ -67,4 +67,4 @@ class Bai2_0(Bai):
                   [r"\text{Symmetric: } M^T = M", mt("1 4 2; 4 3 5; 2 5 6")], r"M = " + mt("1 a+1; 4 2"), r"a + 1 = 4", (r"a = 3", LUC), td="Symmetric matrices", nghi=0.8)
         self.nho([r"\text{Size: rows} \times \text{columns}, \quad a_{ij}: \text{ row } i, \text{ column } j", r"\text{Add and subtract entry by entry, same size only}", r"\text{Transpose: rows become columns}", r"\text{Trace: the sum of the diagonal}"],
                  "To recap. ^Rows first, then columns. ^Add and subtract entry by entry. ^The transpose turns rows into columns. ^And the trace is the sum of the diagonal. Multiplying two matrices is different, and it gets its own lesson.")
-        self.luyen([r"A = " + mt("1 2; 3 4") + r",\quad B = " + mt("0 1; 5 2"), r"3A - B^T,\qquad \mathrm{tr}(3A - B^T)"], "Find the trace first, without the matrix.", "Your turn. Find this matrix, and its trace. Can you get the trace first?", 76)
+        self.luyen([r"A = " + mt("1 2 0; 3 1 4; 0 5 2") + r",\quad B = " + mt("2 1 3; 0 1 1; 4 2 1"), r"3A - 2B^T,\qquad \mathrm{tr}(3A - 2B^T)"], "Find the trace first, without the matrix.", "Your turn, with three by three matrices. Find this matrix, and its trace. Can you get the trace first?", 76)

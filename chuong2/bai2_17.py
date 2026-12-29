@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="2.17", ten="Matrix equations: solve AX = 2X + B",
     bia=("Matrix", "equations", "no inverse needed", r"AX = 2X + B"),
     mo_ta="Solve AX = 2X + B. Avoid the two classic mistakes, then find X without ever computing an inverse. Then solve AX − XB = C, where X cannot be factored out.",
-    luyen="Solve XA = B for A = [1 1; 0 1], B = [2 5; 1 4].", dap_an="X = BA⁻¹ = [2 3; 1 3]. Note that A⁻¹ goes on the right.",
+    luyen="Solve XA = X + B for A = [2 1 0; 0 2 1; 0 0 2], B = [2 3 3; 1 0 1].", dap_an="X(A − I) = B, so X = B(A − I)⁻¹ = [2 1 2; 1 −1 2]. X is 2×3, and the inverse goes on the right.",
     the="matrix equation, inverse matrix, row reduction")
 
 
@@ -39,4 +39,4 @@ class Bai2_17(Bai):
                   [(r"~" + mt("-2a+c-b -3b+d; -c-d -2d") + "=" + mt("-5 -5; 0 -2"), XANH), (r"-2d = -2 \;\Rightarrow\; d = 1", LUC)], (r"c = -d = -1", LUC), (r"-3b + 1 = -5 \;\Rightarrow\; b = 2", LUC), (r"-2a - 1 - 2 = -5 \;\Rightarrow\; a = 1", LUC), nghi=1)
         self.nho([r"AX - 2X = (A - 2I)X", r"MX = B:\; X = M^{-1}B \qquad XM = B:\; X = BM^{-1}", r"\text{Faster: } [\,M \mid B\,] \to [\,I \mid X\,]", r"AX - XB = C:\; \text{compare the entries of } X"],
                  "To recap. ^A number becomes a multiple of the identity. ^Keep track of the side. ^Reduce M next to B, instead of finding an inverse. ^And if X has matrices on both sides, compare entries.")
-        self.luyen([r"XA = B", r"A = " + mt("1 1; 0 1") + r",\quad B = " + mt("2 5; 1 4")], "Which side does the inverse go on?", "Your turn. Find X. Which side does the inverse go on?", 76)
+        self.luyen([r"XA = X + B", r"A = " + mt("2 1 0; 0 2 1; 0 0 2") + r",\quad B = " + mt("2 3 3; 1 0 1")], "What is the size of X? Which side does the inverse go on?", "Your turn. Find X. First, what is its size? And which side does the inverse go on?", 76)

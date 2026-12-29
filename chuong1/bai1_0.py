@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="1.0", ten="Complex numbers: every basic operation, with its picture",
     bia=("Complex numbers", "you can see", "the basics, in two forms", r"(3+i)(1+2i) = 1+7i"),
     mo_ta="Modulus, conjugate, addition, multiplication and division of complex numbers, each next to its picture. Also the trigonometric form, the exponential form with Euler's formula, how to find the modulus and the argument, the principal argument, and when to use which form.",
-    luyen="z = 1 + i and w = 1 − i. Find z + w, zw, z/w and z⁸. Choose the easiest form for each one.", dap_an="z + w = 2, zw = 2, z/w = i, z⁸ = 16. In exponential form, z = √2 e^(iπ/4) and w = √2 e^(−iπ/4).",
+    luyen="z = √3 + i and w = 1 − i√3. Find z + w, zw, z/w and z⁸. Choose the easiest form for each one.", dap_an="z = 2e^(iπ/6), w = 2e^(−iπ/3). z + w = (√3 + 1) + (1 − √3)i, zw = 4e^(−iπ/6) = 2√3 − 2i, z/w = e^(iπ/2) = i, z⁸ = 256e^(4πi/3) = −128 − 128√3 i.",
     the="complex numbers, modulus, conjugate, argument, principal argument, trigonometric form, exponential form, euler formula, polar form, complex plane")
 
 RE_IM = (r"\mathrm{Re}", r"\mathrm{Im}")
@@ -99,4 +99,4 @@ class Bai1_0(Bai):
                   [r"~p^6 = 2^6\,e^{i\,6\cdot\frac\pi3} = 64\,e^{i\,2\pi}", U.hinh, Circle(1.45, color=NHAT, stroke_width=3).move_to(U.p(0, 0))], LaggedStart(*[FadeIn(t) for t in tia], lag_ratio=0.8), (r"(1 + i\sqrt3)^6 = 64", LUC), td="Powers", nghi=0.9, lau=2.4)
         self.nho([r"\text{Add, subtract: } a + bi", r"\text{Multiply, divide, simple } \theta:\;\; r\,e^{i\theta}", r"\text{Multiply, divide, other } \theta:\;\; a + bi \text{ and } \bar w", r"\text{Powers: } (r\,e^{i\theta})^n = r^n e^{in\theta}"],
                  "To recap, always choose the form that makes the computation easy. ^To add or subtract, use the algebraic form. ^To multiply or divide, use the exponential form when the argument is simple, like pi over three. ^Otherwise, stay with the algebraic form, and divide with the conjugate. ^For powers, use the exponential form.")
-        self.luyen([r"z = 1 + i,\qquad w = 1 - i", r"z + w,\quad zw,\quad \frac zw,\quad z^8"], "Choose the easiest form for each one.", "Your turn. Compute the sum, the product, the quotient, and z to the eighth. For each one, choose the easiest form.", 84)
+        self.luyen([r"z = \sqrt3 + i,\qquad w = 1 - i\sqrt3", r"z + w,\quad zw,\quad \frac zw,\quad z^8"], "Choose the easiest form for each one.", "Your turn, with less friendly numbers. Compute the sum, the product, the quotient, and z to the eighth. For each one, choose the easiest form.", 84)

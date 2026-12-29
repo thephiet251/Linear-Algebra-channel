@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="3.1", ten="Linear independence and linear combinations",
     bia=("Dependent or", "independent?", "one elimination, two answers", r"v = au_1 + bu_2 + cu_3 \;?"),
     mo_ta="Are three vectors independent? Is v a combination of them? One elimination answers both questions, and one normal vector tests any v. Then a parameter, and vectors given without any numbers.",
-    luyen="With the same u₁, u₂, u₃, is (1, 1, 1) a linear combination of them?", dap_an="No. The normal vector is n = (5, −2, −1), and n · (1, 1, 1) = 2, which is not zero.",
+    luyen="u₁ = (1, 1, 0, 2), u₂ = (0, 1, 1, 1), u₃ = (2, 1, −1, 3). Are they independent? For which m is v = (1, 3, 2, m) a combination of them?", dap_an="No: u₃ = 2u₁ − u₂. The first three entries force v = u₁ + 2u₂, so the last entry must be 2 + 2 = 4: m = 4.",
     the="linear independence, linear combination, span, vector space")
 
 
@@ -49,4 +49,4 @@ class Bai3_1(Bai):
                   r"u - v,\quad v - w,\quad w - u", (r"(u-v) + (v-w) + (w-u) = 0:\; \text{dependent}", DO), nghi=0.8)
         self.nho([r"\text{Vectors in columns: one pivot per vector} = \text{independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{Square case: } \det = 0 \iff \text{dependent}"],
                  "To recap. ^Put the vectors in columns. A pivot in every column means independent. ^No contradiction on the right means v is a combination. ^And in the square case, just check the determinant.")
-        self.luyen([r"(1,1,1) = a\,u_1 + b\,u_2 + c\,u_3 \;?"], "Same three vectors.", "Your turn. With the same three vectors, can you build one, one, one?", 84)
+        self.luyen([r"u_1 = (1,1,0,2),\quad u_2 = (0,1,1,1)", r"u_3 = (2,1,-1,3),\quad v = (1,3,2,m)"], "Are the u’s independent? For which m is v a combination of them?", "Your turn, in four dimensions. Are these three vectors independent? And for which m is v a combination of them?", 72)

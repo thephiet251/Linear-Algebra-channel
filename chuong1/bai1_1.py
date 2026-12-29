@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="1.1", ten="Complex numbers: find Re, Im, modulus and argument",
     bia=("Complex", "numbers", "Re, Im, modulus, Arg", r"z = \frac{(2+i)\,i^{2027}}{1+3i}"),
     mo_ta="Find the four usual quantities of a complex number: real part, imaginary part, modulus and principal argument. First from the definitions, with a check of the quadrant. Then quick notes, so you can see each answer faster.",
-    luyen="Find Re w, Im w, |w| and Arg w for w = (3 − i) i²⁰²⁹ / (1 − 2i).", dap_an="(3 − i)/(1 − 2i) = 1 + i and i²⁰²⁹ = i, so w = −1 + i: Re w = −1, Im w = 1, |w| = √2, Arg w = 3π/4.",
+    luyen="Find Re w, Im w, |w| and Arg w for w = ((3 − i) / (1 − 2i))³ · i²⁰²⁹.", dap_an="(3 − i)/(1 − 2i) = 1 + i, (1 + i)³ = −2 + 2i, and i²⁰²⁹ = i. So w = −2 − 2i: Re w = −2, Im w = −2, |w| = 2√2, Arg w = −3π/4 (third quadrant).",
     the="complex numbers, real part, imaginary part, modulus, argument, principal argument, quadrant, exponential form, conjugate, powers of i")
 
 
@@ -68,4 +68,4 @@ class Bai1_1(Bai):
                   [(r"\mathrm{Re}\,q = \cos\left(-\tfrac{2\pi}3\right) = -\tfrac12", LUC), (r"\mathrm{Im}\,q = \sin\left(-\tfrac{2\pi}3\right) = -\tfrac{\sqrt3}2", LUC)], None, nghi=1.0)
         self.nho([r"\mathrm{Re}, \mathrm{Im}: \text{ write } z = a + bi", r"|z|: \text{ modulus of each factor}", r"\mathrm{Arg}, \text{ simple factors: add and subtract arguments}", r"\mathrm{Arg}, \text{ other factors: simplify the fraction first}"],
                  "To recap. ^For the real and imaginary parts, write z in algebraic form. ^For the modulus, take the modulus of each factor. ^For the argument, if every factor has a simple argument, just add and subtract. ^If not, simplify the fraction first. And always check the quadrant.")
-        self.luyen([r"w = \frac{(3-i)\,i^{2029}}{1-2i}", r"\mathrm{Re}\,w,\quad \mathrm{Im}\,w,\quad |w|,\quad \mathrm{Arg}\,w"], "Find all four quantities.", "Your turn. Find all four quantities for w.", 84)
+        self.luyen([r"w = \left(\frac{3-i}{1-2i}\right)^3 i^{2029}", r"\mathrm{Re}\,w,\quad \mathrm{Im}\,w,\quad |w|,\quad \mathrm{Arg}\,w"], "Watch the quadrant.", "Your turn, with one more power. Find all four quantities for w, and watch the quadrant.", 84)

@@ -15,8 +15,9 @@ Find the dimension of F⊥ and the m that puts a vector in it, for a span and fo
 1:09 Shortcut: divide by the weights
 1:29 Mixed terms: use G
 1:54 Remember
+2:09 Your turn
 
-Practice: With (x, y) = x₁y₁ + 2x₂y₂ + 3x₃y₃ and F: x₁ + 2x₂ + 3x₃ = 0, find m so that (1, 1, m) is in F⊥. Leave your answer in the comments!
+Practice: With (x, y) = x₁y₁ + 2x₂y₂ + x₃y₃ + 2x₄y₄ and F: x₁ + 2x₂ = 0, x₃ − 2x₄ = 0, find dim F⊥, and m, k so that (3, m, 2, k) is in F⊥. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -28,4 +29,4 @@ linear algebra, orthogonal complement, inner product, euclidean space, dimension
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Divide by the weights: (1, 1, 1). So m = 1.
+Practice answer: F has dimension 2, so F⊥ has dimension 2. Divide by the weights: F⊥ is spanned by (1, 1, 0, 0) and (0, 0, 1, −1). So m = 3 and k = −2.

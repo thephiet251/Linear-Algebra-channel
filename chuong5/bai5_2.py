@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="5.2", ten="Find a linear map from the images of a basis",
     bia=("Two arrows", "tell you everything", "then compose maps", r"f(1,1),\; f(1,2) \;\Rightarrow\; f"),
     mo_ta="If you know where a basis goes, you know the whole linear map. Find one value, then the full formula by row reduction, then compose two maps, and add them.",
-    luyen="f(1, 0) = (2, 1) and f(1, 1) = (5, 5). Find f(x₁, x₂).", dap_an="f(0, 1) = (5, 5) − (2, 1) = (3, 4), so f(x₁, x₂) = (2x₁ + 3x₂, x₁ + 4x₂).",
+    luyen="f: R³ → R² with f(1, 0, 0) = (1, 2), f(1, 1, 0) = (3, 1), f(1, 1, 1) = (4, 4). Find f(x₁, x₂, x₃).", dap_an="f(e₂) = (3, 1) − (1, 2) = (2, −1) and f(e₃) = (4, 4) − (3, 1) = (1, 3), so f(x) = (x₁ + 2x₂ + x₃, 2x₁ − x₂ + 3x₃).",
     the="linear transformation, matrix of a linear map, composition")
 
 
@@ -41,4 +41,4 @@ class Bai5_2(Bai):
                   r"~(f + 2g)(x) = f(x) + 2g(x)", r"f(1,2) = (4,3),\qquad g(1,2) = (-1,1)", (r"(f+2g)(1,2) = (4,3) + 2(-1,1) = (2,5)", LUC), (r"F + 2G = " + mt("2 1; -1 2") + "+" + mt("2 -2; 2 0") + "=" + mt("4 -1; 1 2"), XANH), td="Sums of maps", nghi=0.9)
         self.nho([r"\text{A basis and its images determine } f", r"[\,\text{inputs} \mid \text{outputs}\,] \to [\,I \mid \text{images of } e_1, e_2\,]", r"f\circ g \;\text{ has matrix }\; FG\; (g \text{ first})"],
                  "To recap. ^The images of a basis determine the map. ^Put inputs and outputs in rows, and reduce. ^And f after g has the matrix F times G.")
-        self.luyen([r"f(1,0) = (2,1),\qquad f(1,1) = (5,5)"], "Find the formula of f.", "Your turn. Find the formula of f.", 84)
+        self.luyen([r"f(1,0,0) = (1,2)", r"f(1,1,0) = (3,1)", r"f(1,1,1) = (4,4)"], "Find the formula of f.", "Your turn, from space to the plane. Find the formula of f.", 84)

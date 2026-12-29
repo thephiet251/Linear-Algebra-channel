@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="5.3", ten="Matrix of a linear map in a new basis",
     bia=("Same map,", "simpler matrix", "choose a better basis", r"P^{-1}AP = \begin{bmatrix}3&0\\0&2\end{bmatrix}"),
     mo_ta="Write a linear map in another basis. First from the definition, then in one row reduction. A good basis can turn a messy matrix into a diagonal one. Then go back from the matrix to the formula, with one basis or two.",
-    luyen="f(x₁, x₂) = (x₂, x₁) and E = {(1, 1), (1, −1)}. Find the matrix of f in E.", dap_an="f(e₁) = e₁ and f(e₂) = −e₂, so the matrix is [1 0; 0 −1].",
+    luyen="f(x) = (x₂ + x₃, x₁ + x₃, x₁ + x₂) and E = {(1, 1, 1), (1, −1, 0), (1, 0, −1)}. Find the matrix of f in E.", dap_an="f(e₁) = 2e₁, f(e₂) = −e₂ and f(e₃) = −e₃, so the matrix is [2 0 0; 0 −1 0; 0 0 −1].",
     the="matrix of a linear map, change of basis, similar matrices")
 
 
@@ -43,4 +43,4 @@ class Bai5_3(Bai):
                   [r"~F = \{(1,0,0),\,(1,1,0),\,(1,1,1)\},\qquad [g]_{E,F} = " + mt("1 0; 2 1; 0 1")], (r"g(1,1) = 1f_1 + 2f_2 = (3,2,0)", XANH), (r"g(1,2) = 1f_2 + 1f_3 = (2,2,1)", DO), (r"g(x_1,x_2) = (4x_1 - x_2,\; 2x_1,\; -x_1 + x_2)", LUC), td="Two bases", nghi=0.9)
         self.nho([r"\text{Column } j \text{ of } [f]_E = [f(e_j)]_E", r"[\,E \mid f(E)\,] \to [\,I \mid [f]_E\,]", r"[f]_E = P^{-1}AP,\quad [f(x)]_E = [f]_E\,[x]_E"],
                  "To recap. ^Column j is the image of {eⱼ|e j}, in coordinates of E. ^Reduce E next to f of E. ^And the formula is P inverse, A, P.")
-        self.luyen([r"f(x_1,x_2) = (x_2, x_1)", r"E = \{(1,1),\,(1,-1)\}"], "Find the matrix of f in the basis E.", "Your turn. Find the matrix of this map in the basis E.", 80)
+        self.luyen([r"f(x_1,x_2,x_3) = (x_2 + x_3,\; x_1 + x_3,\; x_1 + x_2)", r"E = \{(1,1,1),\,(1,-1,0),\,(1,0,-1)\}"], "Find the matrix of f in the basis E.", "Your turn, in space. Find the matrix of this map in the basis E.", 80)

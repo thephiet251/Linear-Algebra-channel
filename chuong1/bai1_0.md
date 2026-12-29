@@ -26,7 +26,7 @@ Modulus, conjugate, addition, multiplication and division of complex numbers, ea
 5:29 Remember
 5:53 Your turn
 
-Practice: z = 1 + i and w = 1 − i. Find z + w, zw, z/w and z⁸. Choose the easiest form for each one. Leave your answer in the comments!
+Practice: z = √3 + i and w = 1 − i√3. Find z + w, zw, z/w and z⁸. Choose the easiest form for each one. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -38,4 +38,4 @@ linear algebra, complex numbers, modulus, conjugate, argument, principal argumen
 
 ## Pinned comment (post after a few days)
 
-Practice answer: z + w = 2, zw = 2, z/w = i, z⁸ = 16. In exponential form, z = √2 e^(iπ/4) and w = √2 e^(−iπ/4).
+Practice answer: z = 2e^(iπ/6), w = 2e^(−iπ/3). z + w = (√3 + 1) + (1 − √3)i, zw = 4e^(−iπ/6) = 2√3 − 2i, z/w = e^(iπ/2) = i, z⁸ = 256e^(4πi/3) = −128 − 128√3 i.

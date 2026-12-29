@@ -8,7 +8,7 @@ THONG_TIN = dict(
     ma="1.2", ten="When is a complex number real or purely imaginary?",
     bia=("Real or", "imaginary?", "find the parameter", r"z = (3+4i)(a+i)^2"),
     mo_ta="When is a complex number real, and when is it purely imaginary? Three examples: expand a product, use the conjugate for a quotient, and use arguments when they are simple. We also find the sign and the principal argument of each answer.",
-    luyen="For which real a is w = (a + 3i) / (1 + i) real? For which a is it purely imaginary?", dap_an="Real when a = 3, and then w = 3. Purely imaginary when a = −3, and then w = 3i.",
+    luyen="For which real a is w = (a + i)² / (3 + 4i) real? For which a is it purely imaginary?", dap_an="Multiply by 3 − 4i. The imaginary part is zero when 2a² − 3a − 2 = 0, so w is real for a = 2 or a = −1/2. The real part is zero when 3a² + 8a − 3 = 0, so w is purely imaginary for a = −3 or a = 1/3.",
     the="complex numbers, real part, imaginary part, purely imaginary, argument, principal argument, quotient, parameter")
 
 
@@ -64,4 +64,4 @@ class Bai1_2(Bai):
                   (r"~n = 2:\;\; p = \tfrac{2^2}{2} = 2", LUC), (r"n = 5:\;\; p = \tfrac{2^5}{2}\,i = 16i", LUC), nghi=0.8)
         self.nho([r"\text{Real: } \mathrm{Im} = 0, \qquad \arg = k\pi", r"\text{Purely imaginary: } \mathrm{Re} = 0, \qquad \arg = \tfrac\pi2 + k\pi", r"\text{Simple arguments: add and subtract, then solve}"],
                  "To recap. ^Real: the imaginary part is zero, so the argument is a multiple of pi. ^Purely imaginary: the real part is zero, so the argument is pi over two, plus a multiple of pi. ^And when the arguments are simple, don't expand. Add and subtract them, then solve.")
-        self.luyen([r"w = \frac{a+3i}{1+i}"], "(a) real        (b) purely imaginary", "Your turn. For which real a is w a real number? And for which a is it purely imaginary?", 84)
+        self.luyen([r"w = \frac{(a+i)^2}{3+4i}"], "(a) real        (b) purely imaginary", "Your turn. This one has a square and a quotient together. For which real a is w a real number? And for which a is it purely imaginary?", 84)

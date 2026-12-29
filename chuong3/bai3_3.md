@@ -14,7 +14,7 @@ The same vector has different coordinates in a different basis. Find them in the
 1:06 From coordinates to the vector
 1:21 Remember
 
-Practice: E = {(1, 1), (1, −1)}. Find the coordinates of v = (5, 1). Leave your answer in the comments!
+Practice: E = {(1, 1, 0), (0, 1, 1), (1, 0, 1)}. Find the coordinates of v = (3, 4, 5). Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -26,4 +26,4 @@ linear algebra, coordinates, basis, vector space, polynomials, worked example, m
 
 ## Pinned comment (post after a few days)
 
-Practice answer: [v]_E = (3, 2), because 3(1, 1) + 2(1, −1) = (5, 1).
+Practice answer: a + c = 3, a + b = 4, b + c = 5. Add all three: a + b + c = 6, so [v]_E = (1, 3, 2).

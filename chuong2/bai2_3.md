@@ -19,7 +19,7 @@ Solve x + 2y = 4, 3x − y = 5 with Gaussian elimination, and watch the matrix, 
 3:01 Remember
 3:16 Your turn
 
-Practice: Solve 2x + y = 7, x − 3y = 0. Leave your answer in the comments!
+Practice: Solve x + y + z = 6, x + 2y − z = 2, 2x + y + z = 7. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -31,4 +31,4 @@ linear algebra, gaussian elimination, system of linear equations, augmented matr
 
 ## Pinned comment (post after a few days)
 
-Practice answer: x = 3, y = 1. In row one, y has coefficient 1, so clearing y first is quickest: row two plus three times row one gives 7x = 21.
+Practice answer: R2 − R1 and R3 − 2R1 give y − 2z = −4 and −y − z = −5. Add them: −3z = −9, so z = 3, y = 2, x = 1.

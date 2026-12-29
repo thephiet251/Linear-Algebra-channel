@@ -14,7 +14,7 @@ Need the eigenvalues of A² − 2A + 10A⁻¹? Don't compute that matrix. Put ea
 1:07 Powers, determinant, trace
 1:27 Remember
 
-Practice: A is 2 by 2 with eigenvalues 1 and 2. Find the eigenvalues and the determinant of A³ + I. Leave your answer in the comments!
+Practice: A is 3 by 3 with eigenvalues 1, 2 and −1, and B = A² + 2A⁻¹. Find det B and tr B. Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -26,4 +26,4 @@ linear algebra, eigenvalue properties, matrix polynomial, inverse, eigenvector, 
 
 ## Pinned comment (post after a few days)
 
-Practice answer: 1³ + 1 = 2 and 2³ + 1 = 9, so the determinant is 18.
+Practice answer: λ² + 2/λ gives 3, 5 and −1. So det B = −15 and tr B = 7.
