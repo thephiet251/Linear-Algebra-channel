@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="2.15", ten="Determinant rules, and when a matrix is invertible",
     bia=("Determinant", "rules", "watch out for det(3A)", r"\det(3A^2B^T) = \;?"),
-    mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change.",
+    mo_ta="Compute det(3A²Bᵀ) and det((2A)⁻¹B) without knowing A or B, then find every m that makes a matrix invertible, and see what happens when the rows change. Two more examples: find det A from a matrix equation, and the determinant of a sum.",
     luyen="A and B are 4×4 with det A = 2 and det B = −4. Find det(−2AᵀB⁻¹A²).", dap_an="(−2)⁴ · 2 · (−1/4) · 2² = 16 · (−2) = −32. The size is 4, so the factor −2 comes out four times.",
     the="determinant properties, inverse, invertible matrix, parameter")
 
@@ -41,6 +41,19 @@ class Bai2_15(Bai):
         self.bang(-6.3, 12.4, 2.3, 56, 0.3)
         self.canh("One more type. You know one determinant, and the rows are changed. ^The rows are a, b, c, and the determinant is five. ^What if the first row is doubled, and three times a is added to c? ^Doubling a row doubles the determinant. ^Adding a multiple of another row changes nothing. ^So the answer is ten.",
                   r"\det\begin{bmatrix}a\\b\\c\end{bmatrix} = 5", r"\det\begin{bmatrix}2a\\b\\c+3a\end{bmatrix} = \;?", None, None, (r"= 2\cdot5 = 10", LUC), td="When the rows change", nghi=0.9)
-        self.nho([r"\det(AB) = \det A\cdot\det B,\quad \det A^T = \det A", r"\det(kA) = k^n\det A \;\text{ for an } n\times n \text{ matrix}", r"\det A^{-1} = \tfrac{1}{\det A},\quad \text{invertible} \iff \det A \neq 0"],
-                 "To recap. ^Products multiply, and transposes change nothing. ^A number k comes out as k to the n. ^And a matrix is invertible exactly when its determinant is not zero.")
+        # ----- Ví dụ: det A từ một phương trình -----
+        self.canh("Now two examples that mix the rules. ^First, find the determinant of A from an equation. {A|eigh} and B are three by three, and A is invertible. ^You can't solve for A, but you don't have to. Take the determinant of both sides. ^On the left: one over the determinant of A, times four squared. ^On the right, watch the trap. Two comes out as two cubed, so eight times four is thirty two. ^Sixteen over the determinant of A is thirty two, so the determinant of A is one half.",
+                  r"~A^{-1}B^2 = 2B^T \;\; (3 \times 3),\qquad \det B = 4,\qquad \det A = \;?", (r"\det(A^{-1}B^2) = \det(2B^T)", CAM), (r"\text{Left: } \frac{1}{\det A}\cdot 4^2 = \frac{16}{\det A}", XANH), (r"\text{Right: } 2^3\cdot\det B = 8\cdot4 = 32", DO), (r"\frac{16}{\det A} = 32 \;\Rightarrow\; \det A = \tfrac12", LUC), td="Example: from an equation", nghi=0.9)
+        self.het_hinh()
+
+        # ----- Ví dụ: định thức của một tổng -----
+        self.bang(x=-6.3, rong=6.2, y=2.35, co=46, buff=0.32)
+        K = dt([[1, 1, 0], [0, 3, 1], [1, 0, 2]], [2.1, 0.5, 0], cot=0.95, hang=0.95, co=52)
+        self.canh("^Second, the determinant of a sum. The determinant of A is three, and B is given. ^Careful: there is no rule for sums. You cannot add two determinants. ^But A is on the left of both terms, so take it out. ^Now it is a product. The first determinant is three, and only the second one is left.",
+                  [r"\det A = 3,\quad \det(AB + 2A) = \;?", r"B = " + mt("-1 1 0; 0 1 1; 1 0 0")], (r"\det(X + Y) \neq \det X + \det Y", DO), (r"AB + 2A = A(B + 2I)", XANH), r"\det = 3\cdot\det(B + 2I)", td="Example: a sum", nghi=0.5)
+        self.canh("^Add two on the diagonal of B. Here is B plus two I. ^Row three minus row one. That is move three, so nothing changes. ^Row one, column one: the sum is even, so plus. Cross out the row and the column, ^and take out the two by two. Six plus one is seven. ^Three times seven is twenty one.",
+                  [K, FadeIn(MathTex(r"B + 2I", font_size=42, color=NHAT).move_to([2.1, 2.45, 0]))], [FadeIn(K.tru(0, 0)), *self.khu(K, 2, "R_3-R_1", "0 -1 2")()], lambda: [FadeOut(K.nhan), Create(gach(K, 0, 0)), FadeIn(MathTex(r"=+1\cdot", font_size=40).move_to([4.3, 0.5, 0]))],
+                  lambda: [*trich(K, 0, 0, np.array([5.95, 0.5, 0]), cot=0.85, hang=0.95, co=50)[1], FadeIn(MathTex(r"= 3\cdot2 - 1\cdot(-1) = 7", font_size=46).move_to([3.7, -1.7, 0]))], (r"= 3\cdot7 = 21", LUC), lau=1.4, nghi=0.9)
+        self.nho([r"\det(AB) = \det A\cdot\det B,\quad \det A^T = \det A", r"\det(kA) = k^n\det A \;\text{ for an } n\times n \text{ matrix}", r"\det A^{-1} = \tfrac{1}{\det A},\quad \text{invertible} \iff \det A \neq 0", r"\text{A sum has no rule: factor it into a product first}"],
+                 "To recap. ^Products multiply, and transposes change nothing. ^A number k comes out as k to the n. ^And a matrix is invertible exactly when its determinant is not zero. ^For a sum, there is no rule. Factor it into a product first.")
         self.luyen([r"A, B \text{ are } 4\times4,\quad \det A = 2,\quad \det B = -4", r"\det(-2A^TB^{-1}A^2) = \;?"], "Mind the size, and the sign.", "Your turn. Mind the size of the matrices, and mind the sign.", 76)

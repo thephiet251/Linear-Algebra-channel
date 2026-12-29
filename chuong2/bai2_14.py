@@ -12,27 +12,6 @@ THONG_TIN = dict(
     the="determinant, cofactor expansion, row operations, area")
 
 
-def dt(so, tam, **k):
-    """Định thức: như MaTran nhưng hai bên là vạch thẳng."""
-    m = MaTran(so, tam, vach=0, **k)
-    for v in m.ngoac[0]:
-        x = v.get_left()[0] if v.get_center()[0] < tam[0] else v.get_right()[0]
-        v.set_points_as_corners([[x, v.get_top()[1], 0], [x, v.get_bottom()[1], 0]])
-    return m
-
-
-def gach(m, i, j):
-    """Hai đường gạch bỏ hàng i và cột j."""
-    return VGroup(Line(m.cho(i, 0) + LEFT * 0.55, m.cho(i, m.n - 1) + RIGHT * 0.55), Line(m.cho(0, j) + UP * 0.5, m.cho(m.m - 1, j) + DOWN * 0.5)).set_stroke(DO, 7, 0.55).set_z_index(3)
-
-
-def trich(m, i, j, tam, **k):
-    """Ma trận con sau khi bỏ hàng i, cột j; các số bay từ m sang. Trả về (ma trận con, các animation)."""
-    h, c = [a for a in range(m.m) if a != i], [b for b in range(m.n) if b != j]
-    con = dt([[m.o[a][b].get_tex_string() for b in c] for a in h], tam, mau=[m.mau[a] for a in h], **k)
-    return con, [FadeIn(con.ngoac), *[TransformFromCopy(m.o[a][b], con.o[x][y], path_arc=-0.4) for x, a in enumerate(h) for y, b in enumerate(c)]]
-
-
 class Bai2_14(Bai):
     def construct(self):
         self.mo("Compute the determinant", [r"D = \begin{vmatrix}3&2&1\\5&4&3\\2&7&2\end{vmatrix}"], "How do you compute a determinant like this one? We will take it apart, one submatrix at a time.", 90)
