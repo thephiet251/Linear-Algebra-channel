@@ -6,14 +6,17 @@ Matrix multiplication and matrix polynomials | Linear Algebra 2.9
 
 ## Description
 
-Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a shortcut for the trace of ABᵀ, and a high power found from its pattern.
+Compute f(A) = A² − 3A + 2I, step by step and then by factoring the polynomial. Plus matrix sizes, a picture of why AB and BA differ, a shortcut for the trace of ABᵀ, and a high power found from its pattern.
 
 0:00 The problem
-0:20 Way 1: term by term
-0:46 Check the sizes
-1:01 Bonus: a trace shortcut
-1:13 High powers: find the pattern
-1:32 Remember
+0:24 Check the sizes first
+0:51 Order matters: AB and BA
+1:30 Order matters: AB and BA
+1:45 Way 1: term by term
+1:57 Way 2: factor first
+2:13 Bonus: a trace shortcut
+2:25 High powers: find the pattern
+2:44 Remember
 
 Practice: Compute f(A) for f(x) = x² − 1 and A = [1 2; 0 3]. Leave your answer in the comments!
 
