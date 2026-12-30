@@ -37,8 +37,17 @@ class Bai3_5(Bai):
                   lambda: [FadeOut(A.nhan), Create(SurroundingRectangle(VGroup(*A.o[0], *A.o[1]), color=LUC, buff=0.18, stroke_width=4)), (r"b_1 = (1,1,0,2)", XANH), (r"b_2 = (0,1,1,-1)", DO)], (r"\dim F = 2", LUC), nghi=0.8)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 50, 0.34)
-        self.canh("A common question: for which m is x in F? ^Write x as a combination of the basis. ^First entry: only {b₁|b one} counts, so a is one. ^Third entry: only {b₂|b two} counts, so c is two. ^Second entry: m is a plus c, so m is three. ^Check the last entry: two minus two is zero. It works.",
+        self.canh("A common question: for which m is x in F? ^Way one: write x as a combination of the basis. ^First entry: only {b₁|b one} counts, so a is one. ^Third entry: only {b₂|b two} counts, so c is two. ^Second entry: m is a plus c, so m is three. ^Check the last entry: two minus two is zero. It works.",
                   cot(1, "m", 2, 0) + r" = a" + cot(1, 1, 0, 2) + r" + c" + cot(0, 1, 1, -1), (r"\text{entry 1: } a = 1", XANH), (r"\text{entry 3: } c = 2", DO), (r"\text{entry 2: } m = a + c = 3", LUC), r"\text{entry 4: } 2a - c = 2 - 2 = 0\ \checkmark", td="Is x = (1, m, 2, 0) in F?", nghi=0.9)
+        self.het_hinh()
+
+        A = MaTran([r.split() for r in "1 1 0 2;0 1 1 -1;1 m 2 0".split(";")], [-3.3, 0.4, 0], cot=1.35, hang=1.05, vach=0)
+        ten = VGroup(*[MathTex(x, font_size=40, color=m).move_to([-6.6, A.cho(r, 0)[1], 0]) for r, (x, m) in enumerate((("b_1", XANH), ("b_2", DO), ("x", CAM)))])
+        self.canh("Way two uses rows again. ^Put x in the last row, under the basis. If x is in F, it adds nothing new. So row operations can turn it into zero. ^Row three minus row one. ^Row three minus twice row two. We choose two, because it clears the third entry.",
+                  [A, FadeIn(ten)], self.khu(A, 2, "R_3-R_1", "0 m-1 2 -2"), self.khu(A, 2, "R_3-2R_2", "0 m-3 0 0"), td="Way 2: x as the last row", nghi=0.8)
+        self.bang(x=1.3, rong=5.6, y=1.6, co=50, buff=0.4)
+        self.canh("^The last row must be zero. So m minus three is zero, and m is three. ^For any other m, this row is not zero, so x is not in F. ^And look at what we subtracted: one times {b₁|b one}, and two times {b₂|b two}. The same weights as before.",
+                  lambda: [FadeOut(A.nhan), Create(SurroundingRectangle(VGroup(*A.o[2]), color=LUC, buff=0.18, stroke_width=4)), (r"m - 3 = 0 \;\Rightarrow\; m = 3", LUC)], (r"m \neq 3:\;\; x \notin F", DO), r"x = 1\,b_1 + 2\,b_2", nghi=1)
         self.het_hinh()
 
         # ----- 3. Nghiệm của một phương trình -----

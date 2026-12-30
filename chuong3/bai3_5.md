@@ -12,11 +12,12 @@ What makes a set a subspace, and how to find a basis and the dimension of the tw
 0:11 What is a subspace?
 0:36 Kind 1: a span
 0:57 Is x = (1, m, 2, 0) in F?
-1:20 Kind 2: solutions of an equation
-1:48 A system in four dimensions
-2:26 Faster
-2:53 Remember
-3:13 Your turn
+1:20 Way 2: x as the last row
+1:59 Kind 2: solutions of an equation
+2:27 A system in four dimensions
+3:06 Faster
+3:32 Remember
+3:52 Your turn
 
 Practice: In R⁵, find a basis of the solutions of x₁ + x₂ + x₅ = 0, x₃ − x₄ + x₅ = 0, x₁ + x₂ + x₃ − x₄ + 2x₅ = 0. Leave your answer in the comments!
 
