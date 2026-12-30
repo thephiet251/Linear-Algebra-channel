@@ -6,15 +6,20 @@ Spanning sets, bases and rank | Linear Algebra 3.2
 
 ## Description
 
-Four vectors in three dimensions: find the rank, decide whether they span the space, and pull out a basis. Counting answers half of it before any computation. Then the same question with a parameter.
+What span and basis mean, in a picture. Then four vectors in three dimensions: put them in columns, row reduce, read the rank, decide whether they span the space, and pull out a basis. With a common mistake, a summary of how to read the rank, and a parameter.
 
 0:00 The problem
-0:19 Find the rank
-0:46 See it
-1:06 With a parameter
-1:30 Remember
+0:20 What is a basis?
+0:45 Columns, row operations, REF
+0:59 Does it span?
+1:14 Pull out a basis
+1:32 See it
+1:55 Counting is not enough
+2:16 Summary: read the rank
+2:41 With a parameter
+3:14 Remember
 
-Practice: For which m is {(1, 1, m), (1, m, 1), (m, 1, 1)} a basis of R³? Leave your answer in the comments!
+Practice: For which m is {(1, 1, 0, 1), (1, 2, 1, m), (0, 1, m, 1), (2, 3, 1, 3)} a basis of R⁴? Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -26,4 +31,4 @@ linear algebra, spanning set, basis, dimension, rank, vector space, worked examp
 
 ## Pinned comment (post after a few days)
 
-Practice answer: The determinant is −(m − 1)²(m + 2), so it is a basis for every m except 1 and −2.
+Practice answer: In columns, R₂ − R₁, R₄ − R₁, R₃ − R₂ and R₄ − (m − 1)R₂ give the determinant (m − 1)(2 − m), so it is a basis for every m except 1 and 2.
