@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.3", ten="Coordinates of a vector in another basis",
     bia=("Coordinates in", "a new basis", "same arrow, new numbers", r"[v]_E = \begin{bmatrix}2\\3\end{bmatrix}"),
-    mo_ta="The same vector has different coordinates in a different basis. See them on the grid, solve for them, and avoid two common mistakes. Then one method for any size: reduce [E | v]. Also for polynomials, and back from coordinates to the vector.",
+    mo_ta="The same vector has different coordinates in a different basis. See them on the grid, solve for them, start from the standard basis, and see why the order of the basis matters. Then one method for any size: reduce [E | v]. Also for polynomials, and back from coordinates to the vector.",
     luyen="E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)}. Find the coordinates of v = (4, 3, 1, 5).", dap_an="Put the basis in columns with v on the right. R₂ − R₁, R₃ − R₂ and R₄ − R₃ give d = 3, then c = −1, b = 2, a = 1. So [v]_E = (1, 2, −1, 3).",
     the="coordinates, basis, vector space, polynomials")
 
@@ -16,7 +16,6 @@ class Bai3_3(Bai):
     def construct(self):
         self.mo("Find the coordinates of v in the basis E", [r"E = \{(2,1),\,(-1,1)\},\qquad v = (1,5)"], "Coordinates depend on the basis you choose. Same arrow, different numbers. Let's find them.", 76)
         P = Phang(goc=(3.0, -2.4), u=0.85, x=(-3, 4.2), y=(-0.8, 5.6))
-        l1, l2 = P.luoi(((1, 0), (0, 1)), 3, NHAT, 0.0), None
         g = VGroup()
         for k in range(-3, 7):
             for a, b in ((np.array([2, 1]), np.array([-1, 1])), (np.array([-1, 1]), np.array([2, 1]))):
@@ -29,18 +28,25 @@ class Bai3_3(Bai):
                     g.add(Line(P.p(*(k * a + lo * b)), P.p(*(k * a + hi * b))))
         g.set_stroke(XANH, 2, 0.35).set_z_index(-5)
         v = P.vec(1, 5, LUC, "v", (0.3, 1, 0))
-        self.canh("^In the usual basis, v means one step right, and five steps up. ^But E has its own directions, and its own grid. ^How many steps of each reach v?",
-                  [P.hinh, v], [FadeIn(g), P.vec(2, 1, XANH, "e_1"), P.vec(-1, 1, DO, "e_2")], r"v = a\,e_1 + b\,e_2", td="A different grid")
+        s1, s2 = P.vec(1, 0, XANH, "s_1", (0.2, -1, 0)), P.vec(0, 1, DO, "s_2", (-1, 0, 0))
+        di = VGroup(P.vec(1, 0, XANH, day=9), P.vec(0, 5, DO, tu=(1, 0), day=9))
+        self.canh(
+                  "^Start with the easiest basis: the standard basis. Its vectors are one, zero, and zero, one. ^To reach v, go one step right, and five steps up. ^So the coordinates are one, five. These are just the entries of v. There is nothing to solve. That is why the standard basis is so convenient.",
+                  [P.hinh, v, s1, s2, r"S = \{(1,0),\,(0,1)\}"], [di, r"v = 1\,s_1 + 5\,s_2"], (r"[v]_S = " + cot(1, 5), LUC), td="The standard basis", nghi=0.8)
+        self.canh("But E has its own directions, ^and its own grid. ^How many steps of each reach the same v?",
+                  lambda: [*self.xoa(), FadeOut(di), FadeOut(s1), FadeOut(s2), FadeIn(g), FadeIn(P.vec(2, 1, XANH, "e_1")), FadeIn(P.vec(-1, 1, DO, "e_2"))], r"v = a\,e_1 + b\,e_2", td="A different grid")
         self.canh("^Write it with numbers, one equation for each entry. {2a|Two a} minus b is one, and a plus b is five. ^Here, just add the two equations: {3a|three a} is six. So a is two, ^and b is three.",
                   r"a\begin{bmatrix}2\\1\end{bmatrix} + b\begin{bmatrix}-1\\1\end{bmatrix} = \begin{bmatrix}1\\5\end{bmatrix}", (r"3a = 6 \;\Rightarrow\; a = 2", XANH), (r"b = 5 - 2 = 3", DO), td="Solve for the coordinates")
         self.canh("^Check it on the grid. Two steps along {e₁|e one}, ^then three steps along {e₂|e two}. We land exactly on v. ^So the coordinates of v in E are two, three.",
                   P.vec(4, 2, XANH, day=9), P.vec(-3, 3, DO, tu=(4, 2), day=9), (r"[v]_E = " + cot(2, 3), LUC), nghi=0.9)
         self.het_hinh()
 
-        # ----- Lỗi hay gặp -----
-        self.bang(-6.3, 12.4, 2.3, 54, 0.36)
-        self.canh("Two common mistakes. ^First: one, five are the coordinates in the usual basis, not in E. ^Second: the order. The first coordinate belongs to {e₁|e one}, and the second one to {e₂|e two}. You cannot swap them. ^The right way to read it: two of {e₁|e one}, plus three of {e₂|e two}.",
-                  [r"E = \{e_1, e_2\} = \{(2,1),\,(-1,1)\},\quad v = (1,5)", sai(r"[v]_E = (1,5)^T")], sai(r"[v]_E = (3,2)^T"), (r"[v]_E = (2,3)^T \iff v = 2e_1 + 3e_2", LUC), td="Two common mistakes", nghi=0.9)
+        # ----- Thứ tự của cơ sở, lỗi hay gặp -----
+        self.bang(-6.3, 12.4, 2.3, 54, 0.38)
+        self.canh("Now, something important. A basis is an ordered list. ^Here is E: first {e₁|e one}, then {e₂|e two}. The coordinates of v are two, three. ^Swap the two vectors, and call it F. ^The vectors are the same, but the order is not. So F is a different basis. ^And v has different coordinates: three, two.",
+                  (r"E = \{(2,1),\,(-1,1)\}:\quad v = 2e_1 + 3e_2 \;\Rightarrow\; [v]_E = (2,3)^T", XANH), (r"F = \{(-1,1),\,(2,1)\}", CAM), (r"\text{same vectors, new order} \;\Rightarrow\; F \neq E", MUC), (r"v = 3f_1 + 2f_2 \;\Rightarrow\; [v]_F = (3,2)^T", CAM), td="The order matters", nghi=0.9)
+        self.canh("So there are two common mistakes. ^First: one, five are the coordinates in the standard basis, not in E. ^Second: three, two are the coordinates in F, not in E. Always keep the order of the basis.",
+                  [r"~E = \{(2,1),\,(-1,1)\},\quad v = (1,5)", sai(r"[v]_E = (1,5)^T")], [sai(r"[v]_E = (3,2)^T"), (r"[v]_E = (2,3)^T", LUC)], td="Two common mistakes", nghi=0.9)
         self.het_hinh()
 
         # ----- Kỹ thuật chung: khử [E | v] -----
@@ -55,17 +61,27 @@ class Bai3_3(Bai):
                   (r"2e_1 + e_2 + 3e_3 = (3,7,7)\ \checkmark", LUC), nghi=0.8)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 58, 0.3)
-        self.canh("The same idea works for polynomials. ^Here is a basis, and a polynomial f.",
-                  [r"E = \{x^2+1,\;\; x+1,\;\; 1\}", r"f = 2x^2 + 3x + 8"], td="Polynomials too")
+        self.canh("Other spaces have a standard basis too. ^In three dimensions, you read the three entries. ^For polynomials of degree at most two, take {x²|x squared}, x, and one, and read the coefficients. ^For two by two matrices, read the four entries, row by row. ^But watch the order again. If you list the basis as one, x, {x²|x squared}, the same f has coordinates eight, three, two.",
+                  r"\mathbb{R}^3:\;\; v = (3,7,7) \;\Rightarrow\; [v]_S = (3,\,7,\,7)^T", (r"S = \{x^2,\, x,\, 1\}:\;\; f = 2x^2 + 3x + 8 \;\Rightarrow\; [f]_S = (2,\,3,\,8)^T", XANH), (r"M_{2\times2}:\;\; A = " + mt("1 2; 3 4") + r" \;\Rightarrow\; [A]_S = (1,\,2,\,3,\,4)^T", CAM), (r"T = \{1,\, x,\, x^2\}:\;\; [f]_T = (8,\,3,\,2)^T", DO), td="Standard bases: just read", nghi=0.9)
+        self.canh("Now take a polynomial, in a basis that is not standard. ^Here is the basis, and the polynomial f.",
+                  [r"~E = \{x^2+1,\;\; x+1,\;\; 1\}", r"f = 2x^2 + 3x + 8"], td="A polynomial in another basis")
         self.canh("^You could write a three by three system. ^But look: only the first one contains {x²|x squared}. So a is two. ^Only the second contains x. So b is three. ^The constants: two plus three plus c is eight. So c is three.",
                   r"f = a(x^2+1) + b(x+1) + c", (r"x^2:\;\; a = 2", XANH), (r"x:\;\; b = 3", DO), [(r"1:\;\; a + b + c = 8 \;\Rightarrow\; c = 3", CAM)])
         self.canh("^The coordinates are two, three, three. ^Always match the coefficient that involves only one unknown first.", (r"[f]_E = (2,\,3,\,3)^T", LUC), None, nghi=0.8)
+        self.het_hinh()
+        N = MaTran([r.split() for r in "1 0 0 2;0 1 0 3;1 1 1 8".split(";")], [-3.7, 0.3, 0], cot=1.35, hang=1.05, vach=3)
+        tn = VGroup(*[MathTex(x, font_size=36, color=m).move_to(N.cho(0, k) + UP * 0.95) for k, (x, m) in enumerate(((r"x^2{+}1", XANH), (r"x{+}1", DO), ("1", CAM), ("f", LUC)))])
+        self.bang(x=1.2, rong=5.4, y=1.6, co=50, buff=0.4)
+        self.canh("The standard basis helps here too. ^Write every polynomial as a column of its coefficients. Now it is the same reduction as before. ^Row three minus row one, minus row two. ^The left side is the identity, and the coordinates are on the right: two, three, three.",
+                  [N, tn], self.khu(N, 2, "R_3-R_1-R_2", "0 0 1 3"), lambda: [FadeOut(N.nhan), Create(SurroundingRectangle(VGroup(*[N.o[r][3] for r in range(3)]), color=LUC, buff=0.16, stroke_width=4)), (r"[f]_E = (2,\,3,\,3)^T", LUC)], td="Polynomials as columns", nghi=0.9)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 58, 0.3)
         self.canh("The other direction is easier. ^You know the coordinates, and want the polynomial. ^Just multiply and add: one, negative two, and four. ^That gives {x²|x squared} minus {2x|two x} plus three.",
-                  r"~[g]_E = (1,\,-2,\,4)^T,\qquad g = \;?", r"g = 1(x^2+1) - 2(x+1) + 4\cdot1", (r"g = x^2 - 2x + 3", LUC), td="From coordinates to the vector", nghi=0.8)
+                  [r"~E = \{x^2+1,\;\; x+1,\;\; 1\}", r"[g]_E = (1,\,-2,\,4)^T,\qquad g = \;?"], r"g = 1(x^2+1) - 2(x+1) + 4\cdot1", (r"g = x^2 - 2x + 3", LUC), td="From coordinates to the vector", nghi=0.8)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 52, 0.45)
         self.canh("Here is the summary. ^From the vector to its coordinates: put the basis in columns, in order, with v on the right, and reduce. ^The right side becomes the coordinates. ^From the coordinates to the vector: no system at all. Just multiply and add.",
                   (r"v \to [v]_E:\;\; \text{solve } a\,e_1 + b\,e_2 + c\,e_3 = v", XANH), (r"[\,e_1\; e_2\; e_3 \mid v\,] \;\xrightarrow{\text{ERO}}\; [\,I \mid [v]_E\,]", XANH), (r"[v]_E \to v:\;\; v = a\,e_1 + b\,e_2 + c\,e_3", CAM), td="Summary: both directions", nghi=1)
-        self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{The order of the basis vectors matters}", r"\text{Match the easiest coefficient first}"],
-                 "To recap. ^Coordinates are the weights of the basis vectors. ^Their order matters. ^And match the easiest coefficient first.")
+        self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{Standard basis: read the entries or the coefficients}", r"\text{New order} \to \text{new basis} \to \text{new coordinates}", r"\text{Any other basis: reduce } [\,E \mid v\,]"],
+                 "To recap. ^Coordinates are the weights of the basis vectors. ^In the standard basis, just read them. ^Change the order, and you get a new basis, with new coordinates. ^For any other basis, solve the system.")
         self.luyen([r"E = \{(1,1,0,0),\,(0,1,1,0),\,(0,0,1,1),\,(1,0,0,2)\}", r"v = (4,3,1,5)"], "Find the coordinates of v in E.", "Your turn, in four dimensions. Find the coordinates of v in this basis.", 72)
