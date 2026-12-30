@@ -11,13 +11,14 @@ You have a basis and a vector: find the coordinates. You have a basis and the co
 0:00 The problem
 0:24 From v to its coordinates
 0:43 Keep the order
-0:54 Any size: reduce [E | v]
+0:54 Any size: reduce [e₁ e₂ e₃ | v]
 1:21 From coordinates to u
 1:39 Matrix times a column
 2:07 Row times a matrix
 2:31 Three vectors
 2:44 Summary
 2:59 Remember
+3:16 Your turn
 
 Practice: E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)}. Find the coordinates of v = (4, 3, 1, 5), and the vector u with [u]_E = (2, 0, 1, −1). Leave your answer in the comments!
 

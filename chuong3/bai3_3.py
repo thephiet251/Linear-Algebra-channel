@@ -46,7 +46,7 @@ class Bai3_3(Bai):
         M = MaTran([r.split() for r in "1 1 0 3;1 2 1 7;0 1 2 7".split(";")], [-3.7, -0.3, 0], cot=1.1, hang=1.05, vach=3)
         t = VGroup(*[MathTex(x, font_size=40, color=m).move_to(M.cho(0, k) + UP * 0.92) for k, (x, m) in enumerate((("e_1", XANH), ("e_2", DO), ("e_3", CAM), ("v", LUC)))])
         self.canh("With three vectors, use row reduction. ^Put the basis in columns, in order, and v on the right. ^Row two minus row one. ^Row three minus row two. ^This is the echelon form. Now go back up.",
-                  [M, t, FadeIn(MathTex(r"E = \{(1,1,0),\,(1,2,1),\,(0,1,2)\},\quad v = (3,7,7)", font_size=46).move_to([-6.3, 2.45, 0], aligned_edge=LEFT))], self.khu(M, 1, "R_2-R_1", "0 1 1 4"), self.khu(M, 2, "R_3-R_2", "0 0 1 3"), lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), M.tru(2, 2)], td="Any size: reduce [E | v]")
+                  [M, t, FadeIn(MathTex(r"E = \{(1,1,0),\,(1,2,1),\,(0,1,2)\},\quad v = (3,7,7)", font_size=46).move_to([-6.3, 2.45, 0], aligned_edge=LEFT))], self.khu(M, 1, "R_2-R_1", "0 1 1 4"), self.khu(M, 2, "R_3-R_2", "0 0 1 3"), lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), M.tru(2, 2)], td="Any size: reduce [e₁ e₂ e₃ | v]")
         self.bang(x=0.8, rong=6.0, y=1.55, co=50, buff=0.32)
         self.canh("^Row three: c is three. ^Row two: b plus three is four, so b is one. ^Row one: a plus one is three, so a is two. ^The coordinates are two, one, three.",
                   (r"c = 3", CAM), (r"b + 3 = 4 \;\Rightarrow\; b = 1", DO), (r"a + 1 = 3 \;\Rightarrow\; a = 2", XANH), (r"[v]_E = (2,\,1,\,3)^T", LUC), nghi=0.9)
@@ -97,7 +97,7 @@ class Bai3_3(Bai):
         # ----- Tóm tắt -----
         self.bang(-6.3, 12.4, 2.3, 50, 0.42)
         self.canh("Here is the whole method. ^From a vector to its coordinates, solve for the weights. ^From coordinates to the vector, combine. ^Use columns with the weights on the right, ^or rows with the weights on the left.",
-                  (r"v \to [v]_E:\quad \text{solve } a\,e_1 + b\,e_2 = v,\;\; \text{reduce } [\,E \mid v\,]", XANH), (r"[v]_E \to v:\quad v = a\,e_1 + b\,e_2", CAM), (r"\text{columns:}\quad v = \left[\,e_1\;\;e_2\,\right]" + cot("a", "b"), LUC), (r"\text{rows:}\quad v = \left[\,a\;\;b\,\right]\begin{bmatrix}e_1\\ e_2\end{bmatrix}", LUC), td="Summary", nghi=1)
+                  (r"v \to [v]_E:\quad \text{solve } a\,e_1 + b\,e_2 = v,\;\; \text{reduce } [\,e_1\;\;e_2 \mid v\,]", XANH), (r"[v]_E \to v:\quad v = a\,e_1 + b\,e_2", CAM), (r"\text{columns:}\quad v = \left[\,e_1\;\;e_2\,\right]" + cot("a", "b"), LUC), (r"\text{rows:}\quad v = \left[\,a\;\;b\,\right]\begin{bmatrix}e_1\\ e_2\end{bmatrix}", LUC), td="Summary", nghi=1)
         self.nho([r"\text{Coordinates are the weights of the basis vectors}", r"\text{New order, or new basis} \to \text{new coordinates}", r"\text{Matrix} \times \text{column} = \text{combination of columns}", r"\text{Row} \times \text{matrix} = \text{combination of rows}"],
                  "To recap. ^Coordinates are the weights of the basis vectors. ^Change the basis, or just its order, and the coordinates change. ^A matrix times a column combines the columns. ^A row times a matrix combines the rows.")
         self.luyen([r"E = \{(1,1,0,0),\,(0,1,1,0),\,(0,0,1,1),\,(1,0,0,2)\}", r"v = (4,3,1,5),\qquad [u]_E = (2,0,1,-1)^T"], "Find the coordinates of v, then find u.", "Your turn, in four dimensions. The basis is given. Find the coordinates of v. Then find the vector u.", 68)
