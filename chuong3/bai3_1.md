@@ -16,13 +16,16 @@ Are three vectors independent? Is v a combination of them? See the meaning in a 
 2:28 Check, then the same for v
 2:44 How many ways?
 2:58 Pairs are not enough
-3:14 Way 2: the determinant
-3:36 Many vectors v? Use a normal vector
-4:04 With a parameter
-4:30 No numbers at all
-4:54 Differences
-5:08 Remember
-5:26 Your turn
+3:14 Summary: the independence test
+3:40 Read the REF
+4:09 Use the rank
+4:25 Way 2: the determinant
+4:48 Many vectors v? Use a normal vector
+5:15 With a parameter
+5:41 No numbers at all
+6:06 Differences
+6:19 Remember
+6:39 Your turn
 
 Practice: u₁ = (1, 1, 0, 2), u₂ = (0, 1, 1, 1), u₃ = (2, 1, −1, 3). Are they independent? For which m is v = (1, 3, 2, m) a combination of them? Leave your answer in the comments!
 

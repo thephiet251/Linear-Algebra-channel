@@ -64,6 +64,23 @@ class Bai3_1(Bai):
                   r"u_1 = (1,2,1),\;\; u_2 = (2,3,4),\;\; u_3 = (1,1,3)", sai("#No two are parallel, so independent"), (r"u_3 = u_2 - u_1", LUC), td="Pairs are not enough", nghi=0.8)
         self.het_hinh()
 
+        # ----- Tóm tắt kỹ thuật: cột, ERO, REF, rank -----
+        self.bang(-6.3, 12.4, 2.3, 54, 0.42)
+        self.canh("So here is the full technique, for any set of n vectors. ^Step one: put the vectors in the columns of a matrix A, one column for each vector. ^Step two: use elementary row operations, until you reach row echelon form. You don't need the reduced form. ^Step three: count the pivots. That number is the rank of A. ^Then compare the rank with n, the number of vectors.",
+                  r"\text{1. Columns: } A = \left[\,u_1 \;\; u_2 \;\; \cdots \;\; u_n\,\right]", (r"\text{2. ERO: } A \;\longrightarrow\; \text{REF}", XANH), (r"\text{3. } r(A) = \text{number of pivots in the REF}", CAM), (r"\text{Compare } r(A) \text{ with } n = \text{number of vectors}", TIM), td="Summary: the independence test", nghi=0.8)
+        self.het_hinh()
+        P1 = MaTran([r.split() for r in r"\blacksquare * *;0 \blacksquare *;0 0 \blacksquare;0 0 0".split(";")], [-3.7, 0.75, 0], cot=1.05, hang=0.85, vach=0, mau=(MUC,) * 4)
+        P2 = MaTran([r.split() for r in r"\blacksquare * *;0 \blacksquare *;0 0 0;0 0 0".split(";")], [3.3, 0.75, 0], cot=1.05, hang=0.85, vach=0, mau=(MUC,) * 4)
+        duoi = lambda x, *d: VGroup(*[MathTex(a, font_size=46, color=m) if a[0] != "#" else chu(a[1:], 34, m, dam=True) for a, m in d]).arrange(DOWN, buff=0.28).move_to([x, -2.1, 0])
+        self.canh("Here are the two possible pictures, for three vectors. ^On the left, every column has a pivot. ^The rank is three, equal to the number of vectors. So a, b and c must all be zero: the set is independent. ^On the right, column three has no pivot. ^The rank is two, less than three. There is a free variable, so the set is dependent. ^And the column with no pivot shows which vector is a combination of the ones before it.",
+                  [P1, *[FadeIn(P1.tru(a, a)) for a in range(3)]], FadeIn(duoi(-3.7, (r"r(A) = 3 = n", MUC), ("#INDEPENDENT", LUC))), [P2, *[FadeIn(P2.tru(a, a)) for a in range(2)]], FadeIn(duoi(3.3, (r"r(A) = 2 < n = 3", MUC), ("#DEPENDENT", DO))),
+                  Create(SurroundingRectangle(VGroup(*[P2.o[a][2] for a in range(4)]), color=DO, buff=0.16, stroke_width=4)), td="Read the REF", nghi=0.8)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 54, 0.42)
+        self.canh("^In our example, the rank was two, for three vectors. Dependent. ^And one shortcut: the rank is never larger than the number of rows. ^So four vectors in three dimensions are always dependent. No computation needed.",
+                  (r"r(A) = 2 < 3 \;\Rightarrow\; u_1, u_2, u_3 \text{ are dependent}", DO), r"r(A) \le \text{number of rows}", (r"\text{4 vectors in } \mathbb{R}^3:\;\; r(A) \le 3 < 4 \;\Rightarrow\; \text{dependent}", DO), td="Use the rank", nghi=0.8)
+        self.het_hinh()
+
         # ----- Cách 2: định thức và véctơ pháp tuyến -----
         D = dt([[1, 2, 1], [2, 3, 1], [1, 4, 3]], [-4.0, 0.5, 0], cot=1.1, hang=1.05)
         self.bang(x=0.6, rong=6.2, y=1.6, co=52, buff=0.4)
@@ -97,6 +114,6 @@ class Bai3_1(Bai):
         self.bang(-6.3, 12.4, 2.2, 60, 0.5)
         self.canh("With differences, you can see it at once. ^Add all three, and everything cancels. ^That is a combination equal to zero, with coefficients one, one, one. So they are dependent.",
                   [r"u - v,\quad v - w,\quad w - u", (r"(u-v) + (v-w) + (w-u) = 0", XANH)], (r"a = b = c = 1 \;\Rightarrow\; \text{dependent}", DO), td="Differences", nghi=0.8)
-        self.nho([r"\text{Vectors in columns. A pivot in every column: independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{RREF: read the coefficients in the columns}", r"n \text{ vectors in } \mathbb{R}^n:\;\; \det = 0 \iff \text{dependent}"],
-                 "To recap. ^Put the vectors in columns. A pivot in every column means independent. ^No contradiction on the right means v is a combination. ^In the reduced form, read the coefficients in the columns. ^And in the square case, just check the determinant.")
+        self.nho([r"\text{Columns} \to \text{ERO} \to \text{REF}:\;\; r(A) = n \iff \text{independent}", r"\text{No contradiction in } [\,U \mid v\,]:\; v \text{ is a combination}", r"\text{RREF: read the coefficients in the columns}", r"n \text{ vectors in } \mathbb{R}^n:\;\; \det = 0 \iff \text{dependent}"],
+                 "To recap. ^Put the vectors in columns, and row reduce. If the rank equals the number of vectors, they are independent. ^No contradiction on the right means v is a combination. ^In the reduced form, read the coefficients in the columns. ^And in the square case, just check the determinant.")
         self.luyen([r"u_1 = (1,1,0,2),\quad u_2 = (0,1,1,1)", r"u_3 = (2,1,-1,3),\quad v = (1,3,2,m)"], "Are the u’s independent? For which m is v a combination of them?", "Your turn, in four dimensions. Are these three vectors independent? And for which m is v a combination of them?", 72)
