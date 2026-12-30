@@ -7,15 +7,15 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="3.3", ten="Coordinates of a vector in another basis",
     bia=("Coordinates in", "a new basis", "same arrow, new numbers", r"[v]_E = \begin{bmatrix}2\\3\end{bmatrix}"),
-    mo_ta="The same vector has different coordinates in a different basis. Find them in the plane, then for a polynomial, by matching the easiest coefficient first. And go back from coordinates to the vector.",
-    luyen="E = {(1, 1, 0), (0, 1, 1), (1, 0, 1)}. Find the coordinates of v = (3, 4, 5).", dap_an="a + c = 3, a + b = 4, b + c = 5. Add all three: a + b + c = 6, so [v]_E = (1, 3, 2).",
+    mo_ta="The same vector has different coordinates in a different basis. See them on the grid, solve for them, and avoid two common mistakes. Then one method for any size: reduce [E | v]. Also for polynomials, and back from coordinates to the vector.",
+    luyen="E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)}. Find the coordinates of v = (4, 3, 1, 5).", dap_an="Put the basis in columns with v on the right. R₂ − R₁, R₃ − R₂ and R₄ − R₃ give d = 3, then c = −1, b = 2, a = 1. So [v]_E = (1, 2, −1, 3).",
     the="coordinates, basis, vector space, polynomials")
 
 
 class Bai3_3(Bai):
     def construct(self):
         self.mo("Find the coordinates of v in the basis E", [r"E = \{(2,1),\,(-1,1)\},\qquad v = (1,5)"], "Coordinates depend on the basis you choose. Same arrow, different numbers. Let's find them.", 76)
-        P = Phang(goc=(3.4, -2.4), u=0.85, x=(-3, 3.4), y=(-0.8, 5.6))
+        P = Phang(goc=(3.0, -2.4), u=0.85, x=(-3, 4.2), y=(-0.8, 5.6))
         l1, l2 = P.luoi(((1, 0), (0, 1)), 3, NHAT, 0.0), None
         g = VGroup()
         for k in range(-3, 7):
@@ -31,10 +31,28 @@ class Bai3_3(Bai):
         v = P.vec(1, 5, LUC, "v", (0.3, 1, 0))
         self.canh("^In the usual basis, v means one step right, and five steps up. ^But E has its own directions, and its own grid. ^How many steps of each reach v?",
                   [P.hinh, v], [FadeIn(g), P.vec(2, 1, XANH, "e_1"), P.vec(-1, 1, DO, "e_2")], r"v = a\,e_1 + b\,e_2", td="A different grid")
-        self.canh("^Write it as a system. {2a|Two a} minus b is one, and a plus b is five. ^Add the equations: {3a|three a} is six. So a is two, and b is three.",
-                  r"\left\{\begin{aligned}2a - b &= 1\\ a + b &= 5\end{aligned}\right.", (r"a = 2,\quad b = 3", LUC), td="Solve for the coordinates")
-        self.canh("^Two steps along {e₁|e one}, ^then three steps along {e₂|e two}. ^So the coordinates of v in E are two, three.",
+        self.canh("^Write it with numbers, one equation for each entry. {2a|Two a} minus b is one, and a plus b is five. ^Here, just add the two equations: {3a|three a} is six. So a is two, ^and b is three.",
+                  r"a\begin{bmatrix}2\\1\end{bmatrix} + b\begin{bmatrix}-1\\1\end{bmatrix} = \begin{bmatrix}1\\5\end{bmatrix}", (r"3a = 6 \;\Rightarrow\; a = 2", XANH), (r"b = 5 - 2 = 3", DO), td="Solve for the coordinates")
+        self.canh("^Check it on the grid. Two steps along {e₁|e one}, ^then three steps along {e₂|e two}. We land exactly on v. ^So the coordinates of v in E are two, three.",
                   P.vec(4, 2, XANH, day=9), P.vec(-3, 3, DO, tu=(4, 2), day=9), (r"[v]_E = " + cot(2, 3), LUC), nghi=0.9)
+        self.het_hinh()
+
+        # ----- Lỗi hay gặp -----
+        self.bang(-6.3, 12.4, 2.3, 54, 0.36)
+        self.canh("Two common mistakes. ^First: one, five are the coordinates in the usual basis, not in E. ^Second: the order. The first coordinate belongs to {e₁|e one}, and the second one to {e₂|e two}. You cannot swap them. ^The right way to read it: two of {e₁|e one}, plus three of {e₂|e two}.",
+                  [r"E = \{e_1, e_2\} = \{(2,1),\,(-1,1)\},\quad v = (1,5)", sai(r"[v]_E = (1,5)^T")], sai(r"[v]_E = (3,2)^T"), (r"[v]_E = (2,3)^T \iff v = 2e_1 + 3e_2", LUC), td="Two common mistakes", nghi=0.9)
+        self.het_hinh()
+
+        # ----- Kỹ thuật chung: khử [E | v] -----
+        M = MaTran([r.split() for r in "1 1 0 3;1 2 1 7;0 1 2 7".split(";")], [-3.7, -0.3, 0], cot=1.1, hang=1.05, vach=3)
+        t = VGroup(*[MathTex(x, font_size=40, color=m).move_to(M.cho(0, k) + UP * 0.92) for k, (x, m) in enumerate((("e_1", XANH), ("e_2", DO), ("e_3", CAM), ("v", LUC)))])
+        self.canh("With three vectors, use the method from the last videos. ^Basis vectors in columns, and v on the right. In the order of the basis. ^Row two minus row one. ^Row three minus row two. ^We have the echelon form. Now go back up.",
+                  [M, t, FadeIn(MathTex(r"E = \{(1,1,0),\,(1,2,1),\,(0,1,2)\},\quad v = (3,7,7)", font_size=46).move_to([-6.3, 2.45, 0], aligned_edge=LEFT))], self.khu(M, 1, "R_2-R_1", "0 1 1 4"), self.khu(M, 2, "R_3-R_2", "0 0 1 3"), lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), M.tru(2, 2)], td="Any size: reduce [E | v]")
+        self.bang(x=0.8, rong=6.0, y=1.55, co=50, buff=0.32)
+        self.canh("^Row three: c is three. ^Row two: b plus three is four, so b is one. ^Row one: a plus one is three, so a is two. ^There is a pivot in every column, so there is only one answer. That is why coordinates make sense.",
+                  (r"c = 3", CAM), (r"b + 3 = 4 \;\Rightarrow\; b = 1", DO), (r"a + 1 = 3 \;\Rightarrow\; a = 2", XANH), (r"[v]_E = (2,\,1,\,3)^T", LUC), nghi=0.8)
+        self.canh("Quick check: ^two of the first, plus one of the second, plus three of the third. That gives three, seven, seven.",
+                  (r"2e_1 + e_2 + 3e_3 = (3,7,7)\ \checkmark", LUC), nghi=0.8)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 58, 0.3)
         self.canh("The same idea works for polynomials. ^Here is a basis, and a polynomial f.",
@@ -44,6 +62,10 @@ class Bai3_3(Bai):
         self.canh("^The coordinates are two, three, three. ^Always match the coefficient that involves only one unknown first.", (r"[f]_E = (2,\,3,\,3)^T", LUC), None, nghi=0.8)
         self.canh("The other direction is easier. ^You know the coordinates, and want the polynomial. ^Just multiply and add: one, negative two, and four. ^That gives {x²|x squared} minus {2x|two x} plus three.",
                   r"~[g]_E = (1,\,-2,\,4)^T,\qquad g = \;?", r"g = 1(x^2+1) - 2(x+1) + 4\cdot1", (r"g = x^2 - 2x + 3", LUC), td="From coordinates to the vector", nghi=0.8)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 52, 0.45)
+        self.canh("Here is the summary. ^From the vector to its coordinates: put the basis in columns, in order, with v on the right, and reduce. ^The right side becomes the coordinates. ^From the coordinates to the vector: no system at all. Just multiply and add.",
+                  (r"v \to [v]_E:\;\; \text{solve } a\,e_1 + b\,e_2 + c\,e_3 = v", XANH), (r"[\,e_1\; e_2\; e_3 \mid v\,] \;\xrightarrow{\text{ERO}}\; [\,I \mid [v]_E\,]", XANH), (r"[v]_E \to v:\;\; v = a\,e_1 + b\,e_2 + c\,e_3", CAM), td="Summary: both directions", nghi=1)
         self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{The order of the basis vectors matters}", r"\text{Match the easiest coefficient first}"],
                  "To recap. ^Coordinates are the weights of the basis vectors. ^Their order matters. ^And match the easiest coefficient first.")
-        self.luyen([r"E = \{(1,1,0),\,(0,1,1),\,(1,0,1)\}", r"v = (3,4,5)"], "Find the coordinates of v in E.", "Your turn, in space. Find the coordinates of v in this basis.", 84)
+        self.luyen([r"E = \{(1,1,0,0),\,(0,1,1,0),\,(0,0,1,1),\,(1,0,0,2)\}", r"v = (4,3,1,5)"], "Find the coordinates of v in E.", "Your turn, in four dimensions. Find the coordinates of v in this basis.", 72)
