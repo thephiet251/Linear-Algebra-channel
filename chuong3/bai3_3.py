@@ -47,14 +47,33 @@ class Bai3_3(Bai):
         self.bang(-6.3, 12.4, 2.3, 54, 0.38)
         self.canh("Now, something important. A basis is an ordered list. ^Here is E: first {e₁|e one}, then {e₂|e two}. The coordinates of v are two, three. ^Swap the two vectors, and call it F. ^The vectors are the same, but the order is not. So F is a different basis. ^And v has different coordinates: three, two.",
                   (r"E = \{(2,1),\,(-1,1)\}:\quad v = 2e_1 + 3e_2 \;\Rightarrow\; [v]_E = (2,3)^T", XANH), (r"F = \{(-1,1),\,(2,1)\}", CAM), (r"\text{same vectors, new order} \;\Rightarrow\; F \neq E", MUC), (r"v = 3f_1 + 2f_2 \;\Rightarrow\; [v]_F = (3,2)^T", CAM), td="The order matters", nghi=0.9)
-        self.canh("One common mistake. ^The vector is one, five, so its coordinates in E are one, five? ^No. One, five are the coordinates in the standard basis. In E, the same vector has coordinates two, three.",
-                  [r"~E = \{(2,1),\,(-1,1)\},\quad v = (1,5)", sai(r"[v]_E = (1,5)^T")], [r"[v]_S = (1,5)^T = v", (r"[v]_E = (2,3)^T", LUC)], td="Vector or coordinates?", nghi=0.9)
+        self.het_hinh()
+
+        # ----- Tổ hợp các cột = ma trận nhân cột hệ số -----
+        yy, tex = 1.35, lambda t, x, m=MUC: MathTex(t, font_size=60, color=m).move_to([x, 1.35, 0])
+        C1, C2 = MaTran([["2"], ["1"]], [-5.1, yy, 0], hang=0.95, vach=0), MaTran([["-1"], ["1"]], [-2.5, yy, 0], hang=0.95, vach=0)
+        G, W = MaTran([["2", "-1"], ["1", "1"]], [0.35, yy, 0], cot=1.05, hang=0.95, vach=0), MaTran([["2"], ["3"]], [2.6, yy, 0], hang=0.95, vach=0)
+        KQ = MaTran([["1"], ["5"]], [5.0, yy, 0], hang=0.95, vach=0)
+        for M_, cs in ((C1, (XANH,)), (C2, (DO,)), (G, (XANH, DO)), (W, (TIM,)), (KQ, (LUC,))):
+            for h_ in M_.o:
+                for o_, c_ in zip(h_, cs):
+                    o_.set_color(c_)
+        h2, h3 = tex("2", -6.1, TIM), tex("3", -3.5, TIM)
+        self.bang(-6.3, 12.4, -0.35, 50, 0.32)
+        self.canh("There is a faster way to compute a combination of columns. ^Take two times {e₁|e one}, plus three times {e₂|e two}. ^Put the two vectors side by side, as the columns of a matrix. ^Put the weights, two and three, in one column. Then multiply. ^First row: four minus three is one. ^Second row: two plus three is five. ^So a combination of columns is a matrix times the column of weights.",
+                  [FadeIn(m) for m in (h2, C1, tex("+", -4.0), h3, C2)], [FadeIn(tex("=", -1.4)), FadeIn(G.ngoac), *[TransformFromCopy(C_.o[r][0], G.o[r][c]) for c, C_ in enumerate((C1, C2)) for r in (0, 1)]],
+                  [FadeIn(W.ngoac), TransformFromCopy(h2, W.o[0][0]), TransformFromCopy(h3, W.o[1][0])], [FadeIn(tex("=", 3.8)), FadeIn(KQ.ngoac), FadeIn(KQ.o[0][0]), r"2\cdot2 + (-1)\cdot3 = 1"], [FadeIn(KQ.o[1][0]), r"1\cdot2 + 1\cdot3 = 5"],
+                  (r"a\,e_1 + b\,e_2 = \left[\,e_1\;\;e_2\,\right]" + cot("a", "b"), LUC), td="A combination is a product", nghi=0.9, lau=1.2)
+        self.het_hinh()
+        self.bang(-6.3, 12.4, 2.3, 52, 0.36)
+        self.canh("The weights are exactly the coordinates. ^So, with the basis vectors as the columns of E, the vector is E times its coordinates. ^Try it in three dimensions. The coordinates are one, two, negative one. ^One product, and you have the vector: three, four, zero.",
+                  (r"~v = E\,[v]_E", LUC), r"E = " + mt("1 1 0; 1 2 1; 0 1 2") + r",\quad [v]_E = " + cot(1, 2, -1), r"v = " + mt("1 1 0; 1 2 1; 0 1 2") + cot(1, 2, -1) + r" = \begin{bmatrix}1 + 2 + 0\\ 1 + 4 - 1\\ 0 + 2 - 2\end{bmatrix} = " + cot(3, 4, 0), td="From coordinates to the vector", nghi=0.9)
         self.het_hinh()
 
         # ----- Kỹ thuật chung: khử [E | v] -----
         M = MaTran([r.split() for r in "1 1 0 3;1 2 1 7;0 1 2 7".split(";")], [-3.7, -0.3, 0], cot=1.1, hang=1.05, vach=3)
         t = VGroup(*[MathTex(x, font_size=40, color=m).move_to(M.cho(0, k) + UP * 0.92) for k, (x, m) in enumerate((("e_1", XANH), ("e_2", DO), ("e_3", CAM), ("v", LUC)))])
-        self.canh("With three vectors, use the method from the last videos. ^Basis vectors in columns, and v on the right. In the order of the basis. ^Row two minus row one. ^Row three minus row two. ^We have the echelon form. Now go back up.",
+        self.canh("^Now the other direction. We know v, and want its coordinates. So solve E times the unknown column equals v. Basis vectors in columns, and v on the right. In the order of the basis. ^Row two minus row one. ^Row three minus row two. ^We have the echelon form. Now go back up.",
                   [M, t, FadeIn(MathTex(r"E = \{(1,1,0),\,(1,2,1),\,(0,1,2)\},\quad v = (3,7,7)", font_size=46).move_to([-6.3, 2.45, 0], aligned_edge=LEFT))], self.khu(M, 1, "R_2-R_1", "0 1 1 4"), self.khu(M, 2, "R_3-R_2", "0 0 1 3"), lambda: [FadeOut(M.nhan), M.tru(0, 0), M.tru(1, 1), M.tru(2, 2)], td="Any size: reduce [E | v]")
         self.bang(x=0.8, rong=6.0, y=1.55, co=50, buff=0.32)
         self.canh("^Row three: c is three. ^Row two: b plus three is four, so b is one. ^Row one: a plus one is three, so a is two. ^There is a pivot in every column, so there is only one answer. That is why coordinates make sense.",
@@ -78,12 +97,12 @@ class Bai3_3(Bai):
                   [N, tn], self.khu(N, 2, "R_3-R_1-R_2", "0 0 1 3"), lambda: [FadeOut(N.nhan), Create(SurroundingRectangle(VGroup(*[N.o[r][3] for r in range(3)]), color=LUC, buff=0.16, stroke_width=4)), (r"[f]_E = (2,\,3,\,3)^T", LUC)], td="Polynomials as columns", nghi=0.9)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 58, 0.3)
-        self.canh("The other direction is easier. ^You know the coordinates, and want the polynomial. ^Just multiply and add: one, negative two, and four. ^That gives {x²|x squared} minus {2x|two x} plus three.",
-                  [r"~E = \{x^2+1,\;\; x+1,\;\; 1\}", r"[g]_E = (1,\,-2,\,4)^T,\qquad g = \;?"], r"g = 1(x^2+1) - 2(x+1) + 4\cdot1", (r"g = x^2 - 2x + 3", LUC), td="From coordinates to the vector", nghi=0.8)
+        self.canh("And from coordinates back to a polynomial: multiply again. ^The columns are the coefficients of the basis polynomials. The coordinates of g are one, negative two, four. ^The product is one, negative two, three. ^Read the coefficients: {x²|x squared} minus {2x|two x} plus three.",
+                  r"E = \{x^2+1,\;\; x+1,\;\; 1\},\quad [g]_E = (1,\,-2,\,4)^T", r"[g]_S = " + mt("1 0 0; 0 1 0; 1 1 1") + cot(1, -2, 4) + " = " + cot(1, -2, 3), (r"g = x^2 - 2x + 3", LUC), td="Back to the polynomial", nghi=0.8)
         self.het_hinh()
         self.bang(-6.3, 12.4, 2.3, 52, 0.45)
-        self.canh("Here is the summary. ^From the vector to its coordinates: put the basis in columns, in order, with v on the right, and reduce. ^The right side becomes the coordinates. ^From the coordinates to the vector: no system at all. Just multiply and add.",
-                  (r"v \to [v]_E:\;\; \text{solve } a\,e_1 + b\,e_2 + c\,e_3 = v", XANH), (r"[\,e_1\; e_2\; e_3 \mid v\,] \;\xrightarrow{\text{ERO}}\; [\,I \mid [v]_E\,]", XANH), (r"[v]_E \to v:\;\; v = a\,e_1 + b\,e_2 + c\,e_3", CAM), td="Summary: both directions", nghi=1)
-        self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{Standard basis: just read. In } \mathbb{R}^n,\; [v]_S = v", r"\text{New order} \to \text{new basis} \to \text{new coordinates}", r"\text{Any other basis: reduce } [\,E \mid v\,]"],
-                 "To recap. ^Coordinates are the weights of the basis vectors. ^In the standard basis, just read them. In {Rⁿ|R n}, they are the vector itself. ^Change the order, and you get a new basis, with new coordinates. ^For any other basis, solve the system.")
+        self.canh("Here is the summary. One equation does everything. ^The vector is E times its coordinates, with the basis in the columns of E, in order. ^If you know the coordinates, multiply. ^If you know the vector, solve the system: reduce E with v on the right.",
+                  (r"v = E\,[v]_E", LUC), (r"[v]_E \to v:\;\; \text{multiply } E\,[v]_E", CAM), (r"v \to [v]_E:\;\; [\,E \mid v\,] \;\xrightarrow{\text{ERO}}\; [\,I \mid [v]_E\,]", XANH), td="Summary: both directions", nghi=1)
+        self.nho([r"v = a\,e_1 + b\,e_2 = E\,[v]_E", r"\text{Standard basis: just read. In } \mathbb{R}^n,\; [v]_S = v", r"\text{New order} \to \text{new basis} \to \text{new coordinates}", r"\text{Any other basis: reduce } [\,E \mid v\,]"],
+                 "To recap. ^Coordinates are the weights of the basis vectors, so v is E times its coordinates. ^In the standard basis, just read them. In {Rⁿ|R n}, they are the vector itself. ^Change the order, and you get a new basis, with new coordinates. ^For any other basis, solve the system.")
         self.luyen([r"E = \{(1,1,0,0),\,(0,1,1,0),\,(0,0,1,1),\,(1,0,0,2)\}", r"v = (4,3,1,5)"], "Find the coordinates of v in E.", "Your turn, in four dimensions. Find the coordinates of v in this basis.", 72)

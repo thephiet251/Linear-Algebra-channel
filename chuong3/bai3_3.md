@@ -12,14 +12,15 @@ The same vector has different coordinates in a different basis. See them on the 
 0:27 In Rⁿ, a vector is its coordinates
 0:56 A different grid
 1:28 The order matters
-1:49 Vector or coordinates?
-2:05 Any size: reduce [E | v]
-2:46 Standard bases: just read
-3:12 A polynomial in another basis
-3:43 Polynomials as columns
-4:04 From coordinates to the vector
-4:18 Summary: both directions
-4:37 Remember
+1:50 A combination is a product
+2:17 From coordinates to the vector
+2:37 Any size: reduce [E | v]
+3:23 Standard bases: just read
+3:48 A polynomial in another basis
+4:20 Polynomials as columns
+4:40 Back to the polynomial
+5:01 Summary: both directions
+5:20 Remember
 
 Practice: E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)}. Find the coordinates of v = (4, 3, 1, 5). Leave your answer in the comments!
 
