@@ -6,20 +6,20 @@ Basis and coordinates: there and back | Linear Algebra 3.3
 
 ## Description
 
-Find a basis of a span, then go both ways: from a vector to its coordinates, and from coordinates back to the vector. The way back is a linear combination, and we write it as a matrix times a column, or a row times a matrix.
+You have a basis and a vector: find the coordinates. You have a basis and the coordinates: find the vector. See it on a grid, solve it by row reduction, and write the way back as a matrix times a column, or a row times a matrix.
 
 0:00 The problem
-0:30 What coordinates mean
-0:47 Step 2: from v to coordinates
-1:08 Any basis, and its order
-1:27 Step 3: from coordinates to u
-1:45 Matrix times a column
-2:13 Row times a matrix
-2:37 Summary
-2:57 Remember
-3:14 Your turn
+0:24 From v to its coordinates
+0:43 Keep the order
+0:54 Any size: reduce [E | v]
+1:21 From coordinates to u
+1:39 Matrix times a column
+2:07 Row times a matrix
+2:31 Three vectors
+2:44 Summary
+2:59 Remember
 
-Practice: W is the span of (1, 0, 1, 2), (1, 1, 1, 3), (2, 1, 2, 5) and (0, 1, 1, 1). Find a basis E of W, the coordinates of v = (2, −1, 3, 3), and the vector u with [u]_E = (1, 3, −2). Leave your answer in the comments!
+Practice: E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)}. Find the coordinates of v = (4, 3, 1, 5), and the vector u with [u]_E = (2, 0, 1, −1). Leave your answer in the comments!
 
 Source code: https://github.com/thephiet251/Linear-Algebra-channel
 
@@ -31,4 +31,4 @@ linear algebra, basis, coordinates, linear combination, matrix multiplication, w
 
 ## Pinned comment (post after a few days)
 
-Practice answer: With the vectors in rows, the nonzero rows are (1, 0, 1, 2), (0, 1, 0, 1), (0, 0, 1, 0). In this basis, [v]_E = (2, −1, 1) and u = (1, 3, −1, 5). Another basis is fine too, but then the coordinates change.
+Practice answer: Put the basis in columns with v on the right. R₂ − R₁, R₃ − R₂ and R₄ − R₃ give d = 3, then c = −1, b = 2, a = 1. So [v]_E = (1, 2, −1, 3). Back: u = 2e₁ + e₃ − e₄ = (1, 2, 1, −1).
