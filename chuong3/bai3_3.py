@@ -47,8 +47,8 @@ class Bai3_3(Bai):
         self.bang(-6.3, 12.4, 2.3, 54, 0.38)
         self.canh("Now, something important. A basis is an ordered list. ^Here is E: first {e₁|e one}, then {e₂|e two}. The coordinates of v are two, three. ^Swap the two vectors, and call it F. ^The vectors are the same, but the order is not. So F is a different basis. ^And v has different coordinates: three, two.",
                   (r"E = \{(2,1),\,(-1,1)\}:\quad v = 2e_1 + 3e_2 \;\Rightarrow\; [v]_E = (2,3)^T", XANH), (r"F = \{(-1,1),\,(2,1)\}", CAM), (r"\text{same vectors, new order} \;\Rightarrow\; F \neq E", MUC), (r"v = 3f_1 + 2f_2 \;\Rightarrow\; [v]_F = (3,2)^T", CAM), td="The order matters", nghi=0.9)
-        self.canh("So there are two common mistakes. ^First: one, five are the coordinates in the standard basis, not in E. ^Second: three, two are the coordinates in F, not in E. Always keep the order of the basis.",
-                  [r"~E = \{(2,1),\,(-1,1)\},\quad v = (1,5)", sai(r"[v]_E = (1,5)^T")], [sai(r"[v]_E = (3,2)^T"), (r"[v]_E = (2,3)^T", LUC)], td="Two common mistakes", nghi=0.9)
+        self.canh("One common mistake. ^The vector is one, five, so its coordinates in E are one, five? ^No. One, five are the coordinates in the standard basis. In E, the same vector has coordinates two, three.",
+                  [r"~E = \{(2,1),\,(-1,1)\},\quad v = (1,5)", sai(r"[v]_E = (1,5)^T")], [r"[v]_S = (1,5)^T = v", (r"[v]_E = (2,3)^T", LUC)], td="Vector or coordinates?", nghi=0.9)
         self.het_hinh()
 
         # ----- Kỹ thuật chung: khử [E | v] -----

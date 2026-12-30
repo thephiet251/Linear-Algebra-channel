@@ -12,11 +12,11 @@ The same vector has different coordinates in a different basis. See them on the 
 0:27 In Rⁿ, a vector is its coordinates
 0:56 A different grid
 1:28 The order matters
-1:49 Two common mistakes
+1:49 Vector or coordinates?
 2:05 Any size: reduce [E | v]
 2:46 Standard bases: just read
 3:12 A polynomial in another basis
-3:44 Polynomials as columns
+3:43 Polynomials as columns
 4:04 From coordinates to the vector
 4:18 Summary: both directions
 4:37 Remember
