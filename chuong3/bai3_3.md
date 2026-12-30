@@ -9,16 +9,17 @@ Coordinates of a vector in another basis | Linear Algebra 3.3
 The same vector has different coordinates in a different basis. See them on the grid, solve for them, start from the standard basis, and see why the order of the basis matters. Then one method for any size: reduce [E | v]. Also for polynomials, and back from coordinates to the vector.
 
 0:00 The problem
-0:27 A different grid
-1:00 The order matters
-1:21 Two common mistakes
-1:37 Any size: reduce [E | v]
-2:18 Standard bases: just read
-2:43 A polynomial in another basis
-3:15 Polynomials as columns
-3:35 From coordinates to the vector
-3:50 Summary: both directions
-4:08 Remember
+0:27 In Rⁿ, a vector is its coordinates
+0:56 A different grid
+1:28 The order matters
+1:49 Two common mistakes
+2:05 Any size: reduce [E | v]
+2:46 Standard bases: just read
+3:12 A polynomial in another basis
+3:44 Polynomials as columns
+4:04 From coordinates to the vector
+4:18 Summary: both directions
+4:37 Remember
 
 Practice: E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)}. Find the coordinates of v = (4, 3, 1, 5). Leave your answer in the comments!
 

@@ -33,6 +33,8 @@ class Bai3_3(Bai):
         self.canh(
                   "^Start with the easiest basis: the standard basis. Its vectors are one, zero, and zero, one. ^To reach v, go one step right, and five steps up. ^So the coordinates are one, five. These are just the entries of v. There is nothing to solve. That is why the standard basis is so convenient.",
                   [P.hinh, v, s1, s2, r"S = \{(1,0),\,(0,1)\}"], [di, r"v = 1\,s_1 + 5\,s_2"], (r"[v]_S = " + cot(1, 5), LUC), td="The standard basis", nghi=0.8)
+        self.canh("This is true in every {Rⁿ|R n}. ^Take a vector with entries {x₁|x one} up to {xₙ|x n}. ^It is {x₁|x one} times {s₁|s one}, plus the others, up to {xₙ|x n} times {sₙ|s n}. ^So its standard coordinates are the vector itself. When you write a vector as a column of numbers, you are already using the standard basis. ^In {Rⁿ|R n}, a vector and its standard coordinates are the same column. In any other basis, they are usually two different columns.",
+                  r"~v = (x_1,\,\dots,\,x_n) \in \mathbb{R}^n", r"v = x_1 s_1 + \dots + x_n s_n", (r"[v]_S = v", LUC), (r"[v]_E \neq v \;\text{ in general}", DO), td="In Rⁿ, a vector is its coordinates", nghi=0.9)
         self.canh("But E has its own directions, ^and its own grid. ^How many steps of each reach the same v?",
                   lambda: [*self.xoa(), FadeOut(di), FadeOut(s1), FadeOut(s2), FadeIn(g), FadeIn(P.vec(2, 1, XANH, "e_1")), FadeIn(P.vec(-1, 1, DO, "e_2"))], r"v = a\,e_1 + b\,e_2", td="A different grid")
         self.canh("^Write it with numbers, one equation for each entry. {2a|Two a} minus b is one, and a plus b is five. ^Here, just add the two equations: {3a|three a} is six. So a is two, ^and b is three.",
@@ -82,6 +84,6 @@ class Bai3_3(Bai):
         self.bang(-6.3, 12.4, 2.3, 52, 0.45)
         self.canh("Here is the summary. ^From the vector to its coordinates: put the basis in columns, in order, with v on the right, and reduce. ^The right side becomes the coordinates. ^From the coordinates to the vector: no system at all. Just multiply and add.",
                   (r"v \to [v]_E:\;\; \text{solve } a\,e_1 + b\,e_2 + c\,e_3 = v", XANH), (r"[\,e_1\; e_2\; e_3 \mid v\,] \;\xrightarrow{\text{ERO}}\; [\,I \mid [v]_E\,]", XANH), (r"[v]_E \to v:\;\; v = a\,e_1 + b\,e_2 + c\,e_3", CAM), td="Summary: both directions", nghi=1)
-        self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{Standard basis: read the entries or the coefficients}", r"\text{New order} \to \text{new basis} \to \text{new coordinates}", r"\text{Any other basis: reduce } [\,E \mid v\,]"],
-                 "To recap. ^Coordinates are the weights of the basis vectors. ^In the standard basis, just read them. ^Change the order, and you get a new basis, with new coordinates. ^For any other basis, solve the system.")
+        self.nho([r"[v]_E = (a,b)^T \iff v = a\,e_1 + b\,e_2", r"\text{Standard basis: just read. In } \mathbb{R}^n,\; [v]_S = v", r"\text{New order} \to \text{new basis} \to \text{new coordinates}", r"\text{Any other basis: reduce } [\,E \mid v\,]"],
+                 "To recap. ^Coordinates are the weights of the basis vectors. ^In the standard basis, just read them. In {Rⁿ|R n}, they are the vector itself. ^Change the order, and you get a new basis, with new coordinates. ^For any other basis, solve the system.")
         self.luyen([r"E = \{(1,1,0,0),\,(0,1,1,0),\,(0,0,1,1),\,(1,0,0,2)\}", r"v = (4,3,1,5)"], "Find the coordinates of v in E.", "Your turn, in four dimensions. Find the coordinates of v in this basis.", 72)
