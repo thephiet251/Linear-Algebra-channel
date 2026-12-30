@@ -6,16 +6,17 @@ Basis and dimension of a subspace | Linear Algebra 3.5
 
 ## Description
 
-Two kinds of subspaces: a span and the solutions of a homogeneous system. Find a basis and the dimension of each, and test whether a vector belongs. Then a null space in four dimensions, and how to tell that a set is a subspace.
+What makes a set a subspace, and how to find a basis and the dimension of the two usual kinds: a span, and the solutions of a homogeneous system. Free variables give the general solution, and the general solution gives the basis. Then the shortcut when you only need the dimension.
 
 0:00 The problem
-0:10 A span: row reduce
-0:26 Is x in F?
-0:44 Solutions of an equation
-1:07 Dimension only
-1:46 Is it a subspace?
-2:03 Remember
-2:17 Your turn
+0:11 What is a subspace?
+0:36 Kind 1: a span
+0:57 Is x = (1, m, 2, 0) in F?
+1:20 Kind 2: solutions of an equation
+1:48 A system in four dimensions
+2:26 Faster
+2:53 Remember
+3:13 Your turn
 
 Practice: In R⁵, find a basis of the solutions of x₁ + x₂ + x₅ = 0, x₃ − x₄ + x₅ = 0, x₁ + x₂ + x₃ − x₄ + 2x₅ = 0. Leave your answer in the comments!
 
