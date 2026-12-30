@@ -45,7 +45,7 @@ Source code for the YouTube channel **Linear Algebra, Step by Step**. Each video
 |---|---|---|---|
 | 3.1 | Linear independence and linear combinations | [bai3_1.py](chuong3/bai3_1.py) | [bai3_1.md](chuong3/bai3_1.md) |
 | 3.2 | Spanning sets, bases and rank | [bai3_2.py](chuong3/bai3_2.py) | [bai3_2.md](chuong3/bai3_2.md) |
-| 3.3 | Coordinates of a vector in another basis | [bai3_3.py](chuong3/bai3_3.py) | [bai3_3.md](chuong3/bai3_3.md) |
+| 3.3 | Basis and coordinates: there and back | [bai3_3.py](chuong3/bai3_3.py) | [bai3_3.md](chuong3/bai3_3.md) |
 | 3.4 | Change of basis matrix without the confusion | [bai3_4.py](chuong3/bai3_4.py) | [bai3_4.md](chuong3/bai3_4.md) |
 | 3.5 | Basis and dimension of a subspace | [bai3_5.py](chuong3/bai3_5.py) | [bai3_5.md](chuong3/bai3_5.md) |
 

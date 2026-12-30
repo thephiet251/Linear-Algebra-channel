@@ -5,16 +5,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="3.3", ten="Coordinates of a vector in another basis",
-    bia=("Coordinates in", "a new basis", "same arrow, new numbers", r"[v]_E = \begin{bmatrix}2\\3\end{bmatrix}"),
-    mo_ta="The coordinates of a vector are the weights of the basis vectors. See them on the grid, start from the standard basis, and see why the order matters. Then compute the vector with one product: vectors in columns with the weights on the right, or take the transpose, with vectors in rows and the weights on the left. Also for polynomials.",
-    luyen="E = {(1, 1, 0, 0), (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 2)} and [v]_E = (1, 2, −1, 3). Find v with one product. Then write the same product with rows.", dap_an="Put the basis in the columns of E and multiply by the column (1, 2, −1, 3): v = (4, 3, 1, 5). With rows: the row [1 2 −1 3] times the matrix whose rows are the basis vectors gives [4 3 1 5].",
-    the="coordinates, basis, vector space, polynomials")
+    ma="3.3", ten="Basis and coordinates: there and back",
+    bia=("Basis and", "coordinates", "there and back", r"v \;\leftrightarrow\; [v]_E = \begin{bmatrix}2\\3\end{bmatrix}"),
+    mo_ta="Find a basis of a span, then go both ways: from a vector to its coordinates, and from coordinates back to the vector. The way back is a linear combination, and we write it as a matrix times a column, or a row times a matrix.",
+    luyen="W is the span of (1, 0, 1, 2), (1, 1, 1, 3), (2, 1, 2, 5) and (0, 1, 1, 1). Find a basis E of W, the coordinates of v = (2, −1, 3, 3), and the vector u with [u]_E = (1, 3, −2).", dap_an="With the vectors in rows, the nonzero rows are (1, 0, 1, 2), (0, 1, 0, 1), (0, 0, 1, 0). In this basis, [v]_E = (2, −1, 1) and u = (1, 3, −1, 5). Another basis is fine too, but then the coordinates change.",
+    the="basis, coordinates, linear combination, matrix multiplication")
 
 
 class Bai3_3(Bai):
     def construct(self):
-        self.mo("Find v from its coordinates in E", [r"E = \{(2,1),\,(-1,1)\},\qquad [v]_E = (2,3)^T"], "Coordinates depend on the basis you choose. Here they are given in the basis E. Let's find the vector.", 76)
+        self.mo("Basis and coordinates", [r"W = \operatorname{span}\{(1,1,2),\,(1,2,3),\,(2,3,5)\}", r"v = (2,5,7) \;\to\; [v]_E = \;?\qquad [u]_E = (3,-1)^T \;\to\; u = \;?"], "Three questions about one space W. Find a basis E. Find the coordinates of v. And find u from its coordinates.", 64)
+
+        # ----- 1. Tìm cơ sở -----
+        M = MaTran([r.split() for r in "1 1 2;1 2 3;2 3 5".split(";")], [-3.7, 0.5, 0], cot=1.15, hang=1.05, vach=0)
+        self.canh("First, a basis. ^Put the vectors in rows, like in the last video. ^Row two minus row one. ^Row three minus twice row one. ^Row three minus row two. It vanishes.",
+                  M, self.khu(M, 1, "R_2-R_1", "0 1 1"), self.khu(M, 2, "R_3-2R_1", "0 1 1"), self.khu(M, 2, "R_3-R_2", "0 0 0"), td="Step 1: find a basis")
+        self.bang(x=0.6, rong=6.2, y=1.5, co=50, buff=0.4)
+        self.canh("^The nonzero rows are a basis. Call them {e₁|e one} and {e₂|e two}. ^There are two of them, so W is a plane.",
+                  lambda: [FadeOut(M.nhan), Create(SurroundingRectangle(VGroup(*M.o[0], *M.o[1]), color=LUC, buff=0.18, stroke_width=4)), (r"e_1 = (1,1,2)", XANH), (r"e_2 = (0,1,1)", DO)], (r"E = \{e_1,\, e_2\},\quad \dim W = 2", LUC), nghi=0.9)
+        self.het_hinh()
+
+        # ----- 2. Tọa độ là gì -----
         P = Phang(goc=(3.0, -2.4), u=0.85, x=(-3, 4.2), y=(-0.8, 5.6))
         g = VGroup()
         for k in range(-3, 7):
@@ -27,77 +38,57 @@ class Bai3_3(Bai):
                 if lo < hi:
                     g.add(Line(P.p(*(k * a + lo * b)), P.p(*(k * a + hi * b))))
         g.set_stroke(XANH, 2, 0.35).set_z_index(-5)
-        v = P.vec(1, 5, LUC, "v", (0.3, 1, 0))
-        w = P.vec(3, 2, CAM, "w", (0.3, 1, 0))
-        s1, s2 = P.vec(1, 0, XANH, "s_1", (0.2, -1, 0)), P.vec(0, 1, DO, "s_2", (-1, 0, 0))
-        di = VGroup(P.vec(3, 0, XANH, day=9), P.vec(0, 2, DO, tu=(3, 0), day=9))
-        self.canh(
-                  "^Start with the easiest basis: the standard basis. Its vectors are one, zero, and zero, one. ^To reach w, go three steps right, and two steps up. ^So the coordinates are three, two. These are just the entries of w. There is nothing to compute. That is why the standard basis is so convenient.",
-                  [P.hinh, w, s1, s2, r"S = \{(1,0),\,(0,1)\}"], [di, r"w = 3\,s_1 + 2\,s_2"], (r"[w]_S = " + cot(3, 2), LUC), td="The standard basis", nghi=0.8)
-        self.canh("This is true in every {Rⁿ|R n}. ^Take a vector with entries {x₁|x one} up to {xₙ|x n}. ^It is {x₁|x one} times {s₁|s one}, plus the others, up to {xₙ|x n} times {sₙ|s n}. ^So its standard coordinates are the vector itself. When you write a vector as a column of numbers, you are already using the standard basis. ^In {Rⁿ|R n}, a vector and its standard coordinates are the same column. In any other basis, they are usually two different columns.",
-                  r"~v = (x_1,\,\dots,\,x_n) \in \mathbb{R}^n", r"v = x_1 s_1 + \dots + x_n s_n", (r"[v]_S = v", LUC), (r"[v]_E \neq v \;\text{ in general}", DO), td="In Rⁿ, a vector is its coordinates", nghi=0.9)
-        self.canh("The basis E has its own directions, ^and its own grid. ^The coordinates of v are two, three. ^So go two steps along {e₁|e one}, ^then three steps along {e₂|e two}. ^We land on v. In the standard basis, this point is one, five. ^Same arrow, but two different columns of numbers.",
-                  lambda: [*self.xoa(), FadeOut(di), FadeOut(s1), FadeOut(s2), FadeOut(w), FadeIn(g), FadeIn(P.vec(2, 1, XANH, "e_1", (0.4, -1, 0))), FadeIn(P.vec(-1, 1, DO, "e_2"))], (r"[v]_E = " + cot(2, 3), LUC),
-                  [P.vec(4, 2, XANH, day=9), r"v = 2\,e_1 + 3\,e_2"], P.vec(-3, 3, DO, tu=(4, 2), day=9), [v, (r"[v]_S = " + cot(1, 5), CAM)], None, td="A different grid", nghi=0.9)
+        self.bang(-6.3, 6.0, 2.2, 54, 0.4)
+        self.canh("What are coordinates? ^Look at the plane W from the front. The basis draws a grid on it. ^To reach v, count the steps. Two along {e₁|e one}, ^and three along {e₂|e two}. ^These two numbers are the coordinates of v in E.",
+                  [FadeIn(g), P.vec(2, 1, XANH, "e_1", (0.4, -1, 0)), P.vec(-1, 1, DO, "e_2"), P.vec(1, 5, LUC, "v", (0.3, 1, 0)), r"v = a\,e_1 + b\,e_2"], [P.vec(4, 2, XANH, day=9), (r"a = 2", XANH)], [P.vec(-3, 3, DO, tu=(4, 2), day=9), (r"b = 3", DO)], (r"[v]_E = " + cot(2, 3), LUC), td="What coordinates mean", nghi=0.9)
         self.het_hinh()
 
-        # ----- Thứ tự của cơ sở -----
-        self.bang(-6.3, 12.4, 2.3, 54, 0.38)
-        self.canh("Now, something important. A basis is an ordered list. ^Here is E: first {e₁|e one}, then {e₂|e two}. The coordinates of v are two, three. ^Swap the two vectors, and call it F. ^The vectors are the same, but the order is not. So F is a different basis. ^And v has different coordinates: three, two.",
-                  (r"E = \{(2,1),\,(-1,1)\}:\quad v = 2e_1 + 3e_2 \;\Rightarrow\; [v]_E = (2,3)^T", XANH), (r"F = \{(-1,1),\,(2,1)\}", CAM), (r"\text{same vectors, new order} \;\Rightarrow\; F \neq E", MUC), (r"v = 3f_1 + 2f_2 \;\Rightarrow\; [v]_F = (3,2)^T", CAM), td="The order matters", nghi=0.9)
+        # ----- 3. Véctơ -> tọa độ -----
+        self.bang(-6.3, 12.4, 2.3, 52, 0.34)
+        self.canh("Now without a picture. ^Write v as a combination of the basis, with unknown weights a and b. ^First entry: a is two. ^Second entry: a plus b is five, so b is three. ^Third entry: four plus three is seven. It works, so v is really in W. ^The coordinates are two, three.",
+                  r"a" + cot(1, 1, 2) + r" + b" + cot(0, 1, 1) + r" = " + cot(2, 5, 7), (r"a = 2", XANH), (r"a + b = 5 \;\Rightarrow\; b = 3", DO), r"2a + b = 4 + 3 = 7\ \checkmark", (r"[v]_E = (2,\,3)^T", LUC), td="Step 2: from v to coordinates", nghi=0.9)
+        self.canh("It was quick, because the basis comes from an echelon form. ^For any other basis, it is the same idea: solve the system with the basis vectors in columns, and v on the right. ^And keep the order. If you list {e₂|e two} first, the coordinates become three, two.",
+                  (r"~\text{any basis:}\quad [\;e_1\;\;e_2\;\mid\;v\;] \;\xrightarrow{\text{ERO}}\; a,\; b", XANH), [r"E = \{e_1,\, e_2\}:\;\; [v]_E = (2,\,3)^T", (r"F = \{e_2,\, e_1\}:\;\; [v]_F = (3,\,2)^T", CAM)], td="Any basis, and its order", nghi=1)
+
+        # ----- 4. Tọa độ -> véctơ: tổ hợp -----
+        self.canh("Now go back. The coordinates of u are three, negative one. ^They are the weights. So u is three times {e₁|e one}, minus {e₂|e two}. ^Three times {e₁|e one} is three, three, six. Then subtract zero, one, one. ^So u is three, two, five.",
+                  [(r"~[u]_E = (3,\,-1)^T", LUC), r"u = 3\,e_1 - e_2"], r"u = 3\,(1,1,2) - (0,1,1) = (3,3,6) - (0,1,1)", (r"u = (3,\,2,\,5)", LUC), td="Step 3: from coordinates to u", nghi=0.9)
         self.het_hinh()
 
-        # ----- Tổ hợp các cột = ma trận nhân cột hệ số -----
-        yy, tex = 1.35, lambda t, x, m=MUC: MathTex(t, font_size=60, color=m).move_to([x, 1.35, 0])
-        C1, C2 = MaTran([["2"], ["1"]], [-5.1, yy, 0], hang=0.95, vach=0), MaTran([["-1"], ["1"]], [-2.5, yy, 0], hang=0.95, vach=0)
-        G, W = MaTran([["2", "-1"], ["1", "1"]], [0.35, yy, 0], cot=1.05, hang=0.95, vach=0), MaTran([["2"], ["3"]], [2.6, yy, 0], hang=0.95, vach=0)
-        KQ = MaTran([["1"], ["5"]], [5.0, yy, 0], hang=0.95, vach=0)
-        for M_, cs in ((C1, (XANH,)), (C2, (DO,)), (G, (XANH, DO)), (W, (TIM,)), (KQ, (LUC,))):
-            for h_ in M_.o:
-                for o_, c_ in zip(h_, cs):
-                    o_.set_color(c_)
-        h2, h3 = tex("2", -6.1, TIM), tex("3", -3.5, TIM)
-        self.bang(-6.3, 12.4, -0.35, 50, 0.32)
-        self.canh("You do not need the grid. You can compute v directly. ^Take two times {e₁|e one}, plus three times {e₂|e two}. ^Put the two vectors side by side, as the columns of a matrix. ^Put the weights, two and three, in one column. Then multiply. ^First row: four minus three is one. ^Second row: two plus three is five. ^So a combination of columns is a matrix times the column of weights.",
-                  [FadeIn(m) for m in (h2, C1, tex("+", -4.0), h3, C2)], [FadeIn(tex("=", -1.4)), FadeIn(G.ngoac), *[TransformFromCopy(C_.o[r][0], G.o[r][c]) for c, C_ in enumerate((C1, C2)) for r in (0, 1)]],
-                  [FadeIn(W.ngoac), TransformFromCopy(h2, W.o[0][0]), TransformFromCopy(h3, W.o[1][0])], [FadeIn(tex("=", 3.8)), FadeIn(KQ.ngoac), FadeIn(KQ.o[0][0]), r"2\cdot2 + (-1)\cdot3 = 1"], [FadeIn(KQ.o[1][0]), r"1\cdot2 + 1\cdot3 = 5"],
-                  (r"a\,e_1 + b\,e_2 = \left[\,e_1\;\;e_2\,\right]" + cot("a", "b"), LUC), td="A combination is a product", nghi=0.9, lau=1.2)
-        self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 52, 0.36)
-        self.canh("The weights are exactly the coordinates. ^So, with the basis vectors as the columns of E, the vector is E times its coordinates. ^Try it in three dimensions. The coordinates are one, two, negative one. ^One product, and you have the vector: three, four, zero.",
-                  (r"~v = E\,[v]_E", LUC), r"E = " + mt("1 1 0; 1 2 1; 0 1 2") + r",\quad [v]_E = " + cot(1, 2, -1), r"v = " + mt("1 1 0; 1 2 1; 0 1 2") + cot(1, 2, -1) + r" = \begin{bmatrix}1 + 2 + 0\\ 1 + 4 - 1\\ 0 + 2 - 2\end{bmatrix} = " + cot(3, 4, 0), td="From coordinates to the vector", nghi=0.9)
-        self.het_hinh()
-
-        # ----- Chuyển vị: tổ hợp các hàng -----
-        y1, y2 = 1.55, -1.0
-        A = MaTran([["2", "-1"], ["1", "1"]], [-3.6, y1, 0], cot=1.05, hang=0.95, vach=0), MaTran([["2"], ["3"]], [-1.2, y1, 0], hang=0.95, vach=0), MaTran([["1"], ["5"]], [1.2, y1, 0], hang=0.95, vach=0)
-        B = MaTran([["2", "3"]], [-4.3, y2, 0], cot=0.95, vach=0), MaTran([["2", "1"], ["-1", "1"]], [-1.3, y2, 0], cot=1.05, hang=0.95, vach=0), MaTran([["1", "5"]], [2.2, y2, 0], cot=0.95, vach=0)
-        mau = lambda i, r, c: ((XANH, DO)[c], TIM, LUC)[i]
-        for i in range(3):
-            for r, h_ in enumerate(A[i].o):
+        # ----- 5. Nhân ma trận với cột -----
+        yy, tex = 1.0, lambda t, x, m=MUC: MathTex(t, font_size=56, color=m).move_to([x, 1.0, 0])
+        ma = lambda h, x, y, hang=0.9, **k: MaTran([r.split() for r in h.split(";")], [x, y, 0], hang=hang, vach=0, **k)
+        def to(M_, f):
+            for r, h_ in enumerate(M_.o):
                 for c, o_ in enumerate(h_):
-                    o_.set_color(mau(i, r, c))
-        bay = lambda i, j: [FadeIn(B[j].ngoac), *[TransformFromCopy(o_, B[j].o[c][r].set_color(mau(i, r, c))) for r, h_ in enumerate(A[i].o) for c, o_ in enumerate(h_)]]
-        ghi = lambda t, x, y, m=MUC, f=48: MathTex(t, font_size=f, color=m).move_to([x, y, 0], aligned_edge=LEFT)
-        self.canh("What if the vectors are written as rows? ^Start from the product we have. ^Take the transpose of both sides. A transpose swaps the order, so the weights come first, as a row. ^The columns {e₁|e one} and {e₂|e two} become rows. ^And the result is v, as a row. ^Check it: two times the first row, plus three times the second row. That is one, five.",
-                  [*[FadeIn(m) for m in A], FadeIn(ghi("=", -0.2, y1, f=60)), FadeIn(ghi(r"v = E\,[v]_E", 3.0, y1, LUC))], bay(1, 0), bay(0, 1), [FadeIn(ghi("=", 0.3, y2, f=60)), *bay(2, 2), FadeIn(ghi(r"v^T = [v]_E^T\,E^T", 3.8, y2, LUC))],
-                  FadeIn(ghi(r"2\,(2,\,1) + 3\,(-1,\,1) = (1,\,5)\ \checkmark", -5.4, -2.6)), td="Take the transpose: rows", nghi=1, lau=1.3)
-        self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 52, 0.36)
-        self.canh("So you can combine rows directly. ^Here are three vectors with four entries. We want two {u₁|u one}, minus {u₂|u two}, plus {u₃|u three}. ^Put the vectors in the rows, and the weights in a row on the left. ^First entry: two, plus zero, plus two, is four. Second: zero, minus one, plus one, is zero. Third: four, minus one, plus zero, is three. Last: two, plus one, plus one, is four.",
-                  [r"u_1 = (1,0,2,1),\;\; u_2 = (0,1,1,-1),\;\; u_3 = (2,1,0,1)", (r"2u_1 - u_2 + u_3 = \;?", TIM)], r"\begin{bmatrix}2 & -1 & 1\end{bmatrix}" + mt("1 0 2 1; 0 1 1 -1; 2 1 0 1"), (r"= \begin{bmatrix}4 & 0 & 3 & 4\end{bmatrix}", LUC), td="Combine rows directly", nghi=1)
+                    o_.set_color(f(r, c))
+            return M_
+        cm = lambda m: (lambda r, c: m)
+        C1, C2 = to(ma("1;1;2", -5.15, yy), cm(XANH)), to(ma("0;1;1", -2.3, yy), cm(DO))
+        G, W, KQ = to(ma("1 0;1 1;2 1", 0.2, yy, cot=1.0), lambda r, c: (XANH, DO)[c]), to(ma("3;-1", 2.45, yy), cm(TIM)), to(ma("3;2;5", 4.95, yy), cm(LUC))
+        h1, h2 = tex("3", -6.12, TIM), tex(r"+(-1)", -3.72, TIM).scale(0.68)
+        self.bang(-6.3, 12.4, -1.0, 50, 0.3)
+        self.canh("There is a neat way to write this combination. ^Three times the first column, minus one times the second. ^Put the vectors side by side, as the columns of a matrix. ^Put the weights in one column, on the right. This is a matrix times a column. ^To compute it, go row by row. Three plus zero, three minus one, six minus one. ^So a matrix times a column is a combination of its columns.",
+                  [FadeIn(m) for m in (h1, C1, h2, C2)], [FadeIn(tex("=", -1.28)), FadeIn(G.ngoac), *[TransformFromCopy(C_.o[r][0], G.o[r][c]) for c, C_ in enumerate((C1, C2)) for r in range(3)]],
+                  [FadeIn(W.ngoac), TransformFromCopy(h1, W.o[0][0]), TransformFromCopy(h2, W.o[1][0])], [FadeIn(tex("=", 3.7)), FadeIn(KQ), r"3+0 = 3,\quad 3-1 = 2,\quad 6-1 = 5"],
+                  (r"u = \left[\,e_1\;\;e_2\,\right]\,[u]_E", LUC), td="Matrix times a column", nghi=1, lau=1.2)
         self.het_hinh()
 
-        # ----- Không gian khác -----
-        self.bang(-6.3, 12.4, 2.3, 58, 0.3)
-        self.canh("Other spaces have a standard basis too. ^In three dimensions, you read the three entries. ^For polynomials of degree at most two, take {x²|x squared}, x, and one, and read the coefficients. ^For two by two matrices, read the four entries, row by row. ^But watch the order again. If you list the basis as one, x, {x²|x squared}, the same f has coordinates eight, three, two.",
-                  r"\mathbb{R}^3:\;\; v = (3,7,7) \;\Rightarrow\; [v]_S = (3,\,7,\,7)^T", (r"S = \{x^2,\, x,\, 1\}:\;\; f = 2x^2 + 3x + 8 \;\Rightarrow\; [f]_S = (2,\,3,\,8)^T", XANH), (r"M_{2\times2}:\;\; A = " + mt("1 2; 3 4") + r" \;\Rightarrow\; [A]_S = (1,\,2,\,3,\,4)^T", CAM), (r"T = \{1,\, x,\, x^2\}:\;\; [f]_T = (8,\,3,\,2)^T", DO), td="Standard bases: just read", nghi=0.9)
-        self.canh("The same product works for polynomials, in a basis that is not standard. ^Here is the basis E. The coordinates of g are one, negative two, four. ^Write each basis polynomial as a column of its coefficients, then multiply. The product is one, negative two, three. ^Read the coefficients: {x²|x squared} minus {2x|two x} plus three.",
-                  r"~E = \{x^2+1,\;\; x+1,\;\; 1\},\quad [g]_E = (1,\,-2,\,4)^T", r"[g]_S = " + mt("1 0 0; 0 1 0; 1 1 1") + cot(1, -2, 4) + " = " + cot(1, -2, 3), (r"g = x^2 - 2x + 3", LUC), td="The same for polynomials", nghi=0.8)
+        # ----- 6. Nhân hàng với ma trận -----
+        y1, y2 = 1.35, -1.2
+        A = to(ma("1 0;1 1;2 1", -3.6, y1, 0.8, cot=1.0), lambda r, c: (XANH, DO)[c]), to(ma("3;-1", -1.35, y1, 0.8), cm(TIM)), to(ma("3;2;5", 0.95, y1, 0.8), cm(LUC))
+        B = to(ma("3 -1", -4.4, y2, cot=1.0), cm(TIM)), to(ma("1 1 2;0 1 1", -1.1, y2, cot=0.95), lambda r, c: (XANH, DO)[r]), to(ma("3 2 5", 2.9, y2, cot=0.85), cm(LUC))
+        bay = lambda i, j: [FadeIn(B[j].ngoac), *[TransformFromCopy(o_, B[j].o[c][r]) for r, h_ in enumerate(A[i].o) for c, o_ in enumerate(h_)]]
+        ghi = lambda t, x, y, m=MUC, f=46: MathTex(t, font_size=f, color=m).move_to([x, y, 0], aligned_edge=LEFT)
+        self.canh("Now with rows. ^Start from the same product, ^and take the transpose. The order swaps, so the weights come first, in a row on the left. ^The columns {e₁|e one} and {e₂|e two} become rows. ^And the result is u, as a row. ^So a row times a matrix is a combination of its rows: three times the first row, minus the second.",
+                  [*[FadeIn(m) for m in A], FadeIn(ghi("=", -0.35, y1, f=56)), FadeIn(ghi(r"\text{columns}", 3.0, y1, NHAT))], bay(1, 0), bay(0, 1), [FadeIn(ghi("=", 0.85, y2, f=56)), *bay(2, 2), FadeIn(ghi(r"\text{rows}", 4.9, y2, NHAT))],
+                  FadeIn(ghi(r"3\,(1,1,2) - (0,1,1) = (3,2,5)\ \checkmark", -5.4, -2.75)), td="Row times a matrix", nghi=1, lau=1.3)
         self.het_hinh()
-        self.bang(-6.3, 12.4, 2.3, 52, 0.45)
-        self.canh("Here is the summary. ^Vectors in columns: the coordinates go on the right, as a column. ^Vectors in rows: the coordinates go on the left, as a row. ^Going from the vector to its coordinates means solving a system. We will do that in the next lesson.",
-                  (r"\text{columns:}\quad v = \left[\,e_1\;\;e_2\,\right]" + cot("a", "b") + r" = E\,[v]_E", XANH), (r"\text{rows:}\quad v^T = \begin{bmatrix}a & b\end{bmatrix}\begin{bmatrix}e_1^T\\[4pt] e_2^T\end{bmatrix} = [v]_E^T\,E^T", CAM), (r"v \to [v]_E:\;\; \text{next lesson}", NHAT), td="Summary: columns or rows", nghi=1)
-        self.nho([r"[v]_E \text{ holds the weights: } v = a\,e_1 + b\,e_2", r"\text{In } \mathbb{R}^n \text{, standard basis: } [v]_S = v", r"\text{New order} \to \text{new basis} \to \text{new coordinates}", r"v = E\,[v]_E \quad\text{or}\quad v^T = [v]_E^T\,E^T"],
-                 "To recap. ^Coordinates are the weights of the basis vectors. ^In {Rⁿ|R n}, with the standard basis, they are the vector itself. ^Change the order, and you get a new basis, with new coordinates. ^To find the vector, multiply: columns with the weights on the right, or rows with the weights on the left.")
-        self.luyen([r"E = \{(1,1,0,0),\,(0,1,1,0),\,(0,0,1,1),\,(1,0,0,2)\}", r"[v]_E = (1,2,-1,3)^T"], "Find v with one product. Then write it with rows.", "Your turn, in four dimensions. Find v with one product. Then write the same product with rows.", 72)
+
+        # ----- Tóm tắt -----
+        self.bang(-6.3, 12.4, 2.3, 50, 0.42)
+        self.canh("Here is the whole method. ^To find a basis, put the vectors in rows and reduce. Keep the nonzero rows. ^From a vector to its coordinates, solve for the weights. ^From coordinates to the vector, combine. ^Use columns with the weights on the right, ^or rows with the weights on the left.",
+                  (r"\text{basis:}\quad \text{rows} \;\xrightarrow{\text{ERO}}\; \text{nonzero rows}", MUC), (r"v \to [v]_E:\quad \text{solve } a\,e_1 + b\,e_2 = v", XANH), (r"[v]_E \to v:\quad v = a\,e_1 + b\,e_2", CAM), (r"\text{columns:}\quad v = \left[\,e_1\;\;e_2\,\right]" + cot("a", "b"), LUC), (r"\text{rows:}\quad v = \left[\,a\;\;b\,\right]\begin{bmatrix}e_1\\ e_2\end{bmatrix}", LUC), td="Summary", nghi=1)
+        self.nho([r"\text{Coordinates are the weights of the basis vectors}", r"\text{New order, or new basis} \to \text{new coordinates}", r"\text{Matrix} \times \text{column} = \text{combination of columns}", r"\text{Row} \times \text{matrix} = \text{combination of rows}"],
+                 "To recap. ^Coordinates are the weights of the basis vectors. ^Change the basis, or just its order, and the coordinates change. ^A matrix times a column combines the columns. ^A row times a matrix combines the rows.")
+        self.luyen([r"W = \operatorname{span}\{(1,0,1,2),\,(1,1,1,3),\,(2,1,2,5),\,(0,1,1,1)\}", r"v = (2,-1,3,3),\qquad [u]_E = (1,3,-2)^T"], "Find a basis E, then the coordinates of v, then u.", "Your turn, with four vectors in four dimensions. Find a basis E from the echelon form. Then find the coordinates of v, and the vector u.", 62)

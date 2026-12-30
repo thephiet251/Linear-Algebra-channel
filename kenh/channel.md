@@ -80,7 +80,7 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 
 1. Linear independence and linear combinations | Linear Algebra 3.1
 2. Spanning sets, bases and rank | Linear Algebra 3.2
-3. Coordinates of a vector in another basis | Linear Algebra 3.3
+3. Basis and coordinates: there and back | Linear Algebra 3.3
 4. Change of basis matrix without the confusion | Linear Algebra 3.4
 5. Basis and dimension of a subspace | Linear Algebra 3.5
 
