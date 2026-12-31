@@ -100,9 +100,9 @@ One playlist per chapter, in this order. Playlist 2 is the longest and a good on
 
 **Playlist description:** Kernel, image and matrices of linear maps, then rotations, reflections and projections.
 
-1. Kernel and image of a linear map | Linear Algebra 5.1
-2. Find a linear map from the images of a basis | Linear Algebra 5.2
-3. Matrix of a linear map in a new basis | Linear Algebra 5.3
+1. Find a linear map from the images of a basis | Linear Algebra 5.1
+2. Matrix of a linear map in a new basis | Linear Algebra 5.2
+3. Kernel and image of a linear map | Linear Algebra 5.3
 4. Rotation and reflection matrices in the plane | Linear Algebra 5.4
 5. Projection and reflection across a plane in 3D | Linear Algebra 5.5
 

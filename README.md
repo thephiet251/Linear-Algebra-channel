@@ -61,9 +61,9 @@ Source code for the YouTube channel **Linear Algebra, Step by Step**. Each video
 
 | Lesson | Topic | Source | YouTube text |
 |---|---|---|---|
-| 5.1 | Kernel and image of a linear map | [bai5_1.py](chuong5/bai5_1.py) | [bai5_1.md](chuong5/bai5_1.md) |
-| 5.2 | Find a linear map from the images of a basis | [bai5_2.py](chuong5/bai5_2.py) | [bai5_2.md](chuong5/bai5_2.md) |
-| 5.3 | Matrix of a linear map in a new basis | [bai5_3.py](chuong5/bai5_3.py) | [bai5_3.md](chuong5/bai5_3.md) |
+| 5.1 | Find a linear map from the images of a basis | [bai5_1.py](chuong5/bai5_1.py) | [bai5_1.md](chuong5/bai5_1.md) |
+| 5.2 | Matrix of a linear map in a new basis | [bai5_2.py](chuong5/bai5_2.py) | [bai5_2.md](chuong5/bai5_2.md) |
+| 5.3 | Kernel and image of a linear map | [bai5_3.py](chuong5/bai5_3.py) | [bai5_3.md](chuong5/bai5_3.md) |
 | 5.4 | Rotation and reflection matrices in the plane | [bai5_4.py](chuong5/bai5_4.py) | [bai5_4.md](chuong5/bai5_4.md) |
 | 5.5 | Projection and reflection across a plane in 3D | [bai5_5.py](chuong5/bai5_5.py) | [bai5_5.md](chuong5/bai5_5.md) |
 

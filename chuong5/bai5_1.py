@@ -5,62 +5,67 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chung.bai import *
 
 THONG_TIN = dict(
-    ma="5.1", ten="Kernel and image of a linear map",
-    bia=("Kernel and", "image", "what goes to zero, what comes out", r"\dim\ker f + \dim\mathrm{im}\,f = n"),
-    mo_ta="What a linear map is, how to write its matrix, and what the kernel and the image mean. Test a vector in the kernel with one product. Test a vector in the image with one row reduction, and read both dimensions from the same reduction.",
-    luyen="f(x) = (x₁ + 2x₂ + x₄, 2x₁ + 4x₂ + x₃ + x₄, 3x₁ + 6x₂ + x₃ + 2x₄). Find the dimensions of the kernel and the image, k so that (k, 1, 2, 2) is in the kernel, and m so that (1, 1, m) is in the image.", dap_an="Reduce [A | y]: the rows become (1, 2, 0, 1 | 1), (0, 0, 1, −1 | −1), (0, 0, 0, 0 | m − 2). The rank is 2, so dim im f = 2 and dim ker f = 4 − 2 = 2. The last row gives m = 2. For the kernel, k + 2 + 2 = 0 gives k = −4, and the other two entries are zero too.",
-    the="linear transformation, kernel, image, rank nullity theorem")
+    ma="5.1", ten="Find a linear map from the images of a basis",
+    bia=("Two arrows", "tell you everything", "the images of a basis give the map", r"f(1,1),\; f(1,2) \;\Rightarrow\; f"),
+    mo_ta="What a linear map is, and why the images of a basis are enough to know it. Find one value with a combination, then the whole formula with row operations. Then add two maps and compose them.",
+    luyen="f: R³ → R³ with f(1, 1, 1) = (2, 3, 0), f(1, 2, 1) = (1, 3, 1), f(1, 1, 2) = (4, 4, −1). Find f(x₁, x₂, x₃) and f(2, 1, 3).", dap_an="Subtract row one from the others: f(e₂) = (−1, 0, 1) and f(e₃) = (2, 1, −1). Then f(e₁) = (2, 3, 0) − f(e₂) − f(e₃) = (1, 2, 0). So f(x) = (x₁ − x₂ + 2x₃, 2x₁ + x₃, x₂ − x₃), and f(2, 1, 3) = (7, 7, −2).",
+    the="linear transformation, linear map, basis, composition of linear maps")
 
 
 class Bai5_1(Bai):
     def construct(self):
-        self.mo("What goes to zero? What can come out?", [r"f(x_1,x_2,x_3) = (x_1 + 2x_2 - x_3,\;\; 2x_1 + x_2 + x_3,\;\; x_1 - x_2 + 2x_3)", r"(m,2,2) \in \ker f \,?\qquad (4,5,m) \in \mathrm{im}\,f \,?", r"\dim\ker f = \;?\qquad \dim\mathrm{im}\,f = \;?"],
-                "Here is a linear map. Which vectors go to zero? Which vectors can come out? And what are the two dimensions?", 56)
+        self.mo("Find the linear map f", [r"f(1,1) = (3,1),\qquad f(1,2) = (4,3)", r"f(3,1) = \;?\qquad f(x_1,x_2) = \;?"],
+                "We only know what f does to two vectors. Because f is linear, that is enough to know everything.", 78)
 
         # ----- 1. Ánh xạ tuyến tính là gì -----
-        self.bang(-6.3, 12.4, 2.3, 50, 0.36)
-        self.canh("First, what is a linear map? ^It takes a vector in, gives a vector out, and it respects sums. ^And it respects multiplication by a number. ^In practice, look at the formula. Every output is a sum of numbers times the variables. This one is linear. ^With an extra plus one, or a square, it is not linear.",
-                  r"f(x + y) = f(x) + f(y)", r"f(kx) = k\,f(x)", (r"f(x_1,x_2) = (x_1 + 2x_2,\; 3x_1 - x_2) \quad\checkmark", LUC), [sai(r"f(x_1,x_2) = (x_1 + 1,\; x_2^2)", "NOT LINEAR")], td="What is a linear map?", nghi=0.9)
-        self.canh("Now the matrix of our map. ^The coefficients of each output go in one row. Then f of x is A times x. ^And from chapter three, a matrix times a column is a combination of the columns of A. ^So the first column is f of {e₁|e one}, the second is f of {e₂|e two}, and the third is f of {e₃|e three}.",
-                  r"~f(x) = Ax = " + mt("1 2 -1; 2 1 1; 1 -1 2") + cot("x_1", "x_2", "x_3"), r"= x_1" + cot(1, 2, 1) + r" + x_2" + cot(2, 1, -1) + r" + x_3" + cot(-1, 1, 2), (r"\text{columns of } A:\;\; f(e_1),\; f(e_2),\; f(e_3)", CAM), td="The matrix of f", nghi=1)
+        self.bang(-6.3, 12.4, 2.3, 52, 0.4)
+        self.canh("First, what is a linear map? ^It takes a vector in, gives a vector out, and it respects sums. ^And it respects multiplication by a number. ^Together: the image of a combination is the same combination of the images. ^In a formula, every output is a sum of numbers times the variables. This one is linear. ^With an extra plus one, or a square, it is not linear.",
+                  r"f(u + v) = f(u) + f(v)", r"f(k\,u) = k\,f(u)", (r"f(a\,u + b\,v) = a\,f(u) + b\,f(v)", CAM), (r"f(x_1,x_2) = (x_1 + 2x_2,\; 3x_1 - x_2) \quad\checkmark", LUC), [sai(r"f(x_1,x_2) = (x_1 + 1,\; x_2^2)", "NOT LINEAR")], td="What is a linear map?", nghi=0.9)
         self.het_hinh()
 
-        # ----- 2. Hình trong mặt phẳng -----
-        self.bang(-6.3, 6.6, 2.3, 48, 0.4)
-        P = Phang(goc=(3.6, 0), u=0.45, x=(-6, 6), y=(-6, 6), ten=("x_1", "x_2"))
-        A = ((1, 2), (-1, -2))
-        g = P.luoi(n=2, day=3, dam=0.6)
-        k = P.vec(-2, 1, DO, day=7)
-        k2 = P.vec(4, -2, DO, day=7)
-        self.canh("To see the kernel and the image, take a small map of the plane. ^Here is the grid, and two red vectors on one line. ^Apply f. Everything lands on a single line, and the red vectors go to zero. ^The kernel is every vector that goes to zero. Here, it is the red line. ^The image is every vector that can come out. Here, it is the blue line. ^One dimension is lost in the kernel, and one is left in the image. Together, two.",
-                  [r"f(x_1,x_2) = (x_1 + 2x_2,\; -x_1 - 2x_2)", P.hinh, g, k, k2], lambda: [Transform(g, P.luoi(A, n=2, day=5, dam=0.9)), k.animate.scale(0.01, about_point=P.p(0, 0)).set_opacity(0), k2.animate.scale(0.01, about_point=P.p(0, 0)).set_opacity(0)],
-                  [(r"\ker f = \{x : f(x) = 0\}", DO), P.thang(-2, 1, DO)], (r"\mathrm{im}\,f = \{f(x)\}", XANH), (r"1 + 1 = 2", LUC), td="See the kernel and the image", nghi=0.9, lau=1.8)
+        # ----- 2. Hình -----
+        self.bang(-6.3, 5.9, 2.3, 48, 0.4)
+        P = Phang(goc=(3.8, -0.5), u=0.55, x=(-5.6, 5.8), y=(-5.6, 5.6), ten=("x_1", "x_2"))
+        A = ((2, 1), (-1, 2))
+        g = P.luoi(n=2, day=2, dam=0.5)
+        a, b = P.vec(1, 1, XANH, "v_1", (0.9, -0.5, 0)), P.vec(1, 2, DO, "v_2", (-0.9, 0.3, 0))
+        self.canh("Why are two vectors enough? ^Here they are. They are independent, so they are a basis of the plane. ^Move each one to its image. ^The whole grid has to follow, because every vector is a combination of these two.",
+                  [P.hinh, g, a, b, r"v_1 = (1,1),\quad v_2 = (1,2)"],
+                  lambda: [Transform(g, P.luoi(A, n=2, day=2, dam=0.5)), Transform(a, P.vec(3, 1, XANH, "f(v_1)", (0.6, -0.8, 0))), Transform(b, P.vec(4, 3, DO, "f(v_2)", (-0.3, 1, 0))), (r"f(v_1) = (3,1),\quad f(v_2) = (4,3)", CAM)],
+                  [(r"x = a\,v_1 + b\,v_2", XANH), (r"f(x) = a\,f(v_1) + b\,f(v_2)", LUC)], td="A basis decides the whole map", nghi=0.9, lau=1.8)
         self.het_hinh()
 
-        # ----- 3. Kernel -----
-        self.bang(-6.3, 12.4, 2.3, 50, 0.4)
-        self.canh("Back to our map. For which m is this vector in the kernel? ^Just multiply by A, and ask for zero. ^Row by row: m plus two, {2m|two m} plus four, and m plus two. ^All three must be zero. Here m equal to negative two works for all of them. ^If two entries asked for different values, no m would work.",
-                  mt("1 2 -1; 2 1 1; 1 -1 2") + cot("m", 2, 2) + r" = " + cot(0, 0, 0), cot("m + 4 - 2", "2m + 2 + 2", "m - 2 + 4") + r" = " + cot("m + 2", "2m + 4", "m + 2") + r" = " + cot(0, 0, 0), (r"m = -2:\quad (-2,2,2) \in \ker f", LUC), None, td="Test the kernel: A × column = 0", nghi=0.9)
+        # ----- 3. Một giá trị -----
+        self.bang(-6.3, 12.4, 2.3, 52, 0.36)
+        self.canh("Question one: just one value, f of three, one. ^Write three, one as a combination of the two vectors we know. ^That is a system for a and b. Subtract the equations: b is negative two, so a is five. ^Now apply f. The same numbers, five and negative two, go with the images. ^That gives seven, negative one.",
+                  r"(3,1) = a\,(1,1) + b\,(1,2)", r"\left\{\begin{aligned}a + b &= 3\\ a + 2b &= 1\end{aligned}\right. \;\Rightarrow\; b = -2,\;\; a = 5", (r"f(3,1) = 5\,f(1,1) - 2\,f(1,2) = 5\,(3,1) - 2\,(4,3)", CAM), (r"f(3,1) = (7,-1)", LUC), td="One value", nghi=0.9)
         self.het_hinh()
 
-        # ----- 4. Image: khử [A | y] -----
-        self.bang(x=1.4, rong=5.2, y=1.9, co=46, buff=0.38)
-        M = MaTran([r.split() for r in "1 2 -1 4;2 1 1 5;1 -1 2 m".split(";")], [-3.6, 0.5, 0], cot=1.15, hang=1.1, vach=3)
-        self.canh("Now the image. ^A vector y is in the image if f of x equals y has a solution. So it is a linear system. ^Write A, and y on the right. ^Row two minus twice row one. ^Row three minus row one. ^Row three minus row two.",
-                  [r"y \in \mathrm{im}\,f", r"\iff Ax = y \text{ has a solution}"], M, self.khu(M, 1, "R_2-2R_1", "0 -3 3 -3"), self.khu(M, 2, "R_3-R_1", "0 -3 3 m-4"), self.khu(M, 2, "R_3-R_2", "0 0 0 m-1"), td="Test the image: reduce [A | y]", nghi=0.8)
-        self.canh("^The last row says zero equals m minus one. So m is one. ^For any other m, there is no solution, so y is not in the image.",
-                  lambda: [FadeOut(M.nhan), Create(SurroundingRectangle(VGroup(*M.o[2]), color=LUC, buff=0.18, stroke_width=4)), (r"m - 1 = 0 \;\Rightarrow\; m = 1", LUC)], (r"m \neq 1:\;\; y \notin \mathrm{im}\,f", DO), nghi=0.9)
-
-        # ----- 5. Hai số chiều -----
-        o = VGroup(*[SurroundingRectangle(M.o[r][c], color=XANH, buff=0.14, stroke_width=4) for r, c in ((0, 0), (1, 1))])
-        self.canh("The same reduction gives both dimensions. ^Look at the left side only. Two pivots, so the rank is two. ^The image is the span of the columns of A. So its dimension is the rank: two. A plane. ^For the kernel, solve A x equals zero. The third column has no pivot, so {x₃|x three} is free. ^One free variable: the kernel has dimension one. A line. ^Pivots plus free variables give all the variables. So the two dimensions add up to n, the number of columns.",
-                  [Create(o), (r"~r(A) = 2", XANH)], (r"\dim\mathrm{im}\,f = r(A) = 2", XANH), (r"\text{free variable: } x_3", DO), (r"\dim\ker f = 3 - 2 = 1", DO), (r"\dim\ker f + \dim\mathrm{im}\,f = n", LUC), td="Both dimensions from the rank", nghi=1)
+        # ----- 4. Cả công thức: khử theo hàng -----
+        self.bang(x=1.1, rong=5.6, y=1.9, co=48, buff=0.38)
+        nhan = lambda M_, n: VGroup(MathTex(r"\text{input}", font_size=36, color=NHAT).move_to((M_.cho(0, 0) + M_.cho(0, n - 1)) / 2 + UP * 0.9), MathTex(r"\text{image}", font_size=36, color=NHAT).move_to((M_.cho(0, n) + M_.cho(0, n + 1)) / 2 + UP * 0.9))
+        M = MaTran([r.split() for r in "1 1 3 1;1 2 4 3".split(";")], [-3.6, 0.7, 0], cot=1.2, hang=1.1, vach=2)
+        self.canh("Question two: the whole formula. ^Each row holds an input, and its image. ^If you subtract two inputs, the images subtract too, because f is linear. So row operations keep every row true. ^The goal is {e₁|e one} and {e₂|e two} on the left. Row two minus row one. ^Row one minus row two.",
+                  [M, nhan(M, 2)], [(r"f(v_2 - v_1) = f(v_2) - f(v_1)", CAM)], self.khu(M, 1, "R_2-R_1", "0 1 1 2"), self.khu(M, 0, "R_1-R_2", "1 0 2 -1"), td="The whole formula: row operations")
+        self.canh("^Now read the rows: f of {e₁|e one} is two, negative one. And f of {e₂|e two} is one, two. ^Any x is {x₁|x one} times {e₁|e one}, plus {x₂|x two} times {e₂|e two}. ^So here is the formula. ^Check three, one: seven, negative one. The same as before.",
+                  lambda: [FadeOut(M.nhan), (r"~f(e_1) = (2,-1),\;\; f(e_2) = (1,2)", XANH)], r"f(x) = x_1\,(2,-1) + x_2\,(1,2)", [(r"f(x_1,x_2)", LUC), (r"= (2x_1 + x_2,\; -x_1 + 2x_2)", LUC)], r"f(3,1) = (7,-1)\ \checkmark", nghi=0.9)
         self.het_hinh()
 
-        # ----- 6. Ma trận không vuông -----
-        self.bang(-6.3, 12.4, 2.3, 50, 0.4)
-        self.canh("The matrix does not have to be square. ^This map goes from three dimensions to two. ^Row two minus twice row one. Two pivots, so the rank is two. ^The image has dimension two, inside {R²|R two}. So it is all of {R²|R two}, and every y is in the image. No test is needed. ^The kernel: three columns minus two. Dimension one.",
-                  r"f(x_1,x_2,x_3) = (x_1 + x_2 - 2x_3,\;\; 2x_1 - x_2 - x_3)", mt("1 1 -2; 2 -1 -1") + r"\;\to\;" + mt("1 1 -2; 0 -3 3") + r",\qquad r(A) = 2", (r"\dim\mathrm{im}\,f = 2 \;\Rightarrow\; \mathrm{im}\,f = \mathbb{R}^2", XANH), (r"\dim\ker f = 3 - 2 = 1", DO), td="Rank = number of rows", nghi=1)
-        self.nho([r"x \in \ker f:\;\; Ax = 0", r"y \in \mathrm{im}\,f:\;\; [A \mid y] \text{ has a solution}", r"\dim\mathrm{im}\,f = r(A)", r"\dim\ker f = n - r(A)"],
-                 "To recap. ^For the kernel, multiply by A and get zero. ^For the image, reduce A with y on the right, and check that a solution exists. ^The dimension of the image is the rank. ^The dimension of the kernel is the number of columns minus the rank.")
-        self.luyen([r"f(x) = " + mt("1 2 0 1; 2 4 1 1; 3 6 1 2") + r"x", r"(k,1,2,2) \in \ker f \,?\qquad (1,1,m) \in \mathrm{im}\,f \,?"], "Find both dimensions, then k and m.", "Your turn, from four dimensions to three. Find the dimensions of the kernel and the image. Then find k and m.", 66)
+        # ----- 5. Từ R^3 vào R^2 -----
+        self.bang(x=1.5, rong=5.2, y=1.9, co=46, buff=0.4)
+        M = MaTran([r.split() for r in "1 1 0 3 1;0 1 1 1 0;1 1 1 2 2".split(";")], [-3.4, 0.4, 0], cot=1.05, hang=1.05, vach=3)
+        self.canh("Now from three dimensions to two. ^Three inputs, and three images. ^You can follow the standard order. But here, look for rows that are almost the same. Row three minus row one gives {e₃|e three} at once. ^Row two minus row three gives {e₂|e two}. ^And row one minus row two gives {e₁|e one}.",
+                  [M, nhan(M, 3)], self.khu(M, 2, "R_3-R_1", "0 0 1 -1 1"), self.khu(M, 1, "R_2-R_3", "0 1 0 2 -1"), self.khu(M, 0, "R_1-R_2", "1 0 0 1 2"), td="From three dimensions to two", nghi=0.8)
+        self.canh("^Read the three images. ^And write the formula: {x₁|x one} times the first, plus {x₂|x two} times the second, plus {x₃|x three} times the third.",
+                  lambda: [FadeOut(M.nhan), (r"f(e_1) = (1,2)", XANH), (r"f(e_2) = (2,-1)", DO), (r"f(e_3) = (-1,1)", CAM)], [(r"f(x_1,x_2,x_3) =", LUC), (r"(x_1 + 2x_2 - x_3,\; 2x_1 - x_2 + x_3)", LUC)], nghi=1)
+        self.het_hinh()
+
+        # ----- 6. Tổng và hợp -----
+        self.bang(-6.3, 12.4, 2.3, 50, 0.42)
+        self.canh("Linear maps can be added. ^Take our first f, and a second map g. ^For f plus two g, add the outputs, with their numbers. ^First output: {2x₁|two x one} plus {x₂|x two}, plus twice {x₁|x one} minus {x₂|x two}. That is {4x₁|four x one} minus {x₂|x two}. The second works the same way.",
+                  [r"f(x_1,x_2) = (2x_1 + x_2,\; -x_1 + 2x_2)", r"g(x_1,x_2) = (x_1 - x_2,\; x_1)"], (r"(f + 2g)(x) = f(x) + 2\,g(x)", CAM), [r"= (2x_1 + x_2 + 2x_1 - 2x_2,\;\; -x_1 + 2x_2 + 2x_1)", (r"= (4x_1 - x_2,\;\; x_1 + 2x_2)", LUC)], td="Add two maps", nghi=0.9)
+        self.canh("And they can be composed. ^f after g means: g acts first, then f. ^So put the outputs of g into the formula of f. ^And simplify. ^In the other order, you get a different map. So the order matters. ^In the next lesson, matrices will make this much faster.",
+                  (r"~(f\circ g)(x) = f(g(x)) = f(x_1 - x_2,\; x_1)", CAM), r"= (2(x_1 - x_2) + x_1,\;\; -(x_1 - x_2) + 2x_1)", (r"= (3x_1 - 2x_2,\;\; x_1 + x_2)", LUC), (r"(g\circ f)(x) = (3x_1 - x_2,\;\; 2x_1 + x_2) \;\neq\; (f\circ g)(x)", DO), None, td="Compose two maps", nghi=0.9)
+        self.nho([r"f(a\,u + b\,v) = a\,f(u) + b\,f(v)", r"\text{The images of a basis determine } f", r"[\,\text{inputs} \mid \text{images}\,]: \text{ rows to } e_1, e_2, \dots", r"(f\circ g)(x) = f(g(x)): \; g \text{ first}"],
+                 "To recap. ^A linear map respects combinations. ^So the images of a basis determine the whole map. ^Put inputs and images in rows, and reduce until {e₁|e one}, {e₂|e two} and so on are on the left. ^And in f after g, g goes first.")
+        self.luyen([r"f(1,1,1) = (2,3,0)", r"f(1,2,1) = (1,3,1)", r"f(1,1,2) = (4,4,-1)"], "Find the formula of f, then f(2, 1, 3).", "Your turn, from space to space. Find the formula of f. Then find f of two, one, three.", 80)
