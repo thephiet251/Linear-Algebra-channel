@@ -6,18 +6,18 @@ Find a linear map from the images of a basis | Linear Algebra 5.1
 
 ## Description
 
-What a linear map is, and why the images of a basis are enough to know it. Find one value with a combination, then the whole formula with row operations, or faster with an inverse matrix. Then add two maps and compose them.
+What a linear map is, and why the images of a basis are enough to know it. Find one value with a combination, then the whole formula with row operations, or faster with a transition matrix: images × transition × x. Then add two maps and compose them.
 
 0:00 The problem
 0:32 A basis decides the whole map
 0:48 One value
 1:11 The whole formula: row operations
-1:51 Faster: the inverse matrix
-2:22 One inverse, one product
-2:47 From three dimensions to two
-3:22 Add two maps
-3:43 Compose two maps
-4:02 Remember
+1:51 Faster: think in columns
+2:30 Images × transition × x
+2:58 From three dimensions to two
+3:34 Add two maps
+3:54 Compose two maps
+4:14 Remember
 
 Practice: f: R³ → R³ with f(1, 1, 1) = (2, 3, 0), f(1, 2, 1) = (1, 3, 1), f(1, 1, 2) = (4, 4, −1). Find f(x₁, x₂, x₃) and f(2, 1, 3). Leave your answer in the comments!
 
