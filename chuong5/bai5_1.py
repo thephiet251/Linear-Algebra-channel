@@ -7,7 +7,7 @@ from chung.bai import *
 THONG_TIN = dict(
     ma="5.1", ten="Find a linear map from the images of a basis",
     bia=("Two arrows", "tell you everything", "the images of a basis give the map", r"f(1,1),\; f(1,2) \;\Rightarrow\; f"),
-    mo_ta="What a linear map is, and why the images of a basis are enough to know it. Find one value with a combination, then the whole formula with row operations. Then add two maps and compose them.",
+    mo_ta="What a linear map is, and why the images of a basis are enough to know it. Find one value with a combination, then the whole formula with row operations, or faster with an inverse matrix. Then add two maps and compose them.",
     luyen="f: R³ → R³ with f(1, 1, 1) = (2, 3, 0), f(1, 2, 1) = (1, 3, 1), f(1, 1, 2) = (4, 4, −1). Find f(x₁, x₂, x₃) and f(2, 1, 3).", dap_an="Subtract row one from the others: f(e₂) = (−1, 0, 1) and f(e₃) = (2, 1, −1). Then f(e₁) = (2, 3, 0) − f(e₂) − f(e₃) = (1, 2, 0). So f(x) = (x₁ − x₂ + 2x₃, 2x₁ + x₃, x₂ − x₃), and f(2, 1, 3) = (7, 7, −2).",
     the="linear transformation, linear map, basis, composition of linear maps")
 
@@ -51,10 +51,18 @@ class Bai5_1(Bai):
                   lambda: [FadeOut(M.nhan), (r"~f(e_1) = (2,-1),\;\; f(e_2) = (1,2)", XANH)], r"f(x) = x_1\,(2,-1) + x_2\,(1,2)", [(r"f(x_1,x_2)", LUC), (r"= (2x_1 + x_2,\; -x_1 + 2x_2)", LUC)], r"f(3,1) = (7,-1)\ \checkmark", nghi=0.9)
         self.het_hinh()
 
+        # ----- 4b. Tính nhanh bằng ma trận nghịch đảo -----
+        self.bang(-6.3, 12.4, 2.3, 50, 0.38)
+        self.canh("There is a faster way, with an inverse matrix. ^Any linear map is a matrix times a column: f of x is A x. The rows of A are the coefficients that we want. ^So A times the first input is the first image, and A times the second input is the second image. ^Put them side by side, as columns. A times the matrix of inputs is the matrix of images. ^To get A alone, multiply by the inverse of the input matrix, on the right.",
+                  r"f(x) = A\,x", r"A" + cot(1, 1) + r" = " + cot(3, 1) + r",\qquad A" + cot(1, 2) + r" = " + cot(4, 3), (r"A\," + mt("1 1; 1 2") + r" = " + mt("3 4; 1 3"), CAM), (r"A = \big[\,\text{images}\,\big]\,\big[\,\text{inputs}\,\big]^{-1}", LUC), td="Faster: the inverse matrix", nghi=1)
+        self.canh("Two by two inverses are quick. ^The determinant is two minus one: one. Swap the diagonal, change the other two signs, and divide by the determinant. ^Now multiply: images, times the inverse. ^The result is two, one, and negative one, two. ^Read the rows. They are the coefficients of the formula. The same answer, in one product.",
+                  r"~\det" + mt("1 1; 1 2") + r" = 1,\qquad " + mt("1 1; 1 2") + r"^{-1} = " + mt("2 -1; -1 1"), (r"A = " + mt("3 4; 1 3") + mt("2 -1; -1 1"), CAM), (r"A = " + mt("2 1; -1 2"), LUC), (r"f(x_1,x_2) = (2x_1 + x_2,\; -x_1 + 2x_2)", LUC), td="One inverse, one product", nghi=1)
+        self.het_hinh()
+
         # ----- 5. Từ R^3 vào R^2 -----
         self.bang(x=1.5, rong=5.2, y=1.9, co=46, buff=0.4)
         M = MaTran([r.split() for r in "1 1 0 3 1;0 1 1 1 0;1 1 1 2 2".split(";")], [-3.4, 0.4, 0], cot=1.05, hang=1.05, vach=3)
-        self.canh("Now from three dimensions to two. ^Three inputs, and three images. ^You can follow the standard order. But here, look for rows that are almost the same. Row three minus row one gives {e₃|e three} at once. ^Row two minus row three gives {e₂|e two}. ^And row one minus row two gives {e₁|e one}.",
+        self.canh("Now from three dimensions to two. A three by three inverse takes longer, so here we use rows. ^Three inputs, and three images. ^You can follow the standard order. But here, look for rows that are almost the same. Row three minus row one gives {e₃|e three} at once. ^Row two minus row three gives {e₂|e two}. ^And row one minus row two gives {e₁|e one}.",
                   [M, nhan(M, 3)], self.khu(M, 2, "R_3-R_1", "0 0 1 -1 1"), self.khu(M, 1, "R_2-R_3", "0 1 0 2 -1"), self.khu(M, 0, "R_1-R_2", "1 0 0 1 2"), td="From three dimensions to two", nghi=0.8)
         self.canh("^Read the three images. ^And write the formula: {x₁|x one} times the first, plus {x₂|x two} times the second, plus {x₃|x three} times the third.",
                   lambda: [FadeOut(M.nhan), (r"f(e_1) = (1,2)", XANH), (r"f(e_2) = (2,-1)", DO), (r"f(e_3) = (-1,1)", CAM)], [(r"f(x_1,x_2,x_3) =", LUC), (r"(x_1 + 2x_2 - x_3,\; 2x_1 - x_2 + x_3)", LUC)], nghi=1)
@@ -66,6 +74,6 @@ class Bai5_1(Bai):
                   [r"f(x_1,x_2) = (2x_1 + x_2,\; -x_1 + 2x_2)", r"g(x_1,x_2) = (x_1 - x_2,\; x_1)"], (r"(f + 2g)(x) = f(x) + 2\,g(x)", CAM), [r"= (2x_1 + x_2 + 2x_1 - 2x_2,\;\; -x_1 + 2x_2 + 2x_1)", (r"= (4x_1 - x_2,\;\; x_1 + 2x_2)", LUC)], td="Add two maps", nghi=0.9)
         self.canh("And they can be composed. ^f after g means: g acts first, then f. ^So put the outputs of g into the formula of f. ^And simplify. ^In the other order, you get a different map. So the order matters. ^In the next lesson, matrices will make this much faster.",
                   (r"~(f\circ g)(x) = f(g(x)) = f(x_1 - x_2,\; x_1)", CAM), r"= (2(x_1 - x_2) + x_1,\;\; -(x_1 - x_2) + 2x_1)", (r"= (3x_1 - 2x_2,\;\; x_1 + x_2)", LUC), (r"(g\circ f)(x) = (3x_1 - x_2,\;\; 2x_1 + x_2) \;\neq\; (f\circ g)(x)", DO), None, td="Compose two maps", nghi=0.9)
-        self.nho([r"f(a\,u + b\,v) = a\,f(u) + b\,f(v)", r"\text{The images of a basis determine } f", r"[\,\text{inputs} \mid \text{images}\,]: \text{ rows to } e_1, e_2, \dots", r"(f\circ g)(x) = f(g(x)): \; g \text{ first}"],
-                 "To recap. ^A linear map respects combinations. ^So the images of a basis determine the whole map. ^Put inputs and images in rows, and reduce until {e₁|e one}, {e₂|e two} and so on are on the left. ^And in f after g, g goes first.")
+        self.nho([r"\text{The images of a basis determine } f", r"[\,\text{inputs} \mid \text{images}\,]: \text{ rows to } e_1, e_2, \dots", r"\text{Columns: } A = [\,\text{images}\,]\,[\,\text{inputs}\,]^{-1}", r"(f\circ g)(x) = f(g(x)): \; g \text{ first}"],
+                 "To recap. ^A linear map respects combinations. So the images of a basis determine the whole map. ^Put inputs and images in rows, and reduce until {e₁|e one}, {e₂|e two} and so on are on the left. ^Or put them in columns: A is the images, times the inverse of the inputs. ^And in f after g, g goes first.")
         self.luyen([r"f(1,1,1) = (2,3,0)", r"f(1,2,1) = (1,3,1)", r"f(1,1,2) = (4,4,-1)"], "Find the formula of f, then f(2, 1, 3).", "Your turn, from space to space. Find the formula of f. Then find f of two, one, three.", 80)
